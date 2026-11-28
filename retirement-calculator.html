@@ -499,6 +499,9 @@ const threshF=i=>Math.pow(1+INFL_UK,Math.max(0,i-Math.max(0,FREEZE_END-THIS_YEAR
 // Property income (rent) is taxed 4 points higher from April 2027 — 24%/44%/49% (Budgets 2025 + 2026, England/Wales/NI).
 // Landlords' mortgage-interest credit follows the property basic rate (24%).
 const PROP_RATE_UP=0.04, PROP_RATE_FROM=2027;
+// Salary is entered after tax, so it never enters the sums below. Rent earned alongside it is taxed at the salary's
+// top rate instead (the Personal Allowance is already used): take-home at the higher-rate and additional-rate thresholds, 2026/27.
+const SAL_NET_HIGHER_FROM=39700, SAL_NET_ADD_FROM=78100;
 const DEBT_REPAY_YRS=5;      // borrowing is paid back from the pension within this many years …
 // … drawing each year up to the £100k taper point (no 45% band, no lost Personal Allowance) rather than in one taxable lump
 const paFor=(x,f)=>{let pa=PA*f; if(x>PA_TAPER_FROM*f) pa=Math.max(0,pa-(x-PA_TAPER_FROM*f)/2); return pa;};
@@ -536,7 +539,7 @@ const SAMPLE={
   spUprated:false,
   terms:TERMS_DEFAULT,
   osPen:0, osPenAge:60, osPenGr:4, osAnnMo:0, osAnnAge:65,
-  hasTw:true, twCash:20000, tw:10000, twProp:0, twPropLive:true,
+  hasTw:true, twCash:20000, tw:10000, twProp:0, twPropLive:true, twRentMo:0,
   salMo:3500, consultMo:1000, niNow:5,
   hasProp:true, propVal:350000, mortBal:250000, mortRate:4.5, mortEnd:70, svcMo:194, roomMo:450,
   afterMove:'let', rentMo:1600, rentEff:85,
@@ -570,7 +573,7 @@ const T={zh:{
  'more-mc-s':'了解模擬方式',
  'more-foot-s':'免責聲明、隱私與資料來源',
  'privacy-title':'隱私',
- 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ ISA／投資 → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，只算進淨資產，不會賣掉。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
+ 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ ISA／投資 → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，算進淨資產、不會賣掉；有出租的話，租金算進收入並以英國房產稅率計稅，搬進去自住後就停止。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
  'note-mc-more':'<ul><li><b>波動幅度</b>股票每年約 ±14%，債券約 ±5%；停止工作後依你設定的股債比例混合；海外資產和英國市場部分連動；現金不受影響。</li><li><b>報酬率</b>你設定的報酬率視為長期平均，所以中位數會接近固定報酬的結果。</li><li><b>怎麼看圖</b>陰影是第 10 到第 90 百分位，實線是中位數，虛線是固定報酬。</li><li><b>機率</b>「到 X 歲」是 400 種走勢中，一路不需要借貸、全靠流動資產付生活費的比例。</li></ul>',
  'disc-short':'僅供教育與試算參考，不保證計算正確，也不構成財務建議。所有計算都在你的瀏覽器裡進行，數字不會上傳。',
  'pa-title':'假設摘要','src-title':'資料來源','credit-by':'設計：',
@@ -597,7 +600,7 @@ const T={zh:{
  'crash-note':d=>`衝擊情境：退休金、ISA／投資與{D}資產在指定年份同時下跌 ${Math.round(d*100)}%。`,
  'leg-income':'經常性收入','leg-expense':'支出＋稅','leg-liq':'流動資產','leg-nw':'淨資產（含房產）',
  'leg-uk':'英國生活費','leg-tw':'{D}生活費','leg-house':'房貸＋管理費','leg-edu':'子女教育','leg-par':'父母照護','leg-self':'自己／配偶照護','leg-capex':'房屋維修','leg-tax':'所得稅',
- 'leg-sal':'薪資／兼職','leg-rent':'租金收入','leg-sipp':'退休金提領','leg-isa':'ISA／投資提領','leg-twd':'海外投資提領','leg-sp':'國家退休金',
+ 'leg-sal':'薪資／兼職','leg-rent':'租金收入','leg-osrent':'海外房產租金','leg-sipp':'退休金提領','leg-isa':'ISA／投資提領','leg-twd':'海外投資提領','leg-sp':'國家退休金',
  'leg-sippA':'退休金（SIPP）','leg-isaA':'ISA／投資','leg-cashA':'現金存款','leg-cash':'動用現金存款','leg-prop':'房產淨值','leg-twA':'海外投資','leg-twCashA':'海外存款','leg-twPropA':'海外房產','leg-twcd':'動用海外存款','leg-osd':'海外退休金帳戶提領','leg-osann':'海外退休年金','leg-osPenA':'海外退休金帳戶','leg-spsal':'配偶收入','leg-spsp':'配偶國家退休金','leg-spsipp':'配偶退休金提領','leg-spsippA':'配偶退休金','leg-debt':'負債（借貸補缺口）',
  'stat-now':'現在','stat-stop':'停止工作時','stat-move':'移居{D}時','stat-sipp':'退休金可提領時','stat-spa':'國家退休金開始',
  'liquid':'流動資產','incl-locked':(v)=>`其中退休金 ${v} 尚未能提領`,'networth':'淨資產',
@@ -626,7 +629,7 @@ const T={zh:{
  'dock-liq':a=>a?`流動資產 ${a} 歲用完`:'流動資產撐過 99 歲','dock-nw':a=>a?`淨資產 ${a} 歲歸零`:'淨資產全程為正',
  'axis-flow':'年收支','axis-assets':'資產','net-bal':'年結餘','funded':'由流動資產支應','unfunded':'無資產可支應（借貸）','acc-debt':'累計負債','total':'合計',
  // onboarding
- 'q-age':'你現在幾歲？','q-spouse':'有配偶或伴侶嗎？','q-spouse-sub':'他會有自己的一份國家退休金。他的存款如果已經算在下面的數字裡，就不用另外填。','f-spAge':'配偶幾歲','f-spNiNow':'配偶在英國繳 NI 幾年了','f-spSalMo':'配偶每月稅後收入（已含在你的收入裡就填 0）','q-pension':'你有多少錢？','f-sipp':'退休金（SIPP＋職場退休金）','f-cash':'現金存款（含 Cash ISA、定存）','f-isa':'ISA 與投資帳戶（股票、基金）','q-tw':'你有英國以外的資產嗎？','q-tw-sub':'例如在台灣的存款、股票、房子、勞退。以英鎊輸入。','q-tw-sub@hk':'例如在香港的存款、股票、物業、強積金。以英鎊輸入。','f-twCash':'存款','f-tw':'投資（股票、基金）','f-twProp':'房產市值','f-osPen':'退休金帳戶（例如勞退）','f-osPen@hk':'退休金帳戶（例如強積金）',
+ 'q-age':'你現在幾歲？','q-spouse':'有配偶或伴侶嗎？','q-spouse-sub':'他會有自己的一份國家退休金。他的存款如果已經算在下面的數字裡，就不用另外填。','f-spAge':'配偶幾歲','f-spNiNow':'配偶在英國繳 NI 幾年了','f-spSalMo':'配偶每月稅後收入（已含在你的收入裡就填 0）','q-pension':'你有多少錢？','f-sipp':'退休金（SIPP＋職場退休金）','f-cash':'現金存款（含 Cash ISA、定存）','f-isa':'ISA 與投資帳戶（股票、基金）','q-tw':'你有英國以外的資產嗎？','q-tw-sub':'例如在台灣的存款、股票、房子、勞退。以英鎊輸入。','q-tw-sub@hk':'例如在香港的存款、股票、物業、強積金。以英鎊輸入。','f-twCash':'存款','f-tw':'投資（股票、基金）','f-twProp':'房產市值','f-twRentMo':'房產每月租金（沒出租填 0）','f-osPen':'退休金帳戶（例如勞退）','f-osPen@hk':'退休金帳戶（例如強積金）',
  'q-prop':'你有英國房產嗎？','f-propVal':'市值','f-mortBal':'房貸餘額','f-mortPayMo':'每月房貸還款','f-mortYears':'還剩幾年還清',
  'q-work':'你的工作','f-salMo':'每月稅後收入','f-stopAge':'打算幾歲完全停止工作','f-niNow':'在英國工作、繳 NI 幾年了',
  'q-move':'退休後住在哪裡？','f-retireAge':'幾歲搬','f-expTW':'當地每月生活費（不含房租，已帶入參考值）','f-rentTW':'當地每月房租（住自己或家人的房子填 0）',
@@ -646,7 +649,7 @@ const T={zh:{
  'more-mc-s':'How the simulation works',
  'more-foot-s':'Disclaimer, privacy and sources',
  'privacy-title':'Privacy',
- 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off).</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set and counts in net worth only; it is never sold.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list — Taiwan, Hong Kong, Malaysia, Japan and others — it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
+ 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off).</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list — Taiwan, Hong Kong, Malaysia, Japan and others — it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
  'note-mc-more':'<ul><li><b>How much it moves</b>Shares about ±14% a year, bonds about ±5%; after you stop work they mix in the share you set; overseas assets partly move with the UK market; cash does not move.</li><li><b>Returns</b>The rates you set are treated as long-run averages, so the median lands close to the fixed-return result.</li><li><b>Reading the chart</b>Shading is the 10th–90th percentile, the solid line the median, the dashed line fixed returns.</li><li><b>The percentages</b>“To age X” is the share of 400 paths where living costs are paid from liquid assets all the way, without borrowing.</li></ul>',
  'disc-short':'For education and illustration only — no guarantee of accuracy, and not financial advice. Everything runs in your browser; your numbers are never uploaded.',
  'pa-title':'Assumptions','src-title':'Sources','credit-by':'Designed by ',
@@ -673,7 +676,7 @@ const T={zh:{
  'crash-note':d=>`Crash scenario: pension, ISA/investments and assets {inD} all drop ${Math.round(d*100)}% in that year.`,
  'leg-income':'Recurring income','leg-expense':'Spending + tax','leg-liq':'Liquid assets','leg-nw':'Net worth (incl. property)',
  'leg-uk':'UK living','leg-tw':'Living {inD}','leg-house':'Mortgage + service charge','leg-edu':'Children','leg-par':"Parents' care",'leg-self':'Own / spouse care','leg-capex':'Repairs','leg-tax':'Income tax',
- 'leg-sal':'Salary / part-time','leg-rent':'Rent received','leg-sipp':'Pension drawdown','leg-isa':'ISA / investments drawn','leg-twd':'Investments abroad drawn','leg-sp':'State Pension',
+ 'leg-sal':'Salary / part-time','leg-rent':'Rent received','leg-osrent':'Rent from abroad','leg-sipp':'Pension drawdown','leg-isa':'ISA / investments drawn','leg-twd':'Investments abroad drawn','leg-sp':'State Pension',
  'leg-sippA':'Pension (SIPP)','leg-isaA':'ISA / investments','leg-cashA':'Cash savings','leg-cash':'Cash savings drawn','leg-prop':'Property equity','leg-twA':'Investments abroad','leg-twCashA':'Savings abroad','leg-twPropA':'Property abroad','leg-twcd':'Savings abroad drawn','leg-osd':'Pension pot abroad drawn','leg-osann':'Pension income abroad','leg-osPenA':'Pension pot abroad','leg-spsal':"Partner's pay",'leg-spsp':"Partner's State Pension",'leg-spsipp':"Partner's pension drawn",'leg-spsippA':"Partner's pension",'leg-debt':'Debt (unfunded gap)',
  'stat-now':'Today','stat-stop':'When you stop work','stat-move':'When you move','stat-sipp':'Pension access','stat-spa':'State Pension starts',
  'liquid':'liquid','incl-locked':(v)=>`incl. ${v} pension not yet accessible`,'networth':'Net worth',
@@ -701,7 +704,7 @@ const T={zh:{
  'dock-settings':(p)=>`Full-time to ${p.semiAge} · Stop ${p.stopAge}${p.move?` · Move ${p.retireAge}`:''} · Pension ${p.sippAge}`,
  'dock-liq':a=>a?`Liquid gone at ${a}`:'Liquid lasts past 99','dock-nw':a=>a?`net worth zero at ${a}`:'net worth stays positive',
  'axis-flow':'Annual','axis-assets':'Assets','net-bal':'Net balance','funded':'Funded from liquid assets','unfunded':'Unfunded (borrowed)','acc-debt':'Accumulated debt','total':'Total',
- 'q-age':'How old are you?','q-spouse':'Do you have a partner or spouse?','q-spouse-sub':'They get their own State Pension. If their savings are already in the numbers below, there is nothing else to add.','f-spAge':'Partner age','f-spNiNow':'Partner NI years in the UK so far','f-spSalMo':'Partner take-home pay per month (0 if already in yours)','q-pension':'What do you have saved?','f-sipp':'Pensions (SIPP + workplace)','f-cash':'Cash savings (incl. Cash ISA)','f-isa':'Stocks & Shares ISA and investments','q-tw':'Do you have assets outside the UK?','q-tw-sub':'For example savings, shares, a home or an MPF in Taiwan or Hong Kong. Enter in pounds.','f-twCash':'Savings','f-tw':'Investments (shares, funds)','f-twProp':'Property value','f-osPen':'Pension pot (MPF, Taiwan labour pension)',
+ 'q-age':'How old are you?','q-spouse':'Do you have a partner or spouse?','q-spouse-sub':'They get their own State Pension. If their savings are already in the numbers below, there is nothing else to add.','f-spAge':'Partner age','f-spNiNow':'Partner NI years in the UK so far','f-spSalMo':'Partner take-home pay per month (0 if already in yours)','q-pension':'What do you have saved?','f-sipp':'Pensions (SIPP + workplace)','f-cash':'Cash savings (incl. Cash ISA)','f-isa':'Stocks & Shares ISA and investments','q-tw':'Do you have assets outside the UK?','q-tw-sub':'For example savings, shares, a home or an MPF in Taiwan or Hong Kong. Enter in pounds.','f-twCash':'Savings','f-tw':'Investments (shares, funds)','f-twProp':'Property value','f-twRentMo':'Monthly rent from it (0 if not let)','f-osPen':'Pension pot (MPF, Taiwan labour pension)',
  'q-prop':'Do you own UK property?','f-propVal':'Market value','f-mortBal':'Mortgage left','f-mortPayMo':'Monthly mortgage payment','f-mortYears':'Years left to pay',
  'q-work':'Your work','f-salMo':'Monthly take-home pay','f-stopAge':'Age you plan to stop working completely','f-niNow':'Years worked in the UK (paying NI) so far',
  'q-move':'Where will you live in retirement?','f-retireAge':'At what age','f-expTW':'Monthly living costs there (excl. rent; a reference is filled in)','f-rentTW':'Monthly rent there (0 if you will live in your own or family home)',
@@ -747,7 +750,10 @@ const DEF=[
  {k:'hasTw',hdr:true,sec:'abroad',type:'toggle',l:L('有海外資產（例如在台灣）','Assets outside the UK (e.g. in Taiwan or Hong Kong)','有海外資產（例如在香港）')},
  {k:'twCash',sec:'abroad',min:0,max:2000000,step:1000,u:'£',l:L('海外存款','Savings abroad'),show:()=>P.hasTw,help:L('在台灣或其他國家的銀行存款、定存。不受股市影響；缺錢時跟英國現金一起最先動用。以英鎊輸入。','Bank deposits outside the UK. Not affected by markets; used first alongside your UK cash. Enter in pounds.','在香港或其他地方的銀行存款、定期。不受股市影響；缺錢時跟英國現金一起最先動用。以英鎊輸入。')},
  {k:'tw',sec:'abroad',min:0,max:2000000,step:5000,u:'£',l:L('海外投資（股票、基金）','Investments abroad (shares, funds)'),show:()=>P.hasTw,help:L('在台灣或其他國家的股票、基金。會跟著市場漲跌；ISA 用完後才動用。以英鎊輸入。','Shares and funds outside the UK. They move with markets; drawn after your ISA. Enter in pounds.','在香港或其他地方的股票、基金。會跟著市場漲跌；ISA 用完後才動用。以英鎊輸入。')},
- {k:'twProp',sec:'abroad',min:0,max:3000000,step:5000,u:'£',l:L('海外房產市值','Property abroad (value)'),show:()=>P.hasTw,help:L('在台灣或其他國家的房子（扣掉貸款後的價值）。算進淨資產，但不拿來付生活費，也不會賣掉。','A home outside the UK, net of any loan. Counted in net worth, but not sold or used to pay living costs.','在香港或其他地方的物業（扣除按揭後的價值）。算進淨資產，但不拿來付生活費，也不會賣出。')},
+ {k:'twProp',sec:'abroad',min:0,max:3000000,step:5000,u:'£',l:L('海外房產市值','Property abroad (value)'),show:()=>P.hasTw,help:L('在台灣或其他國家的房子（扣掉貸款後的價值）。算進淨資產，不會賣掉；有出租的話，下一欄可以填租金。','A home outside the UK, net of any loan. Counted in net worth and never sold; if it is let, add the rent in the next field.','在香港或其他地方的物業（扣除按揭後的價值）。算進淨資產，不會賣出；有出租的話，下一欄可以填租金。')},
+ {k:'twRentMo',sec:'abroad',min:0,max:10000,step:25,u:'£',l:L('海外房產每月租金','Rent from property abroad (monthly)','海外物業每月租金'),show:()=>P.hasTw&&P.twProp>0,
+  help:L('扣掉管理費、維修後的租金（稅前），以英鎊、今日幣值輸入，模型假設隨通膨調整。以英國房產稅率計稅；在當地已繳的稅通常可以抵扣英國稅，所以不用另外扣。','Rent after management fees and repairs (before tax), in pounds and today\u2019s money; assumed to rise with inflation. Taxed at UK property rates; tax paid abroad can usually be credited against it, so don\u2019t deduct it here.','扣除管理費、維修後的租金（稅前），以英鎊、今日幣值輸入，模型假設隨通脹調整。以英國物業稅率計稅；在當地已繳的稅一般可以抵扣英國稅，所以不用另外扣除。'),
+  hint:()=>P.move&&P.twPropLive&&P.twRentMo>0?(LANG==='zh'?`移居後你自己住，租金只算到 ${P.retireAge} 歲`:`You live in it after moving, so rent stops at ${P.retireAge}`):''},
  {k:'osPen',sec:'abroad',min:0,max:2000000,step:1000,u:'£',l:L('海外退休金帳戶（例如勞退）','Pension pot abroad (MPF, Taiwan labour pension)','海外退休金帳戶（例如強積金）'),show:()=>P.hasTw,help:L('台灣勞工退休金個人帳戶等，到一定年齡才能領的退休金。以英鎊輸入。可提領後才會動用，排在海外投資之後、英國退休金之前。模型不計這筆錢的稅。','Hong Kong MPF, Taiwan labour pension account and similar pots you can only draw from a set age. Enter in pounds. Used once accessible, after investments abroad and before your UK pension. Not taxed in the model.','強積金（MPF）等到一定年齡才能領的退休金。以英鎊輸入。可提取後才會動用，排在海外投資之後、英國退休金之前。模型不計這筆錢的稅。')},
  {k:'osPenAge',sec:'abroad',min:50,max:75,step:1,u:'age',l:L('海外退休金可提領年齡','Pension pot abroad: access age'),show:()=>P.hasTw&&P.osPen>0,hint:()=>LANG==='zh'?(P.terms==='hk'?'強積金一般 65 歲才可提取':'台灣勞退 60 歲可請領'):'Hong Kong MPF: usually 65; Taiwan labour pension: 60'},
  {k:'osAnnMo',sec:'abroad',min:0,max:5000,step:25,u:'£',l:L('海外退休年金（每月）','Pension income abroad (monthly)'),show:()=>P.hasTw,help:L('按月領的退休年金，例如台灣勞保老年年金、公教年金。以英鎊、今日幣值輸入，模型假設隨通膨調整。','A monthly pension paid abroad, such as Taiwan Labour Insurance old-age pension. Enter in pounds, today\u2019s money; assumed to rise with inflation.','按月領取的退休金，例如公務員長俸。以英鎊、今日幣值輸入，模型假設隨通脹調整。')},
@@ -835,7 +841,7 @@ function simulate(p,crash,z){
   let iUK=1,iTW=1, crashAge=null;
   if(crash&&crash.when==='pre5') crashAge=p.stopAge-5;
   if(crash&&crash.when==='retire') crashAge=p.stopAge;
-  const keys=['income','incReg','expTotal','expBase','expHouse','expChild','expParents','expSelf','capex','tax','unmet','debt','liqA','nw','sippA','nsA','propA','twA','twCashA','twPropA','incSal','incRent','incSipp','incNsDraw','incTwDraw','incSP','expNI','cashA','incCashDraw','incTwCashDraw','osPenA','incOsPenDraw','incOsAnn','spSippA','incSpSipp','incSpSal','incSpSP'];
+  const keys=['income','incReg','expTotal','expBase','expHouse','expChild','expParents','expSelf','capex','tax','unmet','debt','liqA','nw','sippA','nsA','propA','twA','twCashA','twPropA','incSal','incRent','incOsRent','incSipp','incNsDraw','incTwDraw','incSP','expNI','cashA','incCashDraw','incTwCashDraw','osPenA','incOsPenDraw','incOsAnn','spSippA','incSpSipp','incSpSal','incSpSP'];
   const o={}; keys.forEach(k=>o[k]=[]);
   for(let age=p.age;age<=END_AGE;age++){
     const i=age-p.age;
@@ -868,7 +874,9 @@ function simulate(p,crash,z){
     const iOsAnn=(p.hasTw&&p.osAnnMo>0&&age>=p.osAnnAge)?p.osAnnMo*12*iUK:0; // today's £, rises with CPI
     let iRent=0,iRoom=0;
     if(owned){ if(inTW){ if(p.afterMove==='let') iRent=p.rentMo*12*iUK*p.rentEff/100; } else iRoom=p.roomMo*12*iUK; }
-    let inc=iSal+iRent+iRoom+iSP+iOsAnn+iSpSal+iSpSP;
+    // rent from the property abroad, until you move into it yourself
+    const iOsRent=(p.hasTw&&p.twProp>0&&p.twRentMo>0&&!(inTW&&p.move&&p.twPropLive))?p.twRentMo*12*iUK:0;
+    let inc=iSal+iRent+iRoom+iSP+iOsAnn+iSpSal+iSpSP+iOsRent;
     const ownAbroad=p.hasTw&&p.twProp>0&&p.twPropLive;
     const expBase=inTW?(p.expTW+(ownAbroad?0:p.rentTW))*12*iTW:p.expUK*12*iUK;
     const expHouse=owned?mortPaid+p.svcMo*12*iUK:0;
@@ -889,14 +897,15 @@ function simulate(p,crash,z){
     // Salary and semi-retirement income are take-home already.
     const rentTaxable=iRent>0?Math.max(0,iRent-p.svcMo*12*iUK-capex):0;
     const roomTaxable=Math.max(0,iRoom-RENT_A_ROOM);
-    const propUp=THIS_YEAR+i>=PROP_RATE_FROM?PROP_RATE_UP:0, propInc=rentTaxable+roomTaxable;
+    const propUp=THIS_YEAR+i>=PROP_RATE_FROM?PROP_RATE_UP:0, propInc=rentTaxable+roomTaxable+iOsRent;
     const mortCredit=iRent>0?(INC_TAX_BASIC+propUp)*Math.min(mortInt,rentTaxable):0; // Section 24: basic property rate × the lower of finance costs and property profits
     // property income sits on top of other income, so every taxed pound of it pays the extra points
     const taxP=x=>incomeTax(x,fT)+(propUp&&propInc>0?propUp*Math.min(propInc,Math.max(0,x-paFor(x,fT))):0);
     const fT=threshF(i);
     const tfPart=sd=>Math.min(sd*SIPP_TAX_FREE,Math.max(0,LSA-lsaUsed)); // 25% tax-free until the LSA is used up
     const tfPartS=sd=>Math.min(sd*SIPP_TAX_FREE,Math.max(0,LSA-lsaUsedS));
-    const taxFor=(sd,sds=0)=>Math.max(0,taxP(sd-tfPart(sd)+propInc+iSP)-mortCredit)+(p.hasSpouse?incomeTax(sds-tfPartS(sds)+iSpSP,fT):0);
+    const salBand=iSal<=0?0:iSal<SAL_NET_HIGHER_FROM*fT?INC_TAX_BASIC:iSal<SAL_NET_ADD_FROM*fT?0.40:0.45;
+    const taxFor=(sd,sds=0)=>Math.max(0,(salBand?incomeTax(sd-tfPart(sd)+iSP,fT)+propInc*(salBand+propUp):taxP(sd-tfPart(sd)+propInc+iSP))-mortCredit)+(p.hasSpouse?incomeTax(sds-tfPartS(sds)+iSpSP,fT):0);
     const sippOpen=age>=p.sippAge, incReg=inc;
     const osOpen=age>=p.osPenAge, spOpen=p.hasSpouse&&sAge>=p.sippAge;
     let dSS=0, tax=taxFor(0),dOP=0,dC=0,dTC=0,dNS=0,dTW=0,dS=0,unmet=0;
@@ -939,7 +948,7 @@ function simulate(p,crash,z){
     push('income',inc);push('incReg',incReg);push('expTotal',expTotal);push('expBase',expBase);push('expHouse',expHouse);push('expChild',expChild);
     push('expParents',expParents);push('expSelf',expSelf);push('capex',capex);push('tax',tax);push('unmet',unmet);push('debt',debt);
     push('liqA',sipp+ss+cs+tc+ns+tw+op);push('nw',Math.max(0,sipp+ss+cs+tc+ns+prop+tw+tp+op-debt));push('spSippA',ss);push('incSpSipp',dSS);push('incSpSal',iSpSal);push('incSpSP',iSpSP);push('osPenA',op);push('incOsPenDraw',dOP);push('incOsAnn',iOsAnn);push('twCashA',tc);push('twPropA',tp);push('incTwCashDraw',dTC);push('cashA',cs);push('incCashDraw',dC);push('sippA',sipp);push('nsA',ns);push('propA',prop);push('twA',tw);
-    push('incSal',iSal);push('incRent',iRent+iRoom);push('incSipp',dS);push('incNsDraw',dNS);push('incTwDraw',dTW);push('incSP',iSP);push('expNI',expNI);
+    push('incSal',iSal);push('incRent',iRent+iRoom);push('incOsRent',iOsRent);push('incSipp',dS);push('incNsDraw',dNS);push('incTwDraw',dTW);push('incSP',iSP);push('expNI',expNI);
   }
   return o;
 }
@@ -1216,11 +1225,11 @@ function rebuild(d,p){
 
   // income
   const inc=[
-    ['rgba(52,211,153,.85)',t('leg-sal'),d.incSal],['rgba(110,200,160,.7)',t('leg-spsal'),d.incSpSal],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP],['rgba(160,160,156,.9)',t('leg-spsp'),d.incSpSP],
+    ['rgba(52,211,153,.85)',t('leg-sal'),d.incSal],['rgba(110,200,160,.7)',t('leg-spsal'),d.incSpSal],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent],['rgba(98,106,190,.85)',t('leg-osrent'),d.incOsRent],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP],['rgba(160,160,156,.9)',t('leg-spsp'),d.incSpSP],
     ['rgba(110,140,155,.9)',t('leg-cash'),d.incCashDraw],['rgba(150,170,180,.85)',t('leg-twcd'),d.incTwCashDraw],['rgba(167,139,250,.85)',t('leg-isa'),d.incNsDraw],['rgba(176,154,92,.85)',t('leg-twd'),d.incTwDraw],['rgba(196,160,120,.85)',t('leg-osd'),d.incOsPenDraw],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(216,196,142,.85)',t('leg-sipp'),d.incSipp],['rgba(190,170,120,.85)',t('leg-spsipp'),d.incSpSipp],
   ];
   const drawn=AGES.map((_,i)=>d.incSpSipp[i]+d.incCashDraw[i]+d.incTwCashDraw[i]+d.incNsDraw[i]+d.incTwDraw[i]+d.incOsPenDraw[i]+d.incSipp[i]);
-  const incG=[['rgba(52,211,153,.85)',t('leg-sal'),d.incSal.map((v,i)=>v+d.incSpSal[i])],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP.map((v,i)=>v+d.incSpSP[i])],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(120,120,120,.75)',t('leg-drawn'),drawn]];
+  const incG=[['rgba(52,211,153,.85)',t('leg-sal'),d.incSal.map((v,i)=>v+d.incSpSal[i])],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent.map((v,i)=>v+d.incOsRent[i])],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP.map((v,i)=>v+d.incSpSP[i])],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(120,120,120,.75)',t('leg-drawn'),drawn]];
   const incS=(VIEW.inc==='group'?incG:inc).filter(x=>x[2].some(v=>v>0));
   legend('lg-inc',incS);
   if(IC)IC.destroy();
@@ -1361,7 +1370,7 @@ const OB=[
  {q:'q-age',f:[['age','age']]},
  {q:'q-spouse',yn:'hasSpouse',sub:'q-spouse-sub',f:[['spAge','age'],['spNiNow','yrs'],['spSalMo','£']]},
  {q:'q-pension',f:[['sipp','£'],['cash','£'],['isa','£']]},
- {q:'q-tw',yn:'hasTw',sub:'q-tw-sub',f:[['twCash','£'],['tw','£'],['twProp','£'],['osPen','£']]},
+ {q:'q-tw',yn:'hasTw',sub:'q-tw-sub',f:[['twCash','£'],['tw','£'],['twProp','£'],['twRentMo','£'],['osPen','£']]},
  {q:'q-prop',yn:'hasProp',f:[['propVal','£'],['mortBal','£'],['mortPayMo','£'],['mortYears','yrs']]},
  {q:'q-work',f:[['salMo','£'],['stopAge','age'],['niNow','yrs']]},
  {q:'q-move',dest:true,f:[['retireAge','age'],['expTW','£'],['rentTW','£']]},
@@ -1494,7 +1503,7 @@ document.getElementById('btn-restore').addEventListener('click',()=>{
 });
 document.getElementById('btn-csv').addEventListener('click',()=>{
   const raw=simulate(P,CRASH), d=REAL?deflate(raw):raw;
-  const cols=[['Age',i=>AGES[i]],[t('leg-income'),i=>d.incReg[i]],[t('leg-expense'),i=>d.expTotal[i]+d.tax[i]],[t('leg-tax'),i=>d.tax[i]],[t('net-bal'),i=>d.incReg[i]-d.expTotal[i]-d.tax[i]],
+  const cols=[['Age',i=>AGES[i]],[t('leg-income'),i=>d.incReg[i]],[t('leg-expense'),i=>d.expTotal[i]+d.tax[i]],[t('leg-tax'),i=>d.tax[i]],[t('leg-rent'),i=>d.incRent[i]],[t('leg-osrent'),i=>d.incOsRent[i]],[t('net-bal'),i=>d.incReg[i]-d.expTotal[i]-d.tax[i]],
     [t('leg-sippA'),i=>d.sippA[i]],[t('leg-cashA'),i=>d.cashA[i]],[t('leg-isaA'),i=>d.nsA[i]],[t('leg-twCashA'),i=>d.twCashA[i]],[t('leg-twA'),i=>d.twA[i]],[t('leg-twPropA'),i=>d.twPropA[i]],[t('leg-osPenA'),i=>d.osPenA[i]],[t('leg-spsippA'),i=>d.spSippA[i]],[t('leg-prop'),i=>d.propA[i]],[t('leg-debt'),i=>d.debt[i]],[t('leg-liq'),i=>d.liqA[i]],[t('networth'),i=>d.nw[i]]];
   const q=v=>`"${String(v).replace(/"/g,'""')}"`;
   const rows=[q(t(REAL?'sub-real':'sub-nom')),cols.map(c=>q(c[0])).join(','),...AGES.map((_,i)=>cols.map(c=>Math.round(c[1](i))).join(','))];
