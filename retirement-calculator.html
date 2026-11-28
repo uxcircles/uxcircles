@@ -1513,6 +1513,11 @@ window.addEventListener('beforeprint',fillPrint); // also covers the browser's o
 document.getElementById('btn-print').addEventListener('click',()=>{fillPrint();window.print();});
 
 // ───────────────────────── Boot ─────────────────────────
+// Moved from the old workers.dev address: it hands over what was saved there as #m=… — keep it as this visitor's own scenario
+(function(){const m=location.hash.match(/^#m=([\w-]*)/);if(!m)return;
+  try{const o=dec(m[1]);let cur=null;try{cur=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
+    if(o&&o.s&&o.s.P&&(!cur||cur.IS_SAMPLE))localStorage.setItem(STORE,JSON.stringify(o.s));}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);})();
 const hadSaved=load();
 const fromLink=loadShared();
 try{SHARED=localStorage.getItem(MINE)!==null;}catch(e){SHARED=fromLink;}
