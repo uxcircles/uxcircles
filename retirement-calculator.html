@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>退休現金流試算｜英國退休、移居台灣香港亞洲 · UX CIRCLES</title>
+<meta name="description" content="住在英國，想知道退休金、ISA 和房產夠不夠用到 99 歲？輸入你的數字，試算英國退休或移居台灣、香港、馬來西亞、日本後的現金流與淨資產。含英國所得稅、國家退休金、補繳 NI 與隨機市場模擬。免費、免註冊，資料不會上傳。">
+<link rel="canonical" href="https://ux-circles.com/retirement-calculator">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UX CIRCLES">
+<meta property="og:title" content="退休現金流試算｜英國退休、移居台灣香港亞洲">
+<meta property="og:description" content="輸入退休金、ISA、房產和生活費，看看錢能撐到幾歲。含英國稅、國家退休金、補繳 NI 和 400 種市場走勢模擬。免費、免註冊，數字不會上傳。">
+<meta property="og:url" content="https://ux-circles.com/retirement-calculator">
+<meta property="og:image" content="https://ux-circles.com/og/retirement-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ux-circles.com/og/retirement-calculator.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"退休現金流試算 · Retirement Cash Flow Simulator","url":"https://ux-circles.com/retirement-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["zh-Hant","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Retirement cash-flow and net-worth simulator for people in the UK, including moving to Taiwan, Hong Kong, Malaysia or Japan. Runs entirely in the browser.","creator":{"@type":"Organization","name":"UX CIRCLES","url":"https://ux-circles.com/professionals"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ── Design tokens: dark-first, champagne accent (light theme follows the system) ── */
+:root{
+  --font:'Inter','Noto Sans TC',system-ui,-apple-system,sans-serif;
+  --bg:#050505;--bg2:#0c0c0c;--bg3:#171717;--bg4:#2b2b2b;--border:#232323;--border-strong:#333;
+  --fg:#f5f5f4;--fg2:#a1a1a1;
+  --accent:#8b93f0;--accent-fg:#0b0c1f;--accent-soft:rgba(139,147,240,.16);
+  --pos:#34d399;--warn:#f2b25c;--bad:#f87171;--blue:#8b93f0;
+  --tab-on:#000;--shadow:rgba(0,0,0,.55);
+  --r-lg:20px;--r-md:12px;--r-sm:10px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f6f5f2;--bg2:#ffffff;--bg3:#f1f0ec;--bg4:#dcdad3;--border:#e6e4de;--border-strong:#d4d1c8;
+  --fg:#111110;--fg2:#62605a;--accent:#5b63d6;--accent-fg:#ffffff;--accent-soft:rgba(91,99,214,.14);
+  --pos:#059669;--warn:#b45309;--bad:#dc2626;--tab-on:#ffffff;--shadow:rgba(0,0,0,.10);color-scheme:light;}}
+:root[data-theme="light"]{--bg:#f6f5f2;--bg2:#ffffff;--bg3:#f1f0ec;--bg4:#dcdad3;--border:#e6e4de;--border-strong:#d4d1c8;
+  --fg:#111110;--fg2:#62605a;--accent:#5b63d6;--accent-fg:#ffffff;--accent-soft:rgba(91,99,214,.14);
+  --pos:#059669;--warn:#b45309;--bad:#dc2626;--tab-on:#ffffff;--shadow:rgba(0,0,0,.10);color-scheme:light;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv11","ss01";padding:0 max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));}
+button,input,select{font-family:inherit;}
+button{cursor:pointer;}
+[hidden]{display:none!important;}
+.page{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+
+/* ── Header ── */
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0 16px;border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.mark{flex-shrink:0;width:34px;height:34px;}
+.header h1{font-size:19px;font-weight:650;letter-spacing:-.02em;line-height:1.25;}
+.header p{font-size:12.5px;color:var(--fg2);margin-top:2px;line-height:1.45;}
+.hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+@media(max-width:640px){.header{padding:14px 0 12px;}.hdr-actions{width:100%;flex-wrap:nowrap;}.hdr-actions .pill{padding:0 11px;}.hdr-actions .seg{flex-shrink:0;}#lang{margin-left:auto;}}
+@media(max-width:360px){#lang-btn{padding:0 7px 0 9px;}.hdr-actions{gap:4px;}.hdr-actions .pill{padding:0 9px;}.hdr-actions .seg button{padding:0 9px;}}
+
+/* ── Buttons, tabs ── */
+.pill{white-space:nowrap;font-size:13px;font-weight:500;height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:transparent;color:var(--fg);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s;}
+.pill:hover{background:var(--bg3);}
+.pill.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600;}
+.pill.primary:hover{filter:brightness(1.06);background:var(--accent);}
+.pill:focus-visible,.seg button:focus-visible,.yn button:focus-visible,.crash-btn:focus-visible,.sec-toggle:focus-visible,.qm:focus-visible,.dock-bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.seg,.yn{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:var(--r-sm);background:var(--bg3);border:1px solid var(--border);}
+.seg button,.yn button{white-space:nowrap;font-size:13px;font-weight:500;height:30px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:none;color:var(--fg2);transition:color .15s,background .15s;}
+.seg button:hover,.yn button:hover{color:var(--fg);}
+.seg button.on,.yn button.on{background:var(--tab-on);color:var(--fg);border-color:var(--border);box-shadow:0 1px 2px var(--shadow);}
+
+/* ── Banners, privacy, toolbar ── */
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px 12px 16px;border-radius:var(--r-md);
+  background:var(--accent-soft);border:1px solid rgba(139,147,240,.35);font-size:13.5px;}
+.banner.shared{background:rgba(242,178,92,.10);border-color:rgba(242,178,92,.40);}
+.privacy{font-size:12.5px;color:var(--fg2);display:flex;gap:8px;align-items:flex-start;}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.toolbar .hint{flex-basis:100%;}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:600;box-shadow:0 8px 24px var(--shadow);}
+
+/* ── Controls ── */
+.controls{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;}
+.controls-title{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px 22px;}
+.ctrl-group{display:flex;flex-direction:column;gap:8px;}
+.ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.ctrl-row label{font-size:13px;font-weight:500;color:var(--fg);line-height:1.35;}
+.num-wrap{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:0 9px;transition:border-color .15s,box-shadow .15s;}
+.num-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.num-wrap .u{font-size:12px;color:var(--fg2);}
+.num-wrap input{width:84px;border:none;background:none;color:var(--fg);font-size:13.5px;font-weight:600;text-align:right;outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield;}
+.num-wrap input.short{width:40px;}
+.num-wrap input::-webkit-outer-spin-button,.num-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.hint{font-size:12px;color:var(--fg2);line-height:1.45;}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:999px;outline:none;
+  background:linear-gradient(to right,var(--accent) var(--p,0%),var(--bg4) var(--p,0%));}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.4);}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--accent);}
+input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--accent-soft);}
+.sel{font-size:13px;font-weight:500;height:32px;color:var(--fg);background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:0 8px;}
+.sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.paren{display:inline-block;}.nw{white-space:nowrap;}
+.qm{flex-shrink:0;width:17px;height:17px;border-radius:50%;border:1px solid var(--border-strong);background:transparent;color:var(--fg2);font-size:10.5px;font-weight:600;line-height:15px;padding:0;margin-left:5px;vertical-align:1px;}
+.qm:hover,.qm[aria-expanded="true"]{border-color:var(--accent);color:var(--accent);}
+.help{font-size:12.5px;line-height:1.6;color:var(--fg);background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;}
+.switch{position:relative;display:inline-block;width:38px;height:22px;flex-shrink:0;}
+.switch input{opacity:0;width:0;height:0;}
+.switch span{position:absolute;inset:0;background:var(--bg4);border-radius:22px;transition:.15s;}
+.switch span::before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.3);}
+.switch input:checked+span{background:var(--accent);}
+.switch input:checked+span::before{transform:translateX(16px);}
+.switch input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px;}
+.sec-head{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:-16px;border-top:1px solid var(--border);}
+.ctrl-grid>.sec-head:first-child{border-top:none;margin-top:0;}
+.ctrl-grid>.sec-head:first-child .sec-toggle{padding-top:4px;}
+.sec-head.off .sec-title{color:var(--fg2);}
+.sec-head.off .sec-sum{visibility:visible;}
+.sec-head.off .sec-arrow{visibility:hidden;}
+.sec-fields.off>*{display:none;}
+.sec-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;user-select:none;padding:16px 2px;border:none;background:none;color:var(--fg);font-size:15px;font-weight:650;letter-spacing:-.01em;width:100%;text-align:left;}
+.sec-title{flex-shrink:0;}
+.sec-sum{flex:1;min-width:0;text-align:right;font-size:12.5px;font-weight:500;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sec-toggle[aria-expanded="true"] .sec-sum{visibility:hidden;}
+.sec-head{padding-right:2px;}
+.sec-sw{margin-left:-2px;}
+.sec-head:hover .sec-arrow{color:var(--fg);}
+.sec-arrow{display:inline-flex;flex-shrink:0;padding:8px 0;color:var(--fg2);cursor:pointer;transition:transform .2s;}
+.sec-arrow.open{transform:rotate(90deg);}
+
+.sec-fields{display:contents;}
+.sec-fields>*:last-child{margin-bottom:16px;}
+.sec-fields.hidden>*{display:none;}
+.crash-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.crash-label{font-size:13px;font-weight:500;margin-right:4px;flex-basis:100%;}
+.crash-btn{font-size:12.5px;font-weight:500;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--fg2);transition:all .15s;}
+.crash-btn:hover{color:var(--fg);}
+.crash-btn.active{background:var(--tab-on);color:var(--fg);border-color:var(--warn);}
+
+/* ── Stats strip (one bordered block with dividers) ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.stat{padding:16px 18px;border-left:1px solid var(--border);min-width:0;}
+.stat:first-child{border-left:none;}
+@media(max-width:640px){.stats-row{grid-template-columns:1fr 1fr;}.stat:nth-child(3){border-left:none;}.stat:nth-child(n+3){border-top:1px solid var(--border);}}
+.stat .lbl{font-size:12.5px;color:var(--fg2);margin-bottom:4px;}
+.stat .val{font-size:28px;font-weight:650;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;}
+.stat .sub{font-size:12px;color:var(--fg2);margin-top:6px;line-height:1.5;}
+
+/* ── Cards ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;}
+.card-title{font-size:17px;font-weight:650;letter-spacing:-.02em;margin-bottom:3px;}
+.card-sub{font-size:13px;color:var(--fg2);margin-bottom:16px;line-height:1.55;}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:3px;}
+.card-head .card-title{margin-bottom:0;}
+.seg.sm button{height:26px;font-size:12px;padding:0 10px;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px;}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--fg2);}
+.ls{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.ls.line{width:18px;height:3px;border-radius:2px;}
+.chart-box{position:relative;height:340px;}
+.chart-box.s{height:260px;}
+@media(max-width:640px){.chart-box{height:280px;}.chart-box.s{height:220px;}.card{padding:18px 16px;}}
+.note{font-size:12.5px;color:var(--fg2);margin-top:14px;line-height:1.7;}
+.phases{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.pt{font-size:12px;padding:3px 9px;border-radius:8px;background:var(--bg3);color:var(--fg2);}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;}
+.scenario-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+@media(max-width:640px){.scenario-row{grid-template-columns:1fr;}}
+.sc-card{background:var(--bg3);border-radius:var(--r-md);padding:14px 16px;}
+.sc-label{font-size:12.5px;color:var(--fg2);}
+.sc-val{font-size:20px;font-weight:650;letter-spacing:-.02em;margin:3px 0;font-variant-numeric:tabular-nums;}
+.sc-sub{font-size:12px;color:var(--fg2);line-height:1.5;}
+.warn-box .ic{flex-shrink:0;margin-top:2px;}
+.pt .ic{vertical-align:-2px;}
+.warn-box{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:12px 14px;border-radius:var(--r-md);font-size:13.5px;font-weight:500;line-height:1.55;}
+.mc-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;}
+@media(max-width:640px){.mc-row{grid-template-columns:repeat(3,1fr);}}
+.mc-tile{background:var(--bg3);border-radius:var(--r-md);padding:12px 10px;text-align:center;}
+.mc-tile .a{font-size:12px;color:var(--fg2);}
+.mc-tile .v{font-size:24px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+
+/* ── Footer ── */
+.footer{font-size:12.5px;color:var(--fg2);line-height:1.75;border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:8px;}
+.more{margin-top:10px;}
+.more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:500;color:var(--fg);padding:4px 0;}
+.more summary::-webkit-details-marker{display:none;}
+.more summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s;opacity:.7;}
+.more[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px);}
+.more summary:hover{color:var(--accent);}
+.more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.more-body{margin-top:8px;padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;line-height:1.65;color:var(--fg2);}
+.more-body p+p{margin-top:6px;}
+.more-body ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+.more-body li b{color:var(--fg);font-weight:600;margin-right:6px;}
+.footer strong{color:var(--fg);font-weight:600;}
+.footer a{color:inherit;text-underline-offset:2px;}
+.credit a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--fg2);}
+.credit a:hover{color:var(--accent);}
+.credit strong{letter-spacing:.06em;}
+
+/* ── Floating bar + bottom sheet (narrow screens) ── */
+.dock{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;}
+.dock-bar{pointer-events:auto;width:100%;max-width:560px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:var(--bg2);color:var(--fg);border:1px solid var(--border-strong);border-radius:var(--r-lg);
+  box-shadow:0 12px 32px var(--shadow);text-align:left;font:inherit;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+.dock-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.dock-settings{font-size:12px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dock-result{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dock-cta{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-size:13.5px;font-weight:600;}
+.sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;max-height:62vh;display:flex;flex-direction:column;background:var(--bg2);border-top:1px solid var(--border-strong);border-radius:22px 22px 0 0;box-shadow:0 -12px 32px var(--shadow);
+  transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px);}
+.sheet.open{transform:none;}
+.sheet-head{flex-shrink:0;padding:8px 16px 12px;border-bottom:1px solid var(--border);touch-action:none;}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--bg4);margin:0 auto 10px;}
+.sheet-row{display:flex;align-items:center;gap:12px;}
+.sheet-close{flex-shrink:0;font-size:13px;font-weight:500;height:36px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:transparent;color:var(--fg);}
+.sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 16px;}
+.sheet .controls{border:none;background:none;padding:0;}
+.sheet .controls-title{display:none!important;}
+body.sheet-open{padding-bottom:calc(62vh + 24px);}
+body.dock-on{padding-bottom:100px;}
+.result-ok{color:var(--pos);}.result-warn{color:var(--warn);}.result-bad{color:var(--bad);}
+
+/* ── Wide screens: sticky sidebar ── */
+@media (min-width:1100px){
+  .page{max-width:1400px;display:grid;grid-template-columns:372px minmax(0,1fr);column-gap:20px;row-gap:16px;align-items:start;}
+  .page>*{grid-column:2;}
+  .page>.header,.page>.banner{grid-column:1/-1;}
+  #ctrl-home{grid-column:1;grid-row:3/span 30;align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;border-radius:var(--r-lg);scrollbar-width:thin;}
+  .ctrl-grid{grid-template-columns:1fr;}
+  .dock,.sheet{display:none!important;}
+}
+
+/* ── Onboarding ── */
+.ob{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px;}
+.ob-card{width:100%;max-width:580px;background:var(--bg2);border:1px solid var(--border-strong);border-radius:24px;padding:26px 24px 20px;box-shadow:0 24px 60px var(--shadow);}
+.ob-card h2{font-size:24px;font-weight:650;letter-spacing:-.03em;}
+.ob-card>p{font-size:14px;color:var(--fg2);margin:6px 0 16px;}
+.ob-q{padding:16px 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;}
+.ob-q .q{font-size:15px;font-weight:600;display:flex;gap:10px;align-items:center;}
+.ob-q .q b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);font-size:12px;color:var(--fg2);}
+.ob-fields{display:flex;flex-wrap:wrap;gap:10px 16px;}
+.ob-f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--fg2);}
+.ob-f .num-wrap{height:40px;padding:0 12px;align-self:flex-start;}
+.ob-f .num-wrap input{width:120px;font-size:15px;}
+.ob-f .num-wrap input.short{width:50px;}
+.ob-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px;}
+.ob-actions .pill{height:42px;font-size:14px;padding:0 18px;}
+.yn{align-self:flex-start;}
+.yn.dest{flex-wrap:wrap;}
+.lang{position:relative;}
+.ob-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+#ob-lang-slot .lang{margin-left:0;}
+#lang-btn{gap:4px;padding:0 10px 0 12px;}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:150px;padding:4px;background:var(--bg2);border:1px solid var(--border-strong);border-radius:var(--r-md);box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column;}
+.lang-menu button{text-align:left;font-size:13.5px;padding:9px 12px;border:none;border-radius:8px;background:none;color:var(--fg);display:flex;justify-content:space-between;gap:10px;}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--bg3);outline:none;}
+.lang-menu button[aria-checked="true"]::after{content:"✓";color:var(--accent);}
+
+/* ── Touch screens ── */
+@media (pointer:coarse){
+  .pill,.sel{min-height:40px;}
+  .seg button,.yn button,.crash-btn{min-height:36px;}
+  .sec-toggle{min-height:44px;}
+  .qm{position:relative;}
+  .qm::after{content:"";position:absolute;inset:-12px;}
+  .num-wrap{height:38px;}
+  input[type="range"]{height:6px;margin:10px 0;}
+  input[type="range"]::-webkit-slider-thumb{width:26px;height:26px;}
+}
+
+/* ── Print ── */
+@media print{
+  :root{--bg:#fff;--bg2:#fff;--bg3:#f4f4f4;--fg:#000;--fg2:#444;--border:#ccc;}
+  body{background:#fff;color:#000;padding:0;}
+  #ctrl-home,.dock,.sheet,.toolbar,.hdr-actions,.banner,.ob,.toast{display:none!important;}
+  .page{display:block!important;max-width:none;}
+  .page>*{margin-bottom:12px;}
+  .card,.stats-row{break-inside:avoid;}
+  #print-assump{display:block!important;}
+}
+#print-assump{display:none;font-size:11px;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="header">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="18" width="14" height="14" rx="3" fill="#3f4a7a"/><rect x="18" y="18" width="14" height="14" rx="3" fill="#5b63d6"/><rect x="18" y="2" width="14" height="14" rx="3" fill="#8b93f0"/></svg>
+      <div>
+        <h1 data-i18n="title">退休現金流 &amp; 淨資產試算</h1>
+        <p id="subtitle"></p>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <div class="seg" role="group" aria-label="money"><button id="m-real" type="button" data-i18n="m-real">今日幣值</button><button id="m-nom" type="button" data-i18n="m-nom">名目金額</button></div>
+      <button class="pill" type="button" id="btn-setup" data-i18n="btn-setup">重新輸入</button>
+      <div class="lang" id="lang">
+        <button class="pill" type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><span id="lang-cur">台</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="lang-menu" id="lang-menu" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-lang="tw" lang="zh-Hant-TW">中文（台灣）</button>
+          <button type="button" role="menuitemradio" data-lang="hk" lang="zh-Hant-HK">中文（香港）</button>
+          <button type="button" role="menuitemradio" data-lang="en" lang="en">English</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="banner" id="sample-banner" hidden>
+    <span data-i18n="sample-banner">目前顯示的是範例數字，不是你的情況。</span>
+    <button class="pill primary" type="button" id="btn-sample-setup" data-i18n="btn-mine">輸入我的數字</button>
+  </div>
+
+  <div class="banner shared" id="shared-banner" hidden>
+    <span data-i18n="shared-banner">你正在看別人分享的情境。修改不會影響對方。</span>
+    <button class="pill" type="button" id="btn-restore" data-i18n="btn-restore">回到我自己的數字</button>
+  </div>
+
+
+
+  <div class="stats-row">
+    <div class="stat"><div class="lbl" id="s-now-lbl"></div><div class="val" id="s-now">—</div><div class="sub" id="s-now-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-m1-lbl"></div><div class="val" id="s-m1">—</div><div class="sub" id="s-m1-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-m2-lbl"></div><div class="val" id="s-m2">—</div><div class="sub" id="s-m2-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-m3-lbl"></div><div class="val" id="s-m3">—</div><div class="sub" id="s-m3-label"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="card-summary">情境摘要</div>
+    <div class="card-sub" id="summary-sub"></div>
+    <div id="nw-warning" class="warn-box" hidden></div>
+    <div id="liq-warning" class="warn-box" hidden></div>
+    <div class="scenario-row" style="margin-top:12px">
+      <div class="sc-card"><div class="sc-label" id="sc-semi-lbl"></div><div class="sc-val" id="sc-semi-flow">—</div><div class="sc-sub" id="sc-semi-dur"></div></div>
+      <div class="sc-card"><div class="sc-label" id="sc-tw-lbl"></div><div class="sc-val" id="sc-tw-flow">—</div><div class="sc-sub" id="sc-tw-dur"></div><div class="sc-sub" id="sc-tw-bridge" style="margin-top:4px"></div></div>
+      <div class="sc-card"><div class="sc-label" data-i18n="sc-sipp-lbl">退休金可提領時・可持續月收入</div><div class="sc-val" id="sc-sipp-inc">—</div><div class="sc-sub" id="sc-sipp-sub"></div></div>
+    </div>
+  </div>
+
+  <div class="privacy">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:3px"><rect x="2.5" y="6" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" stroke-width="1.3"/></svg>
+    <span data-i18n="privacy">所有計算都在你的瀏覽器裡進行，輸入的數字不會上傳到任何伺服器，只會存在這台裝置上。</span>
+  </div>
+
+  <div class="toolbar">
+    <button class="pill" type="button" id="btn-share" data-i18n="btn-share">複製分享連結</button>
+    <button class="pill" type="button" id="btn-csv" data-i18n="btn-csv">下載 CSV</button>
+    <button class="pill" type="button" id="btn-print" data-i18n="btn-print">列印／存成 PDF</button>
+    <span class="hint" data-i18n="share-note">分享連結裡含有你輸入的數字，只傳給你信任的人。</span>
+  </div>
+  <div class="card" id="print-assump"></div>
+
+  <div id="ctrl-home"><div class="controls">
+    <div class="controls-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span data-i18n="ctrl-title">調整假設 — 拖動或直接輸入</span></div>
+    <div class="ctrl-grid" id="ctrl-grid"></div>
+  </div></div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="card-mc">成功機率（隨機模擬）</div>
+    <div class="card-sub" data-i18n="card-mc-sub"></div>
+    <div class="mc-row" id="mc-row"></div>
+    <div class="legend" id="lg-mc"></div>
+    <div class="chart-box s"><canvas id="mcChart"></canvas></div>
+    <p class="note" data-i18n="note-mc"></p>
+    <details class="more"><summary data-i18n="more-mc-s">了解模擬方式</summary><div class="more-body" data-i18n="note-mc-more"></div></details>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title" data-i18n="card-main">年度收支</div>
+      <div class="seg sm" data-view="flow"><button type="button" data-v="net" data-i18n="view-net">結餘</button><button type="button" data-v="io" data-i18n="view-io">收入與支出</button></div></div>
+    <div class="card-sub" id="main-sub"></div>
+    <div class="legend" id="lg-main"></div>
+    <div class="chart-box s"><canvas id="mainChart"></canvas></div>
+    <div class="phases" id="phase-labels"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="card-liq">資產走勢</div>
+    <div class="card-sub" data-i18n="card-liq-sub"></div>
+    <div class="legend" id="lg-liq"></div>
+    <div class="chart-box s"><canvas id="liqChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title" data-i18n="card-exp">支出細項</div>
+      <div class="seg sm" data-view="exp"><button type="button" data-v="group" data-i18n="view-group">概要</button><button type="button" data-v="detail" data-i18n="view-detail">詳細</button></div></div>
+    <div class="card-sub" data-i18n="card-exp-sub"></div>
+    <div class="legend" id="lg-exp"></div>
+    <div class="chart-box s"><canvas id="expChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title" data-i18n="card-inc">收入來源</div>
+      <div class="seg sm" data-view="inc"><button type="button" data-v="group" data-i18n="view-group">概要</button><button type="button" data-v="detail" data-i18n="view-detail">詳細</button></div></div>
+    <div class="card-sub" data-i18n="card-inc-sub"></div>
+    <div class="legend" id="lg-inc"></div>
+    <div class="chart-box s"><canvas id="incChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="card-nw">資產負債組成</div>
+    <div class="card-sub" data-i18n="card-nw-sub"></div>
+    <div class="legend" id="lg-nw"></div>
+    <div class="chart-box s"><canvas id="nwChart"></canvas></div>
+    <p class="note" id="note-nw"></p>
+    <details class="more"><summary data-i18n="more-nw-s">了解計算方式</summary><div class="more-body" data-i18n="note-nw-more"></div></details>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="card-resilience">崩盤韌性</div>
+    <div class="card-sub" data-i18n="card-resilience-sub"></div>
+    <div id="resilience-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;"></div>
+    <p class="note" data-i18n="note-resilience"></p>
+  </div>
+
+  <div class="footer">
+    <div data-i18n="disc-short"></div>
+    <details class="more"><summary data-i18n="more-foot-s">免責聲明、隱私與資料來源</summary><div class="more-body">
+      <p><strong data-i18n="disc-title">免責聲明</strong></p><p data-i18n="disc"></p>
+      <p><strong data-i18n="privacy-title">隱私</strong></p><p data-i18n="privacy-long"></p>
+      <p><strong data-i18n="src-title">資料來源</strong></p><p data-i18n="src"></p>
+    </div></details>
+    <div class="credit"><a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span data-i18n="credit-by">設計：</span><strong>UX CIRCLES</strong><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+  </div>
+</div>
+
+<div id="ctrl-dock" class="dock" hidden>
+  <button id="dock-bar" class="dock-bar" type="button" aria-controls="ctrl-sheet" aria-expanded="false">
+    <span class="dock-text"><span class="dock-settings" id="dock-settings"></span><span class="dock-result" id="dock-result"></span></span>
+    <span class="dock-cta"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span data-i18n="dock-cta">調整</span></span>
+  </button>
+</div>
+<div id="ctrl-sheet" class="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-result" aria-hidden="true">
+  <div class="sheet-head" id="sheet-head">
+    <div class="grab"></div>
+    <div class="sheet-row">
+      <span class="dock-text"><span class="dock-settings" id="sheet-settings"></span><span class="dock-result" id="sheet-result"></span></span>
+      <button class="sheet-close" id="sheet-close" type="button" data-i18n="sheet-close">收起</button>
+    </div>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="ob-title">
+  <form class="ob-card" id="ob-form" novalidate>
+    <div class="ob-head"><h2 id="ob-title" data-i18n="ob-title">先回答幾個問題</h2><div id="ob-lang-slot"></div></div>
+    <p data-i18n="ob-intro">大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。</p>
+    <div id="ob-body"></div>
+    <p class="privacy" style="margin-top:12px"><span data-i18n="privacy">所有計算都在你的瀏覽器裡進行，輸入的數字不會上傳到任何伺服器，只會存在這台裝置上。</span></p>
+    <div class="ob-actions">
+      <button class="pill" type="button" id="ob-sample" data-i18n="ob-sample">先看範例</button>
+      <button class="pill primary" type="submit" data-i18n="ob-go">看試算結果</button>
+    </div>
+  </form>
+</div>
+
+<script>
+'use strict';
+// ───────────────────────── Model constants ─────────────────────────
+const END_AGE=99;
+const THIS_YEAR=new Date().getFullYear();
+const INFL_UK=0.03;                      // UK CPI: UK costs, rent, service charge
+// Where you live in retirement. cost = suggested monthly living cost for a couple excl. rent (rough reference, £).
+// Costs abroad are entered in £ and grow with UK CPI: over the long run exchange rates tend to offset the
+// inflation gap between countries (purchasing power parity), so a lower local CPI does not make £ costs fall.
+const DESTS={
+  uk:{zh:'留在英國',en:'Stay in the UK',dzh:'海外',den:'overseas',din:'overseas',dto:'abroad',cost:0,frozen:false},
+  tw:{zh:'台灣',en:'Taiwan',dzh:'台灣',den:'Taiwan',din:'in Taiwan',dto:'to Taiwan',cost:1400,frozen:true},
+  hk:{zh:'香港',en:'Hong Kong',dzh:'香港',den:'Hong Kong',din:'in Hong Kong',dto:'to Hong Kong',cost:1900,frozen:true},
+  es:{zh:'西班牙',en:'Spain',dzh:'西班牙',den:'Spain',din:'in Spain',dto:'to Spain',cost:1400,frozen:false},
+  pt:{zh:'葡萄牙',en:'Portugal',dzh:'葡萄牙',den:'Portugal',din:'in Portugal',dto:'to Portugal',cost:1150,frozen:false},
+  my:{zh:'馬來西亞',en:'Malaysia',dzh:'馬來西亞',den:'Malaysia',din:'in Malaysia',dto:'to Malaysia',cost:900,frozen:true},
+  jp:{zh:'日本',en:'Japan',dzh:'日本',den:'Japan',din:'in Japan',dto:'to Japan',cost:1500,frozen:true},
+  other:{zh:'其他地方',en:'Somewhere else',dzh:'海外',den:'overseas',din:'overseas',dto:'abroad',cost:1500,frozen:null},   // 'other': the user says
+};
+const DEST_KEYS=Object.keys(DESTS);
+const dest=()=>DESTS[P.dest]||DESTS.tw;
+// UK State Pension is uprated only in the EEA, Switzerland and listed agreement countries (GOV.UK);
+// elsewhere it is frozen at the rate when you first get it or when you move abroad, whichever is later.
+const spFrozen=p=>p.move&&(DESTS[p.dest]?.frozen??!p.spUprated);
+// Hong Kong wording when Chinese is shown with HK terms (longest phrases first)
+const HK_TERMS=[['這間房子','這個物業'],['房貸餘額','按揭餘額'],['房貸','按揭'],['房產','物業'],['房屋','物業'],['房子','物業'],['房價','樓價'],['賣房','賣樓'],['租屋','租樓'],['房租','租金'],['報酬','回報'],['照護','護理'],['試算','計算'],['品質','質素'],['資訊','資訊']];
+const hkify=x=>HK_TERMS.reduce((a,[f,t])=>a.split(f).join(t),x);
+const sub=s=>typeof s!=='string'?s:(x=>LANG==='zh'&&P.terms==='hk'?hkify(x):x)(s.replace(/\{D\}/g,LANG==='zh'?dest().dzh:dest().den).replace(/\{inD\}/g,dest().din).replace(/\{toD\}/g,dest().dto));
+const PROP_GROWTH=0.03;                  // nominal house-price growth
+const BOND_RET=0.04, BOND_VOL=0.05, EQ_VOL=0.14;  // after you stop work: equity share × your rate + bond share × 4%
+const DEBT_RATE=0.06;                    // cost of borrowing an unfunded shortfall
+const SWR=0.04;                          // safe withdrawal rate used for the "sustainable income" card
+const PROP_CAPEX_YR=2000;                // repairs reserve while owning, UK CPI
+const SELL_COST=0.02;                    // agent + legal fees when selling
+const INC_TAX_BASIC=0.20, SIPP_TAX_FREE=0.25;
+// UK income tax (rest of UK, 2026/27). Thresholds frozen until April 2031, then assumed to rise with CPI.
+const PA=12570, BASIC_BAND=37700, ADD_RATE_FROM=125140, PA_TAPER_FROM=100000, FREEZE_END=2031;
+const LSA=268275;            // Lump Sum Allowance: lifetime cap on tax-free pension cash (not indexed)
+const NI_CLASS3_YR=957;      // voluntary Class 3 NI 2026/27: £18.40/wk × 52
+const threshF=i=>Math.pow(1+INFL_UK,Math.max(0,i-Math.max(0,FREEZE_END-THIS_YEAR)));
+// Property income (rent) is taxed 4 points higher from April 2027 — 24%/44%/49% (Budgets 2025 + 2026, England/Wales/NI).
+// Landlords' mortgage-interest credit follows the property basic rate (24%).
+const PROP_RATE_UP=0.04, PROP_RATE_FROM=2027;
+const DEBT_REPAY_YRS=5;      // borrowing is paid back from the pension within this many years …
+// … drawing each year up to the £100k taper point (no 45% band, no lost Personal Allowance) rather than in one taxable lump
+const paFor=(x,f)=>{let pa=PA*f; if(x>PA_TAPER_FROM*f) pa=Math.max(0,pa-(x-PA_TAPER_FROM*f)/2); return pa;};
+function incomeTax(x,f){
+  if(x<=0) return 0;
+  const pa=paFor(x,f);
+  const taxable=Math.max(0,x-pa), basic=Math.min(taxable,BASIC_BAND*f), add=Math.max(0,x-ADD_RATE_FROM*f), higher=Math.max(0,taxable-basic-add);
+  return basic*0.2+higher*0.4+add*0.45;
+}
+const RENT_A_ROOM=7500;                  // Rent-a-Room relief: lodger income up to this is tax-free
+const STATE_PENSION_FULL=12548;          // 2026/27 full new State Pension, today's £
+const STATE_PENSION_NI_FULL=35, STATE_PENSION_NI_MIN=10;
+// NI years: what you have now + one per year still working in the UK (until you stop work or move abroad)
+const ukWorkYears=p=>Math.max(0,Math.min(p.stopAge,p.move?p.retireAge:p.stopAge)-p.age);
+const niProj=p=>Math.min(35,p.niNow+ukWorkYears(p));
+// From April 2026, paying voluntary NI from abroad needs 10 years of UK residence or contributions (approximated by NI years)
+const niVolOK=p=>!p.move||niProj(p)>=10;
+// Spouse: own NI record and State Pension (same freeze rule); UK work ends at their stop age or the household move
+// first year's surplus per month, today's £ (what gets saved automatically)
+const monthlySave=()=>{try{const d=simulate(P,null);return Math.round((d.incReg[0]-d.expTotal[0]-d.tax[0])/12);}catch(e){return 0;}};
+const spUkYears=p=>Math.max(0,Math.min(p.spStopAge-p.spAge,p.move?p.retireAge-p.age:Infinity));
+const spNiProj=p=>Math.min(35,p.spNiNow+(p.spNiAccrue===false?0:spUkYears(p)));
+const niExtraEff=p=>niVolOK(p)?Math.max(0,Math.min(p.niExtra,35-niProj(p),spaFor(p.age)-p.stopAge)):0;
+const niTotal=p=>Math.min(35,niProj(p)+niExtraEff(p));
+const spToday=ni=>ni<STATE_PENSION_NI_MIN?0:Math.min(ni,STATE_PENSION_NI_FULL)/STATE_PENSION_NI_FULL*STATE_PENSION_FULL;
+// State Pension age by birth year (current law; birthday within the year ignored)
+const spaFor=age=>{const by=THIS_YEAR-age;return by<1960?66:by<1978?67:68;};
+
+// ───────────────────────── Defaults (example household) ─────────────────────────
+const TERMS_DEFAULT=(()=>{try{return /zh-(HK|MO)|yue/i.test(navigator.language||'')?'hk':'tw';}catch(e){return 'tw';}})();
+const SAMPLE={
+  niExtra:0,
+  age:40, semiAge:50, stopAge:60, dest:TERMS_DEFAULT, move:true, retireAge:50, sippAge:57,
+  sipp:200000, cash:30000, isa:70000, contrib:0,
+  spUprated:false,
+  terms:TERMS_DEFAULT,
+  osPen:0, osPenAge:60, osPenGr:4, osAnnMo:0, osAnnAge:65,
+  hasTw:true, twCash:40000, tw:80000, twProp:0, twPropLive:true,
+  salMo:4500, consultMo:1000, niNow:5,
+  hasProp:true, propVal:350000, mortBal:275000, mortRate:4.5, mortEnd:70, svcMo:194, roomMo:450,
+  afterMove:'let', rentMo:1600, rentEff:85,
+  rentTW:0, expUK:2100, expTW:TERMS_DEFAULT==='hk'?1900:1800,
+  kids:1, kidAge1:5, kidAge2:3, kidAge3:1, kidAge4:0, schoolMo:600, uniMo:500,
+  parentsN:2, parentMo:800, parentAge1:70, parentAge2:67, parentAge3:65, parentAge4:63, parentCareFrom:80, parentCareTo:90,
+  careStart:75, careMo:1200,
+  useKids:true, useParents:true, useOwnCare:true,
+  hasSpouse:true, spAge:40, spNiNow:5, spNiAccrue:true, spStopAge:60, spSalMo:0, spSipp:0,
+  retEq:50, saveCash:0,
+  sippGr:7, isaGr:6, twGr:6, cashGr:3.5, twCashGr:1.75, twPropGr:2.5,
+};
+let P={...SAMPLE};
+let IS_SAMPLE=true, REAL=true, LANG='zh';
+let CRASH={when:null,depth:0};
+let START_AGE=P.age, AGES=[];
+
+// ───────────────────────── i18n ─────────────────────────
+const T={zh:{
+ 'title':'退休現金流 &amp; 淨資產試算','m-real':'今日幣值','m-nom':'名目金額','btn-setup':'重新輸入','btn-mine':'輸入我的數字',
+ 'sample-banner':'目前顯示的是範例數字，不是你的情況。','ctrl-title':'調整假設 — 拖動或直接輸入','dock-cta':'調整','sheet-close':'收起',
+ 'privacy':'所有計算都在你的瀏覽器裡進行，輸入的數字不會上傳到任何伺服器，只會存在這台裝置上。',
+ 'sub-real':'金額以今日幣值顯示（已扣除 3% 英國通膨），方便和現在的生活費比較。',
+ 'sub-nom':'金額以名目英鎊顯示（未來實際看到的數字，含通膨）。',
+ 'card-mc':'成功機率（隨機模擬）','card-mc-sub':'在 400 種市場走勢下，不需要借貸就能付完生活費的機率',
+ 'note-mc':'每年的報酬會隨機上下波動，讓你看到「市場運氣」的影響。這不是預測。',
+ 'mc-to':a=>`到 ${a} 歲`,'leg-mc-band':'流動資產（10–90 百分位）','leg-mc-med':'中位數','leg-mc-fixed':'固定報酬','leg-ni':'自願補繳 NI',
+ 'btn-share':'複製分享連結','btn-csv':'下載 CSV','btn-print':'列印／存成 PDF','share-note':'分享連結裡含有你輸入的數字，只傳給你信任的人。',
+ 'shared-banner':'你正在看別人分享的情境。','btn-restore':'回到我自己的數字','copied':'已複製分享連結','copy-fail':'無法自動複製，請複製這個網址：',
+ 'more-nw-s':'了解計算方式',
+ 'more-mc-s':'了解模擬方式',
+ 'more-foot-s':'免責聲明、隱私與資料來源',
+ 'privacy-title':'隱私',
+ 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ ISA／投資 → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，只算進淨資產，不會賣掉。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
+ 'note-mc-more':'<ul><li><b>波動幅度</b>股票每年約 ±14%，債券約 ±5%；停止工作後依你設定的股債比例混合；海外資產和英國市場部分連動；現金不受影響。</li><li><b>報酬率</b>你設定的報酬率視為長期平均，所以中位數會接近固定報酬的結果。</li><li><b>怎麼看圖</b>陰影是第 10 到第 90 百分位，實線是中位數，虛線是固定報酬。</li><li><b>機率</b>「到 X 歲」是 400 種走勢中，一路不需要借貸、全靠流動資產付生活費的比例。</li></ul>',
+ 'disc-short':'僅供教育與試算參考，不保證計算正確，也不構成財務建議。所有計算都在你的瀏覽器裡進行，數字不會上傳。',
+ 'pa-title':'假設摘要','src-title':'資料來源','credit-by':'設計：',
+ 'src':'英國所得稅門檻凍結至 2031 年：<a href="https://www.gov.uk/government/publications/maintaining-income-tax-and-equivalent-national-insurance-contributions-thresholds-until-5-april-2031" target="_blank" rel="noopener">GOV.UK</a>；國家退休金 2026/27 全額每週 £241.30：<a href="https://www.gov.uk/new-state-pension/what-youll-get" target="_blank" rel="noopener">GOV.UK</a>；海外自願補繳 NI 新規定：<a href="https://www.gov.uk/government/publications/voluntary-national-insurance-contributions-for-periods-abroad-from-6-april-2026" target="_blank" rel="noopener">GOV.UK</a>；各地生活費參考值：依 <a href="https://wise.com/gb/cost-of-living/taiwan/taipei" target="_blank" rel="noopener">Wise</a>、Numbeo 與 Pacific Prime 的一家四口（不含房租）資料，按兩人約 60% 粗估。資料核對日期：2026 年 11 月。','on':'是','off':'否',
+ 'view-net':'結餘','view-io':'收入與支出','view-detail':'詳細','view-group':'概要',
+ 'main-sub-net':'每年收入減去支出和稅。綠色是有結餘、存起來；紅色是不夠用，要動用資產或借貸。',
+ 'main-sub-io':'綠色往上是經常性收入（薪資、租金、國家退休金），紅色往下是支出和稅；兩者的差額由資產補足。',
+ 'card-liq':'資產走勢','card-liq-sub':'流動資產是能拿來付生活費的錢；淨資產再加上房產、扣掉負債。',
+ 'leg-surplus':'結餘','leg-deficit':'不足','leg-living':'生活費','leg-housing':'房貸、管理費、維修','leg-care':'照護（父母＋自己）','leg-taxni':'所得稅與 NI','leg-drawn':'動用存款與投資',
+ 'card-summary':'情境摘要','summary-real':'以下金額為今日幣值','summary-nom':'以下金額為名目英鎊',
+ 'sc-semi-lbl-base':'半退休期間','sc-tw-lbl-base':'停止工作到退休金可提領','sc-semi-lbl-pos':'半退休期間・月結餘','sc-semi-lbl-neg':'半退休期間・月赤字','sc-tw-lbl-pos':'停工到退休金可提領・月結餘','sc-tw-lbl-neg':'停工到退休金可提領・月赤字','sc-sipp-lbl':'退休金可提領時・可持續月收入',
+ 'card-main':'年度收支','card-main-sub':'綠柱＝經常性收入（薪資、租金、國家退休金）· 紅柱＝支出＋稅 · 差額由流動資產支應 · 實線＝流動資產 · 虛線＝淨資產（右軸）',
+ 'card-exp':'支出細項','card-exp-sub':'加總等於主圖的紅柱','exp-sub-real':'加總等於主圖的紅柱。房貸月付是固定金額，以今日幣值看會被通膨稀釋，所以逐年變小，還清後歸零。',
+ 'card-inc':'收入來源','card-inc-sub':'經常性收入，加上動用資產補足的部分',
+ 'card-nw':'資產負債組成','card-nw-sub':'各項資產加總，扣掉負債就是淨資產。',
+ 'card-resilience':'崩盤韌性','card-resilience-sub':'不同崩盤情境下，流動資產第一次不夠用的年齡',
+ 'note-resilience':'紅色：退休金能提領前就不夠用。橙色：90 歲前用完。綠色：撐到 99 歲。',
+ 'disc-title':'免責聲明','disc':'本工具僅供教育與試算參考，不構成財務、稅務或投資建議。<br>・<b>不保證正確</b>：模型經過簡化，可能有錯誤或遺漏，我們不保證計算結果正確、完整或適用於你的情況，也不對依據本工具所做的決定負責。<br>・<b>法規會改變</b>：英國及其他國家的稅制、退休金、國家退休金和補繳 NI 規定經常調整；本工具依 2026 年 11 月的規定設計，之後可能過時。<br>・<b>匯率風險</b>：海外資產與海外生活費都以英鎊計算，沒有反映匯率波動；實際能用的錢可能因匯率而大幅增減。<br>・<b>假設只是假設</b>：未來報酬、通膨、房價、壽命都無法預測，結果完全取決於你輸入的數字。<br>做重大財務決定前，請諮詢受 FCA 監管的財務顧問；英國居民也可以使用免費的 MoneyHelper 服務。',
+ 'privacy-long':'本頁沒有後端、沒有帳號、不追蹤。你的數字只存在這台裝置的瀏覽器（localStorage），清除瀏覽資料就會刪除。',
+ 'ob-title':'先回答幾個問題','ob-intro':'大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。','ob-sample':'先看範例','ob-go':'看試算結果',
+ 'yes':'有','no':'沒有','yes2':'會','no2':'不會',
+ 'sec-profile':'基本資料','sec-timeline':'時間軸','sec-assets':'英國資產','sec-saving':'每月存錢（工作期間）','sec-abroad':'海外資產','sec-income':'工作收入與 NI','sec-property':'英國房產','sec-spending':'生活費','sec-spouse':'配偶／伴侶','sec-children':'子女','sec-parents':'長輩照護','sec-owncare':'自己老年照護','excluded':'不計入','none':'無','sec-returns':'報酬率與崩盤',
+ 'crash-label':'股市崩盤','crash-none':'無','crash-30pre':'−30% 停工前 5 年','crash-30ret':'−30% 停工當年','crash-40pre':'−40% 停工前 5 年',
+ 'crash-note':d=>`衝擊情境：退休金、ISA／投資與{D}資產在指定年份同時下跌 ${Math.round(d*100)}%。`,
+ 'leg-income':'經常性收入','leg-expense':'支出＋稅','leg-liq':'流動資產','leg-nw':'淨資產（含房產）',
+ 'leg-uk':'英國生活費','leg-tw':'{D}生活費','leg-house':'房貸＋管理費','leg-edu':'子女教育','leg-par':'父母照護','leg-self':'自己／配偶照護','leg-capex':'房屋維修','leg-tax':'所得稅',
+ 'leg-sal':'薪資／兼職','leg-rent':'租金收入','leg-sipp':'退休金提領','leg-isa':'ISA／投資提領','leg-twd':'海外投資提領','leg-sp':'國家退休金',
+ 'leg-sippA':'退休金（SIPP）','leg-isaA':'ISA／投資','leg-cashA':'現金存款','leg-cash':'動用現金存款','leg-prop':'房產淨值','leg-twA':'海外投資','leg-twCashA':'海外存款','leg-twPropA':'海外房產','leg-twcd':'動用海外存款','leg-osd':'海外退休金帳戶提領','leg-osann':'海外退休年金','leg-osPenA':'海外退休金帳戶','leg-spsal':'配偶收入','leg-spsp':'配偶國家退休金','leg-spsipp':'配偶退休金提領','leg-spsippA':'配偶退休金','leg-debt':'負債（借貸補缺口）',
+ 'stat-now':'現在','stat-stop':'停止工作時','stat-move':'移居{D}時','stat-sipp':'退休金可提領時','stat-spa':'國家退休金開始',
+ 'liquid':'流動資產','incl-locked':(v)=>`其中退休金 ${v} 尚未能提領`,'networth':'淨資產',
+ 'work-full':'全職','work-consult':m=>`半退休 £${m}/月`,'work-none':'不工作','loc-uk':'英國','loc-tw':'{D}','loc-mixed':'英國→{D}','phase-key':'圖表頂部色條：藍＝住英國，金＝住{D}',
+ 'sc-dur':(a,b,loc)=>`Age ${a}–${b} 平均・${loc}`,'sc-none-consult':'沒有半退休期','sc-none-bridge':'沒有空窗','sc-no-bridge-sub':'停止工作時退休金已可提領',
+ 'sc-bridge':(pool,gap)=>`可用的現金＋投資 ${pool}，這段期間缺口共 ${gap}`,
+ 'sc-sipp-sub':(v,debt)=>`（退休金 ${v}${debt?` − 負債 ${debt}`:''}）× 4% ＋ 淨租金 ＋ 國家退休金`,
+ 'nw-ok':e=>`淨資產全程為正，計畫可持續到 Age ${e}。`,
+ 'nw-bad':a=>`淨資產（含房產）在 Age ${a} 歸零：累計借貸超過你擁有的一切，賣房也還不清。`,
+ 'nw-warn':a=>`淨資產（含房產）在 Age ${a} 歸零。活得比這更久的話，賣房也不夠——有長壽風險。`,
+ 'liq-ok':e=>`流動資產（退休金＋ISA／投資＋{D}）全程夠用，可撐到 Age ${e}。`,
+ 'liq-noprop':a=>`流動資產在 Age ${a} 用完，之後沒有其他資產可以支應，只能借貸。可以考慮降低支出、晚點停止工作或多存退休金。`,
+ 'nw-noprop':a=>`淨資產從 Age ${a} 起變成負數（累計借貸）。`,
+ 'liq-85':a=>`流動資產在 Age ${a} 用完，之後只剩房產。不能或不想賣房的話，會面臨現金流危機。`,
+ 'liq-90':a=>`流動資產在 Age ${a} 用完，之後只剩房產可變現。可以考慮降低支出、晚點停止工作或多存退休金。`,
+ 'liq-91':a=>`流動資產可撐到 Age ${a}（90 歲後才見底），長壽風險中等。`,
+ 'liq-bridge':(a,y,debt)=>`流動資產在 Age ${a} 用完，但退休金還要 ${y} 年才能提領——這段期間需要借貸約 ${debt} 才能維持生活。`,
+ 'liq-again':a=>` 退休金能提領後，流動資產會在 Age ${a} 再次用完。`,
+ 'res-safe':'全程足夠','res-safe-sub':'流動資產撐到 Age 99',
+ 'res-danger':a=>`Age ${a} 出現缺口`,'res-danger-sub':(y,z)=>`退休金能提領前 ${y} 年就付不出來`+(z?` · 淨資產 Age ${z} 歸零`:''),
+ 'res-ok':a=>`Age ${a} 流動資產用完`,'res-ok-sub':z=>z?`之後靠借貸／房產 · 淨資產 Age ${z} 歸零`:`之後靠房產撐到 Age 99`,
+ 'scen':['無崩盤','−30% 停工前 5 年','−30% 停工當年','−40% 停工前 5 年'],
+ 'note-nw':'每年先用薪資、租金和國家退休金支付支出；不夠的部分依序動用現金、投資、海外投資，最後才是退休金。全部用完仍不足時，記為借貸。',
+ 'yr':'yr','mo':'/月','age-u':'歲','yrs-u':'年',
+ 'dock-settings':(p)=>`全職到 ${p.semiAge} · 退休 ${p.stopAge}${p.move?` · 移居 ${p.retireAge}`:''} · 退休金 ${p.sippAge}`,
+ 'dock-liq':a=>a?`流動資產 ${a} 歲用完`:'流動資產撐過 99 歲','dock-nw':a=>a?`淨資產 ${a} 歲歸零`:'淨資產全程為正',
+ 'axis-flow':'年收支','axis-assets':'資產','net-bal':'年結餘','funded':'由流動資產支應','unfunded':'無資產可支應（借貸）','acc-debt':'累計負債','total':'合計',
+ // onboarding
+ 'q-age':'你現在幾歲？','q-spouse':'有配偶或伴侶嗎？','q-spouse-sub':'他會有自己的一份國家退休金。他的存款如果已經算在下面的數字裡，就不用另外填。','f-spAge':'配偶幾歲','f-spNiNow':'配偶在英國繳 NI 幾年了','f-spSalMo':'配偶每月稅後收入（已含在你的收入裡就填 0）','q-pension':'你有多少錢？','f-sipp':'退休金（SIPP＋職場退休金）','f-cash':'現金存款（含 Cash ISA、定存）','f-isa':'ISA 與投資帳戶（股票、基金）','q-tw':'你有英國以外的資產嗎？','q-tw-sub':'例如在台灣的存款、股票、房子、勞退。以英鎊輸入。','q-tw-sub@hk':'例如在香港的存款、股票、物業、強積金。以英鎊輸入。','f-twCash':'存款','f-tw':'投資（股票、基金）','f-twProp':'房產市值','f-osPen':'退休金帳戶（例如勞退）','f-osPen@hk':'退休金帳戶（例如強積金）',
+ 'q-prop':'你有英國房產嗎？','f-propVal':'市值','f-mortBal':'房貸餘額','f-mortPayMo':'每月房貸還款','f-mortYears':'還剩幾年還清',
+ 'q-work':'你的工作','f-salMo':'每月稅後收入','f-stopAge':'打算幾歲完全停止工作','f-niNow':'在英國工作、繳 NI 幾年了',
+ 'q-move':'退休後住在哪裡？','f-retireAge':'幾歲搬','f-expTW':'當地每月生活費（不含房租，已帶入參考值）','f-rentTW':'當地每月房租（住自己或家人的房子填 0）',
+ 'q-spend':'每月生活費（英國）','f-expUK':'不含房貸（房產那題已另外計算）；如果租屋，請把房租算進來','q-kids':'有幾個孩子需要你負擔教育費？','f-kids':'人數',
+},en:{
+ 'title':'Retirement Cash Flow &amp; Net Worth','m-real':"Today's £",'m-nom':'Nominal £','btn-setup':'Edit','btn-mine':'Enter my numbers',
+ 'sample-banner':'You are looking at example numbers, not your situation.','ctrl-title':'Assumptions — drag or type','dock-cta':'Adjust','sheet-close':'Done',
+ 'privacy':'Everything is calculated in your browser. Your numbers are never uploaded — they stay on this device.',
+ 'sub-real':"Amounts in today's money (3% UK inflation removed), so you can compare them with what things cost now.",
+ 'sub-nom':'Amounts in nominal pounds (the future figures you will actually see, inflation included).',
+ 'card-mc':'Chance of Success (random simulation)','card-mc-sub':'Across 400 market paths, the chance living costs are covered without borrowing',
+ 'note-mc':'Each year’s return moves up or down at random, to show how much market luck matters. It is not a forecast.',
+ 'mc-to':a=>`To age ${a}`,'leg-mc-band':'Liquid assets (10th–90th pct)','leg-mc-med':'Median','leg-mc-fixed':'Fixed returns','leg-ni':'Voluntary NI',
+ 'btn-share':'Copy share link','btn-csv':'Download CSV','btn-print':'Print / save PDF','share-note':'The share link contains your numbers — only send it to people you trust.',
+ 'shared-banner':'You are viewing a scenario someone shared with you.','btn-restore':'Back to my own numbers','copied':'Share link copied','copy-fail':"Couldn't copy automatically — copy this link:",
+ 'more-nw-s':'How it works',
+ 'more-mc-s':'How the simulation works',
+ 'more-foot-s':'Disclaimer, privacy and sources',
+ 'privacy-title':'Privacy',
+ 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off).</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set and counts in net worth only; it is never sold.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list — Taiwan, Hong Kong, Malaysia, Japan and others — it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
+ 'note-mc-more':'<ul><li><b>How much it moves</b>Shares about ±14% a year, bonds about ±5%; after you stop work they mix in the share you set; overseas assets partly move with the UK market; cash does not move.</li><li><b>Returns</b>The rates you set are treated as long-run averages, so the median lands close to the fixed-return result.</li><li><b>Reading the chart</b>Shading is the 10th–90th percentile, the solid line the median, the dashed line fixed returns.</li><li><b>The percentages</b>“To age X” is the share of 400 paths where living costs are paid from liquid assets all the way, without borrowing.</li></ul>',
+ 'disc-short':'For education and illustration only — no guarantee of accuracy, and not financial advice. Everything runs in your browser; your numbers are never uploaded.',
+ 'pa-title':'Assumptions','src-title':'Sources','credit-by':'Designed by ',
+ 'src':'Income tax thresholds frozen to 2031: <a href="https://www.gov.uk/government/publications/maintaining-income-tax-and-equivalent-national-insurance-contributions-thresholds-until-5-april-2031" target="_blank" rel="noopener">GOV.UK</a>; full new State Pension 2026/27 £241.30/week: <a href="https://www.gov.uk/new-state-pension/what-youll-get" target="_blank" rel="noopener">GOV.UK</a>; voluntary NI from abroad: <a href="https://www.gov.uk/government/publications/voluntary-national-insurance-contributions-for-periods-abroad-from-6-april-2026" target="_blank" rel="noopener">GOV.UK</a>; living-cost references: family-of-four figures excluding rent from <a href="https://wise.com/gb/cost-of-living/taiwan/taipei" target="_blank" rel="noopener">Wise</a>, Numbeo and Pacific Prime, scaled to about 60% for a couple. Checked November 2026.','on':'Yes','off':'No',
+ 'view-net':'Balance','view-io':'In & out','view-detail':'Detailed','view-group':'Summary',
+ 'main-sub-net':'Each year\u2019s income minus spending and tax. Green is a surplus you save; red is a shortfall paid from assets or borrowing.',
+ 'main-sub-io':'Green above the line is recurring income (salary, rent, State Pension); red below is spending and tax. The gap is covered from assets.',
+ 'card-liq':'Assets over time','card-liq-sub':'Liquid assets can pay living costs; net worth adds property and subtracts debt.',
+ 'leg-surplus':'Surplus','leg-deficit':'Shortfall','leg-living':'Living costs','leg-housing':'Mortgage, service charge, repairs','leg-care':'Care (parents + own)','leg-taxni':'Income tax & NI','leg-drawn':'Drawn from savings & investments',
+ 'card-summary':'Summary','summary-real':"Figures below are in today's money",'summary-nom':'Figures below are nominal',
+ 'sc-semi-lbl-base':'Semi-retirement','sc-tw-lbl-base':'Stop work → pension access','sc-semi-lbl-pos':'Semi-retirement — monthly surplus','sc-semi-lbl-neg':'Semi-retirement — monthly deficit','sc-tw-lbl-pos':'Stop work → pension access — monthly surplus','sc-tw-lbl-neg':'Stop work → pension access — monthly deficit','sc-sipp-lbl':'Sustainable monthly income at pension access',
+ 'card-main':'Yearly cash flow','card-main-sub':'Green = recurring income (salary, rent, State Pension) · Red = spending + tax · the gap comes from liquid assets · Solid = liquid assets · Dashed = net worth (right axis)',
+ 'card-exp':'Spending Breakdown','card-exp-sub':'Adds up to the red bars on the main chart','exp-sub-real':"Adds up to the red bars on the main chart. Mortgage payments are fixed in pounds, so in today's money inflation shrinks them each year until they stop.",
+ 'card-inc':'Income Sources','card-inc-sub':'Recurring income, plus what is drawn from assets to cover the gap',
+ 'card-nw':'Assets & Liabilities','card-nw-sub':'Everything you own, minus debt, is your net worth.',
+ 'card-resilience':'Crash Resilience','card-resilience-sub':'Age at which liquid assets first fall short, for each crash',
+ 'note-resilience':'Red: runs short before the pension can be drawn. Orange: runs out before 90. Green: lasts to 99.',
+ 'disc-title':'Disclaimer','disc':'This tool is for education and illustration only and is not financial, tax or investment advice.<br>・<b>No guarantee of accuracy</b>: the model is simplified and may contain errors or omissions. We do not guarantee that results are correct, complete or right for your situation, and accept no responsibility for decisions based on them.<br>・<b>Rules change</b>: tax, pensions, the State Pension and voluntary NI rules in the UK and elsewhere change often. The tool reflects rules as of November 2026 and may go out of date.<br>・<b>Exchange-rate risk</b>: assets and living costs abroad are worked out in pounds and ignore currency movements; what you can actually spend may rise or fall sharply with exchange rates.<br>・<b>Assumptions are assumptions</b>: future returns, inflation, house prices and lifespan cannot be predicted; results depend entirely on the numbers you enter.<br>Before making major financial decisions, speak to an FCA-regulated financial adviser; UK residents can also use the free MoneyHelper service.',
+ 'privacy-long':'No back end, no accounts, no tracking. Your numbers live only in this browser (localStorage) and are deleted when you clear site data.',
+ 'ob-title':'A few quick questions','ob-intro':"About a minute. You can fine-tune everything with the sliders afterwards. Use pounds in today's money.",'ob-sample':'Show an example','ob-go':'See my results',
+ 'yes':'Yes','no':'No','yes2':'Yes','no2':'No',
+ 'sec-profile':'About you','sec-timeline':'Timeline','sec-assets':'UK assets','sec-saving':'Monthly saving (while working)','sec-abroad':'Assets abroad','sec-income':'Work & NI','sec-property':'UK property','sec-spending':'Living costs','sec-spouse':'Partner','sec-children':'Children','sec-parents':"Parents' care",'sec-owncare':'Own care in old age','excluded':'Not included','none':'None','sec-returns':'Returns & crashes',
+ 'crash-label':'Market crash','crash-none':'None','crash-30pre':'−30% 5 yrs before stopping','crash-30ret':'−30% the year you stop','crash-40pre':'−40% 5 yrs before stopping',
+ 'crash-note':d=>`Crash scenario: pension, ISA/investments and assets {inD} all drop ${Math.round(d*100)}% in that year.`,
+ 'leg-income':'Recurring income','leg-expense':'Spending + tax','leg-liq':'Liquid assets','leg-nw':'Net worth (incl. property)',
+ 'leg-uk':'UK living','leg-tw':'Living {inD}','leg-house':'Mortgage + service charge','leg-edu':'Children','leg-par':"Parents' care",'leg-self':'Own / spouse care','leg-capex':'Repairs','leg-tax':'Income tax',
+ 'leg-sal':'Salary / part-time','leg-rent':'Rent received','leg-sipp':'Pension drawdown','leg-isa':'ISA / investments drawn','leg-twd':'Investments abroad drawn','leg-sp':'State Pension',
+ 'leg-sippA':'Pension (SIPP)','leg-isaA':'ISA / investments','leg-cashA':'Cash savings','leg-cash':'Cash savings drawn','leg-prop':'Property equity','leg-twA':'Investments abroad','leg-twCashA':'Savings abroad','leg-twPropA':'Property abroad','leg-twcd':'Savings abroad drawn','leg-osd':'Pension pot abroad drawn','leg-osann':'Pension income abroad','leg-osPenA':'Pension pot abroad','leg-spsal':"Partner's pay",'leg-spsp':"Partner's State Pension",'leg-spsipp':"Partner's pension drawn",'leg-spsippA':"Partner's pension",'leg-debt':'Debt (unfunded gap)',
+ 'stat-now':'Today','stat-stop':'When you stop work','stat-move':'When you move','stat-sipp':'Pension access','stat-spa':'State Pension starts',
+ 'liquid':'liquid','incl-locked':(v)=>`incl. ${v} pension not yet accessible`,'networth':'Net worth',
+ 'work-full':'Full-time','work-consult':m=>`Semi-retired £${m}/mo`,'work-none':'Not working','loc-uk':'UK','loc-tw':'{D}','loc-mixed':'UK→{D}','phase-key':'Top strip: blue = living in UK, gold = living {inD}',
+ 'sc-dur':(a,b,loc)=>`Age ${a}–${b} average · ${loc}`,'sc-none-consult':'No semi-retirement phase','sc-none-bridge':'No gap','sc-no-bridge-sub':'Pension is already accessible when work stops',
+ 'sc-bridge':(pool,gap)=>`Cash + investments available ${pool} vs total gap ${gap}`,
+ 'sc-sipp-sub':(v,debt)=>`(Pension ${v}${debt?` − debt ${debt}`:''}) × 4% + net rent + State Pension`,
+ 'nw-ok':e=>`Net worth stays positive — the plan holds to Age ${e}.`,
+ 'nw-bad':a=>`Net worth (incl. property) hits zero at Age ${a}: borrowing exceeds everything you own, even after selling the home.`,
+ 'nw-warn':a=>`Net worth (incl. property) hits zero at Age ${a}. Live longer than that and even selling the home won't cover it — longevity risk.`,
+ 'liq-ok':e=>`Liquid assets (pension + ISA/investments + assets {inD}) last to Age ${e}.`,
+ 'liq-noprop':a=>`Liquid assets run out at Age ${a} and there is nothing else to draw on — only borrowing. Consider spending less, working longer or saving more into your pension.`,
+ 'nw-noprop':a=>`Net worth turns negative (accumulated borrowing) from Age ${a}.`,
+ 'liq-85':a=>`Liquid assets run out at Age ${a}; only property is left. Cash-flow crisis if you can't or won't sell.`,
+ 'liq-90':a=>`Liquid assets run out at Age ${a}; only property is left after that. Consider spending less, working longer or saving more into your pension.`,
+ 'liq-91':a=>`Liquid assets last to Age ${a} (after 90). Moderate longevity risk.`,
+ 'liq-bridge':(a,y,debt)=>`Liquid assets run out at Age ${a}, but the pension can only be drawn ${y} years later — about ${debt} must be borrowed in between.`,
+ 'liq-again':a=>` After pension access, liquid assets run out again at Age ${a}.`,
+ 'res-safe':'Covered throughout','res-safe-sub':'Liquid assets last to Age 99',
+ 'res-danger':a=>`Gap from Age ${a}`,'res-danger-sub':(y,z)=>`${y} yrs before pension access`+(z?` · net worth zero at ${z}`:''),
+ 'res-ok':a=>`Liquid gone at Age ${a}`,'res-ok-sub':z=>z?`Then borrowing/property · net worth zero at ${z}`:'Then property carries it to Age 99',
+ 'scen':['No crash','−30% 5 yrs before stopping','−30% the year you stop','−40% 5 yrs before stopping'],
+ 'note-nw':'Each year salary, rent and State Pension pay the bills first. Any shortfall comes from cash, then investments, then investments abroad, and the pension last. If everything runs out, the rest is borrowed.',
+ 'yr':'yr','mo':'/mo','age-u':'','yrs-u':'yrs',
+ 'dock-settings':(p)=>`Full-time to ${p.semiAge} · Stop ${p.stopAge}${p.move?` · Move ${p.retireAge}`:''} · Pension ${p.sippAge}`,
+ 'dock-liq':a=>a?`Liquid gone at ${a}`:'Liquid lasts past 99','dock-nw':a=>a?`net worth zero at ${a}`:'net worth stays positive',
+ 'axis-flow':'Annual','axis-assets':'Assets','net-bal':'Net balance','funded':'Funded from liquid assets','unfunded':'Unfunded (borrowed)','acc-debt':'Accumulated debt','total':'Total',
+ 'q-age':'How old are you?','q-spouse':'Do you have a partner or spouse?','q-spouse-sub':'They get their own State Pension. If their savings are already in the numbers below, there is nothing else to add.','f-spAge':'Partner age','f-spNiNow':'Partner NI years in the UK so far','f-spSalMo':'Partner take-home pay per month (0 if already in yours)','q-pension':'What do you have saved?','f-sipp':'Pensions (SIPP + workplace)','f-cash':'Cash savings (incl. Cash ISA)','f-isa':'Stocks & Shares ISA and investments','q-tw':'Do you have assets outside the UK?','q-tw-sub':'For example savings, shares, a home or an MPF in Taiwan or Hong Kong. Enter in pounds.','f-twCash':'Savings','f-tw':'Investments (shares, funds)','f-twProp':'Property value','f-osPen':'Pension pot (MPF, Taiwan labour pension)',
+ 'q-prop':'Do you own UK property?','f-propVal':'Market value','f-mortBal':'Mortgage left','f-mortPayMo':'Monthly mortgage payment','f-mortYears':'Years left to pay',
+ 'q-work':'Your work','f-salMo':'Monthly take-home pay','f-stopAge':'Age you plan to stop working completely','f-niNow':'Years worked in the UK (paying NI) so far',
+ 'q-move':'Where will you live in retirement?','f-retireAge':'At what age','f-expTW':'Monthly living costs there (excl. rent; a reference is filled in)','f-rentTW':'Monthly rent there (0 if you will live in your own or family home)',
+ 'q-spend':'Monthly living costs (UK)','f-expUK':'Excluding mortgage (already counted in the property question); if you rent, include rent','q-kids':'How many children will you pay education costs for?','f-kids':'Children',
+}};
+const isHK=()=>LANG==='zh'&&P.terms==='hk';
+const t=(k,...a)=>{const v=(isHK()&&T.zh[k+'@hk']!==undefined)?T.zh[k+'@hk']:(T[LANG][k]??T.zh[k]??k);return sub(typeof v==='function'?v(...a):v);};
+
+// ───────────────────────── Control definitions ─────────────────────────
+const SECS=[
+ {id:'profile',open:true,sum:()=>`${P.age}${t('age-u')}`},
+ {id:'spouse',sw:'hasSpouse',sum:()=>P.hasSpouse?(LANG==='zh'?`${P.spAge} 歲・NI ${spNiProj(P)} 年`:`${P.spAge} · NI ${spNiProj(P)} yrs`):t('excluded')},
+ {id:'timeline',open:true,sum:()=>LANG==='zh'?`${P.stopAge} 歲退休${P.move?`・${P.retireAge} 歲移居`:''}`:`Stop ${P.stopAge}${P.move?` · move ${P.retireAge}`:''}`},
+ {id:'assets',open:true,sum:()=>fmt(P.sipp+P.cash+P.isa)},
+ {id:'saving',sum:()=>{const m=monthlySave();return (m>=0?'+':'−')+'£'+Math.abs(m).toLocaleString()+t('mo');}},
+ {id:'abroad',sw:'hasTw',sum:()=>P.hasTw?fmt(P.twCash+P.tw+P.twProp+P.osPen):t('excluded')},
+ {id:'income',sum:()=>`£${P.salMo.toLocaleString()}${t('mo')}・NI ${niProj(P)}${LANG==='zh'?' 年':' yrs'}`},
+ {id:'property',sw:'hasProp',sum:()=>P.hasProp?fmt(P.propVal):t('excluded')},
+ {id:'spending',sum:()=>`£${P.expUK.toLocaleString()}${t('mo')}`},
+ {id:'children',sw:'useKids',sum:()=>!P.useKids?t('excluded'):P.kids?(LANG==='zh'?`${P.kids} 位`:`${P.kids}`):t('none')},
+ {id:'parents',sw:'useParents',sum:()=>!P.useParents?t('excluded'):P.parentsN?(LANG==='zh'?`${P.parentsN} 位`:`${P.parentsN}`):t('none')},
+ {id:'owncare',sw:'useOwnCare',sum:()=>!P.useOwnCare?t('excluded'):LANG==='zh'?`${P.careStart} 歲起・${P.hasSpouse?2:1} 人`:`From ${P.careStart} · ${P.hasSpouse?2:1}`},
+ {id:'returns',sum:()=>`${P.sippGr}% / ${P.isaGr}%`},
+];
+const L=(zh,en,hk)=>({zh,en,hk});
+const lt=l=>isHK()&&l.hk?l.hk:l[LANG];
+const ageMin=()=>P.age;
+const DEF=[
+ {k:'age',sec:'profile',min:25,max:75,step:1,u:'age',l:L('現在年齡','Your age now')},
+ {k:'semiAge',sec:'timeline',min:ageMin,max:80,step:1,u:'age',l:L('全職工作到幾歲（之後半退休）','Full-time work until (then semi-retire)')},
+ {k:'stopAge',sec:'timeline',min:ageMin,max:85,step:1,u:'age',l:L('完全停止工作','Stop working completely'),hint:()=>{const a=P.semiAge,b=P.stopAge;return b<=a?(LANG==='zh'?'不經過半退休，直接退休':'Straight to full retirement'):(LANG==='zh'?`半退休 ${a}–${b-1} 歲`:`Semi-retired ${a}–${b-1}`);}},
+ {k:'dest',sec:'timeline',type:'select',opts:DEST_KEYS.map(k=>[k,L(DESTS[k].zh,DESTS[k].en)]),l:L('退休後住在哪裡','Where you retire')},
+ {k:'spUprated',sec:'timeline',type:'toggle',l:L('當地的英國國家退休金每年會調漲','UK State Pension is uprated there'),show:()=>P.dest==='other',help:L('只有住在歐洲經濟區、瑞士，或美國、菲律賓、以色列、土耳其等與英國有協定的國家，國家退休金才會每年調漲；其他國家會凍結。請查 GOV.UK 的「State Pensions: annual increases if you live abroad」。','The UK State Pension rises each year only if you live in the EEA, Switzerland or an agreement country such as the USA, the Philippines, Israel or Turkey; elsewhere it is frozen. See GOV.UK, "State Pensions: annual increases if you live abroad".')},
+ {k:'retireAge',sec:'timeline',min:ageMin,max:90,step:1,u:'age',l:L('移居年齡','Age you move'),show:()=>P.move},
+ {k:'sippAge',sec:'timeline',min:55,max:68,step:1,u:'age',l:L('退休金可提領年齡','Pension access age'),hint:()=>LANG==='zh'?'2028 年 4 月起最低 57 歲':'Minimum 57 from April 2028',help:L('SIPP 和職場退休金最早能提領的年齡。目前是 55 歲，2028 年 4 月起提高到 57 歲。國家退休金是另一筆錢，見 NI 年資。','The earliest age you can draw a SIPP or workplace pension: 55 now, rising to 57 in April 2028. The State Pension is separate — see NI years.')},
+ {k:'sipp',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('退休金（SIPP＋職場退休金）','Pensions (SIPP + workplace)'),help:L('SIPP、公司的 DC 退休金帳戶等，可以自己投資、到一定年齡才能提領的錢。每次提領的 25% 免稅（一生上限 £268,275），其餘算所得。確定給付（DB）退休金不在此列。','Money in a SIPP or workplace defined-contribution pension: invested, and locked until pension age. 25% of each withdrawal is tax-free (lifetime cap £268,275); the rest is taxed as income. Defined-benefit pensions are not covered here.')},
+ {k:'cash',sec:'assets',min:0,max:1000000,step:1000,u:'£',l:L('現金存款（含 Cash ISA、定存）','Cash savings (incl. Cash ISA, fixed-term)'),help:L('銀行存款、Cash ISA、定存、Premium Bonds 等不會跟著股市漲跌的錢。缺錢時最先動用，用存款利率計算，不受崩盤影響。','Bank accounts, Cash ISAs, fixed-term deposits, Premium Bonds — money that does not move with the stock market. Used first when there is a shortfall; grows at the savings rate and is not hit by crashes.')},
+ {k:'isa',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('ISA 與投資帳戶（股票、基金）','Stocks & Shares ISA and investments'),help:L('Stocks & Shares ISA、一般投資帳戶裡的股票和基金，隨時可以賣出。會跟著股市漲跌。現金用完後才動用；工作期間每年的結餘也會投入這裡。','Shares and funds in a Stocks & Shares ISA or general investment account — sellable any time, but they move with the market. Drawn after cash runs out; any yearly surplus while working is invested here.')},
+ {k:'contrib',sec:'saving',min:0,max:5000,step:50,u:'£',l:L('每月退休金提撥（從薪資扣除，含雇主）','Monthly pension contributions (from pay, incl. employer)'),help:L('每月放進退休金的總額，包括你自己、雇主和稅務減免。只在全職期間計算。','Everything paid into your pension each month — you, your employer and tax relief. Counted only while full-time.')},
+ {k:'saveCash',sec:'saving',min:0,max:100,step:10,u:'%',l:L('結餘放現金的比例','Share of the surplus kept in cash'),
+  hint:()=>{const m=monthlySave();return LANG==='zh'?(m>0?`收入扣掉生活費、房貸和稅後，每月約 £${m.toLocaleString()} 會自動存起來：${100-P.saveCash}% 投資（ISA）、${P.saveCash}% 現金`:`目前每月入不敷出（約 £${Math.abs(m).toLocaleString()}），沒有結餘可以存`):(m>0?`After living costs, mortgage and tax, about £${m.toLocaleString()} a month is saved automatically: ${100-P.saveCash}% invested (ISA), ${P.saveCash}% cash`:`Spending is above income by about £${Math.abs(m).toLocaleString()} a month — nothing left to save`);},
+  help:L('工作期間每年的結餘會自動存起來，不需要另外填「每月存款」。這裡決定結餘放進哪裡：投資（ISA，依投資報酬率）或現金（依存款利率，不受股市影響）。','While you work, each year\u2019s surplus is saved automatically — no separate monthly-saving figure is needed. This sets where it goes: investments (ISA, at the investment return) or cash (at the savings rate, unaffected by markets).')},
+ {k:'hasTw',hdr:true,sec:'abroad',type:'toggle',l:L('有海外資產（例如在台灣）','Assets outside the UK (e.g. in Taiwan or Hong Kong)','有海外資產（例如在香港）')},
+ {k:'twCash',sec:'abroad',min:0,max:2000000,step:1000,u:'£',l:L('海外存款','Savings abroad'),show:()=>P.hasTw,help:L('在台灣或其他國家的銀行存款、定存。不受股市影響；缺錢時跟英國現金一起最先動用。以英鎊輸入。','Bank deposits outside the UK. Not affected by markets; used first alongside your UK cash. Enter in pounds.','在香港或其他地方的銀行存款、定期。不受股市影響；缺錢時跟英國現金一起最先動用。以英鎊輸入。')},
+ {k:'tw',sec:'abroad',min:0,max:2000000,step:5000,u:'£',l:L('海外投資（股票、基金）','Investments abroad (shares, funds)'),show:()=>P.hasTw,help:L('在台灣或其他國家的股票、基金。會跟著市場漲跌；ISA 用完後才動用。以英鎊輸入。','Shares and funds outside the UK. They move with markets; drawn after your ISA. Enter in pounds.','在香港或其他地方的股票、基金。會跟著市場漲跌；ISA 用完後才動用。以英鎊輸入。')},
+ {k:'twProp',sec:'abroad',min:0,max:3000000,step:5000,u:'£',l:L('海外房產市值','Property abroad (value)'),show:()=>P.hasTw,help:L('在台灣或其他國家的房子（扣掉貸款後的價值）。算進淨資產，但不拿來付生活費，也不會賣掉。','A home outside the UK, net of any loan. Counted in net worth, but not sold or used to pay living costs.','在香港或其他地方的物業（扣除按揭後的價值）。算進淨資產，但不拿來付生活費，也不會賣出。')},
+ {k:'osPen',sec:'abroad',min:0,max:2000000,step:1000,u:'£',l:L('海外退休金帳戶（例如勞退）','Pension pot abroad (MPF, Taiwan labour pension)','海外退休金帳戶（例如強積金）'),show:()=>P.hasTw,help:L('台灣勞工退休金個人帳戶等，到一定年齡才能領的退休金。以英鎊輸入。可提領後才會動用，排在海外投資之後、英國退休金之前。模型不計這筆錢的稅。','Hong Kong MPF, Taiwan labour pension account and similar pots you can only draw from a set age. Enter in pounds. Used once accessible, after investments abroad and before your UK pension. Not taxed in the model.','強積金（MPF）等到一定年齡才能領的退休金。以英鎊輸入。可提取後才會動用，排在海外投資之後、英國退休金之前。模型不計這筆錢的稅。')},
+ {k:'osPenAge',sec:'abroad',min:50,max:75,step:1,u:'age',l:L('海外退休金可提領年齡','Pension pot abroad: access age'),show:()=>P.hasTw&&P.osPen>0,hint:()=>LANG==='zh'?(P.terms==='hk'?'強積金一般 65 歲才可提取':'台灣勞退 60 歲可請領'):'Hong Kong MPF: usually 65; Taiwan labour pension: 60'},
+ {k:'osAnnMo',sec:'abroad',min:0,max:5000,step:25,u:'£',l:L('海外退休年金（每月）','Pension income abroad (monthly)'),show:()=>P.hasTw,help:L('按月領的退休年金，例如台灣勞保老年年金、公教年金。以英鎊、今日幣值輸入，模型假設隨通膨調整。','A monthly pension paid abroad, such as Taiwan Labour Insurance old-age pension. Enter in pounds, today\u2019s money; assumed to rise with inflation.','按月領取的退休金，例如公務員長俸。以英鎊、今日幣值輸入，模型假設隨通脹調整。')},
+ {k:'osAnnAge',sec:'abroad',min:50,max:75,step:1,u:'age',l:L('年金開始年齡','Pension income starts at'),show:()=>P.hasTw&&P.osAnnMo>0,hint:()=>LANG==='zh'?(P.terms==='hk'?'':'台灣勞保老年年金：1962 年後出生為 65 歲'):'Taiwan Labour Insurance: 65 if born after 1962'},
+ {k:'twPropLive',sec:'abroad',type:'toggle',l:L('移居後住在這間房子','Live in it after moving'),show:()=>P.hasTw&&P.twProp>0&&P.move},
+ {k:'salMo',sec:'income',min:0,max:20000,step:100,u:'£',l:L('全職月收入（稅後）','Full-time income per month (after tax)'),help:L('扣掉所得稅、NI 和退休金提撥之後，實際入帳的金額。','What actually lands in your account after income tax, NI and pension contributions.')},
+ {k:'consultMo',sec:'income',min:0,max:10000,step:100,u:'£',l:L('半退休月收入（稅後）','Semi-retired income per month (after tax)'),hint:()=>LANG==='zh'?'兼職、接案、顧問都算；在英國或從海外遠端都可以':'Part-time, freelance or consulting — in the UK or remotely from abroad'},
+ {k:'hasSpouse',hdr:true,sec:'spouse',type:'toggle',l:L('有配偶或伴侶','Partner or spouse')},
+ {k:'spAge',sec:'spouse',min:20,max:90,step:1,u:'age',l:L('配偶現在幾歲','Partner age now'),show:()=>P.hasSpouse},
+ {k:'spNiNow',sec:'spouse',min:0,max:35,step:1,u:'yrs',l:L('配偶目前的 NI 年資','Partner NI years so far'),show:()=>P.hasSpouse,
+  hint:()=>{const v=spNiProj(P),a=Math.round(spToday(v)),sa=spaFor(P.spAge),zh=LANG==='zh';return (zh?`約 ${v} 年`:`About ${v} years`)+(v<10?(zh?'，未滿 10 年 → 沒有國家退休金':', under 10 → no State Pension'):(zh?`，國家退休金 £${a.toLocaleString()}/年，他 ${sa} 歲起`:`, State Pension £${a.toLocaleString()}/yr from their ${sa}`))+(spFrozen(P)?(zh?'（住在{D}會凍結）':' (frozen {inD})'):'');},
+  help:L('配偶自己的英國國民保險年資。每個人都有自己的一份國家退休金，全額每年 £12,548。模型會加上他之後在英國工作的年數。','Your partner\u2019s own UK National Insurance years. Each person gets their own State Pension — £12,548 a year in full. The model adds the years they will still work in the UK.')},
+ {k:'spNiAccrue',sec:'spouse',type:'toggle',l:L('配偶之後會繼續累積 NI 年資','Partner keeps building NI years'),show:()=>P.hasSpouse,help:L('在英國工作繳 NI，或領取育兒、照顧家人等 NI 抵免（例如領 Child Benefit 時的抵免）才會增加年資。沒有工作也沒有抵免的話，請關掉。','NI years build up only through paid work or NI credits (for example while claiming Child Benefit for a young child, or caring). Turn this off if neither applies.')},
+ {k:'spStopAge',sec:'spouse',min:20,max:85,step:1,u:'age',l:L('配偶幾歲停止工作','Partner stops work at'),show:()=>P.hasSpouse},
+ {k:'spSalMo',sec:'spouse',min:0,max:20000,step:100,u:'£',l:L('配偶月收入（稅後）','Partner take-home pay per month'),show:()=>P.hasSpouse,hint:()=>LANG==='zh'?'如果已經算在你的收入裡，填 0':'Leave at 0 if already included in your income'},
+ {k:'spSipp',sec:'spouse',min:0,max:2000000,step:5000,u:'£',l:L('配偶的退休金（SIPP＋職場）','Partner pensions (SIPP + workplace)'),show:()=>P.hasSpouse,hint:()=>LANG==='zh'?'如果已經算在你的退休金裡，填 0；到配偶的可提領年齡才動用':'Leave at 0 if already included in yours; used from your partner\u2019s access age'},
+ {k:'niExtra',sec:'income',min:0,max:35,step:1,u:'yrs',l:L('停止工作後自願補繳 NI','Voluntary NI after you stop work'),hint:()=>{const n=P.niExtra,base=niProj(P),add=Math.min(35,base+n)-base,zh=LANG==='zh';
+    if(!niVolOK(P)) return zh?`你移居前在英國約 ${base} 年，未滿 10 年，人在海外不能自願補繳`:`About ${base} UK years before you move — under 10, so you cannot pay voluntary NI from abroad`;
+    if(base>=35) return zh?'到停止工作時已滿 35 年，不需要補繳':'Already 35 years by the time you stop — no need to top up';
+    const eff=niExtraEff(P); if(n>eff) return zh?`只有 ${eff} 年能算進年資（最多 35 年、須在國家退休金開始前）：共約 £${(eff*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(eff*STATE_PENSION_FULL/35).toLocaleString()}`:`Only ${eff} years can count (35 max, before State Pension age): ≈ £${(eff*NI_CLASS3_YR).toLocaleString()}, adds £${Math.round(eff*STATE_PENSION_FULL/35).toLocaleString()}/yr`;
+    return n===0?(zh?`每補 1 年約 £${NI_CLASS3_YR}，國家退休金每年多 £${Math.round(STATE_PENSION_FULL/35)}`:`Each year ≈ £${NI_CLASS3_YR}, adds £${Math.round(STATE_PENSION_FULL/35)}/yr to State Pension`):(zh?`共約 £${(n*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}`:`≈ £${(n*NI_CLASS3_YR).toLocaleString()} total, adds £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}/yr`);},help:L('停止工作或搬到海外後，自願補繳國民保險（Class 3，2026/27 每週 £18.40，每年約 £957）可以補滿年資、提高國家退休金，通常 3 年左右回本。2026 年 4 月起，人在海外只能繳 Class 3，而且必須曾在英國連續居住 10 年或已繳滿 10 年 NI；補繳前請先向 HMRC 確認資格。','After you stop work or move abroad, voluntary Class 3 NI (£18.40 a week in 2026/27, about £957 a year) can fill gaps and raise your State Pension, usually paying for itself in about 3 years. Since April 2026, people abroad can only pay Class 3 and need 10 continuous years of UK residence or 10 years of paid NI — check your eligibility with HMRC first.')},
+ {k:'niNow',sec:'income',min:0,max:35,step:1,u:'yrs',l:L('目前已有的 NI 年資','NI years so far'),hint:()=>{const zh=LANG==='zh',v=niProj(P),tot=niTotal(P),a=Math.round(spToday(tot)),s=spaFor(P.age);
+    const fz=spFrozen(P)?(zh?'。住在{D}會凍結：不再隨通膨調漲':'. Frozen while you live {inD}: no yearly increases'):'';
+    const head=zh?`停止在英國工作時約 ${v} 年`:`About ${v} years when UK work ends`;
+    return head+(tot<10?(zh?'，未滿 10 年 → 沒有國家退休金':', under 10 → no State Pension'):(zh?`，國家退休金 £${a.toLocaleString()}/年（今日幣值），${s} 歲起`:`, State Pension £${a.toLocaleString()}/yr (today's £) from ${s}`))+fz;},
+  help:L('到目前為止在英國繳 NI（或領取 NI 抵免）的年數。不確定的話，填在英國工作的年數。模型會自動加上之後在英國工作的年數。滿 35 年領全額，未滿 10 年領不到。可以在 gov.uk 的「Check your State Pension forecast」查到準確數字。','Qualifying UK National Insurance years so far — if unsure, the years you have worked in the UK. The model adds the years you will still work in the UK. 35 years gives the full State Pension; fewer than 10 gives none. Check yours with “Check your State Pension forecast” on gov.uk.')},
+ {k:'hasProp',hdr:true,sec:'property',type:'toggle',l:L('有英國房產（自住）','Own a UK home')},
+ {k:'propVal',sec:'property',min:50000,max:3000000,step:5000,u:'£',l:L('市值','Market value'),show:()=>P.hasProp},
+ {k:'mortBal',sec:'property',min:0,max:2000000,step:5000,u:'£',l:L('房貸餘額','Mortgage balance'),show:()=>P.hasProp},
+ {k:'mortRate',sec:'property',min:0,max:10,step:0.1,u:'%',l:L('房貸利率','Mortgage rate'),show:()=>P.hasProp&&P.mortBal>0},
+ {k:'mortEnd',sec:'property',min:()=>P.age+1,max:95,step:1,u:'age',l:L('房貸還清年齡','Mortgage paid off at'),show:()=>P.hasProp&&P.mortBal>0,hint:()=>`${LANG==='zh'?'月付':'Monthly payment'} £${Math.round(mortPay(P)).toLocaleString()}`},
+ {k:'svcMo',sec:'property',min:0,max:1500,step:10,u:'£',l:L('每月管理費／地租','Service charge / ground rent per month'),show:()=>P.hasProp},
+ {k:'roomMo',sec:'property',min:0,max:3000,step:50,u:'£',l:L('分租房間收入（每月平均）','Lodger income (monthly average)'),show:()=>P.hasProp,hint:()=>LANG==='zh'?'住在英國期間；每年 £7,500 以內免稅':'While living in the UK; tax-free up to £7,500/yr',help:L('自住期間分租房間的收入。Rent a Room 制度下，每年 £7,500 以內免稅。','Income from a lodger while you live in the home. Tax-free up to £7,500 a year under Rent a Room.')},
+ {k:'afterMove',sec:'property',type:'seg',opts:[['let',L('出租','Let it')],['sell',L('賣掉','Sell it')]],l:L('移居後房子','After moving, the home is'),show:()=>P.hasProp&&P.move},
+ {k:'rentMo',sec:'property',min:300,max:8000,step:50,u:'£',l:L('整間出租月租（今日幣值）','Monthly rent, whole home (today\'s £)'),show:()=>P.hasProp&&P.move&&P.afterMove==='let'},
+ {k:'rentEff',sec:'property',min:50,max:100,step:5,u:'%',l:L('租金實收率（扣空租、仲介費）','Rent actually received (after voids, agent)'),show:()=>P.hasProp&&P.move&&P.afterMove==='let',help:L('扣掉空租期、仲介管理費之後實際收到的比例。全包式管理通常收 10–15%。','The share of rent you actually keep after empty months and agent fees. Full management is typically 10–15%.')},
+ {k:'expUK',sec:'spending',min:300,max:15000,step:100,u:'£',l:L('英國每月生活費','UK monthly living costs'),hint:()=>{const m=P.hasProp&&P.mortBal>0?Math.round(mortPay(P)):0;return LANG==='zh'?(m?`不含房貸和管理費——房貸另外計算（目前 £${m.toLocaleString()}／月）`:'不含房貸和管理費')+'；如果租屋，請把房租算進來':(m?`Excluding mortgage and service charge — the mortgage is counted separately (now £${m.toLocaleString()}/mo)`:'Excluding mortgage and service charge')+'; include rent if you rent';}},
+ {k:'rentTW',sec:'spending',min:0,max:6000,step:50,u:'£',l:L('{D}每月房租','Monthly rent {inD}'),show:()=>P.move&&!(P.hasTw&&P.twProp>0&&P.twPropLive),hint:()=>LANG==='zh'?'住自己的房子或跟家人住，填 0':'Enter 0 if you will live in your own home or with family'},
+ {k:'expTW',sec:'spending',min:300,max:10000,step:100,u:'£',l:L('{D}每月生活費','Monthly living costs {inD}'),show:()=>P.move,hint:()=>{const own=P.hasTw&&P.twProp>0&&P.twPropLive;return LANG==='zh'?`不含房租；參考值 £${dest().cost.toLocaleString()}（兩人）`+(own?'。你會住自己的房子':''):`Excluding rent; reference £${dest().cost.toLocaleString()} (couple)`+(own?'. You will live in your own home':'');}},
+ {k:'useKids',sec:'children',type:'toggle',hdr:true,l:L('計入子女教育費','Include children\u2019s education')},
+ {k:'useParents',sec:'parents',type:'toggle',hdr:true,l:L('計入長輩照護','Include parents\u2019 care')},
+ {k:'useOwnCare',sec:'owncare',type:'toggle',hdr:true,l:L('計入自己老年照護','Include your own care')},
+ {k:'kids',sec:'children',min:0,max:4,step:1,u:'',l:L('需要負擔教育費的孩子','Children you pay education for')},
+ ...[1,2,3,4].map(n=>({k:'kidAge'+n,sec:'children',min:0,max:25,step:1,u:'age',l:L(`第 ${n} 個孩子現在幾歲`,`Child ${n} age now`),show:()=>P.kids>=n})),
+ {k:'schoolMo',sec:'children',min:0,max:4000,step:50,u:'£',l:L('每位孩子學費／課外（5–17 歲，每月）','Per child, school & activities (age 5–17, monthly)'),show:()=>P.kids>0},
+ {k:'uniMo',sec:'children',min:0,max:4000,step:50,u:'£',l:L('每位孩子大學支援（18–20 歲，每月）','Per child, university support (age 18–20, monthly)'),show:()=>P.kids>0},
+ {k:'parentsN',sec:'parents',min:0,max:4,step:1,u:'',l:L('需要你負擔照護費的長輩人數','Parents or in-laws you pay care for')},
+ {k:'parentMo',sec:'parents',min:0,max:4000,step:50,u:'£',l:L('父母照護每位每月','Parent care per person, monthly'),show:()=>P.parentsN>0,hint:()=>LANG==='zh'?(P.move?'以{D}物價計算':'以海外物價計算'):(P.move?'Priced {inD}':'Priced overseas'),help:L('照顧父母的費用，例如外籍看護或安養機構，每人每月。','Cost of caring for a parent, such as a live-in carer or care home, per person per month.')},
+ ...[1,2,3,4].map(n=>({k:'parentAge'+n,sec:'parents',min:30,max:110,step:1,u:'age',l:L(`第 ${n} 位長輩現在幾歲`,`Parent ${n}, age now`),show:()=>P.parentsN>=n})),
+ {k:'parentCareFrom',sec:'parents',min:60,max:100,step:1,u:'age',l:L('長輩幾歲開始需要照護','Care starts when a parent is'),show:()=>P.parentsN>0,
+  hint:()=>{const r=[];for(let n=1;n<=P.parentsN;n++){const a=P.age+P.parentCareFrom-P['parentAge'+n],b=P.age+P.parentCareTo-P['parentAge'+n];if(b>P.age)r.push(`${Math.max(a,P.age)}–${b-1}`);}return r.length?(LANG==='zh'?`換算成你的年齡：${r.join('、')} 歲`:`At your age: ${r.join(', ')}`):'';},
+  help:L('不確定的話用預設值：台灣長輩一生中平均大約有 7–9 年需要他人照顧，多半從 80 歲前後開始。','If unsure, keep the default: people often need care for several years of later life, usually from around 80.','不確定的話用預設值：長者多半從 80 歲前後開始需要別人照顧，通常持續好幾年。')},
+ {k:'parentCareTo',sec:'parents',min:60,max:110,step:1,u:'age',l:L('照護到長輩幾歲','Care lasts until the parent is'),show:()=>P.parentsN>0},
+ {k:'careStart',sec:'owncare',min:60,max:95,step:1,u:'age',l:L('幾歲開始需要照護','Care needed from age'),hint:()=>P.hasSpouse?(LANG==='zh'?`你在 ${P.careStart} 歲開始；配偶到他 ${P.careStart} 歲（你 ${P.careStart+P.age-P.spAge} 歲）開始`:`You from ${P.careStart}; your partner at their ${P.careStart} (you ${P.careStart+P.age-P.spAge})`):''},
+ {k:'careMo',sec:'owncare',min:0,max:6000,step:50,u:'£',l:L('老年照護每位每月','Own care per person, monthly'),help:L('老年需要居家看護或住安養機構的費用，每人每月。','Cost of home care or a care home in old age, per person per month.')},
+ {k:'sippGr',sec:'returns',min:2,max:10,step:0.5,u:'%',l:L('退休金年報酬（名目）','Pension return (nominal)'),help:L('長期平均年報酬（未扣通膨）。以股票為主的組合常用 5–7%。隨機模擬會在這個平均值上下波動。','Long-run average yearly return before inflation. 5–7% is common for mostly-equity portfolios. The random simulation varies around this average.')},
+ {k:'isaGr',sec:'returns',min:2,max:10,step:0.5,u:'%',l:L('ISA／投資年報酬（名目）','ISA/investments return (nominal)'),help:L('長期平均年報酬（未扣通膨），工作期間使用。停止工作後依下方的股票比例調整。','Long-run average yearly return before inflation, used while working. After you stop work it follows the share in shares below.')},
+ {k:'retEq',sec:'returns',min:0,max:100,step:10,u:'%',l:L('退休後股票比例','Share in shares after you stop work'),
+  hint:()=>{const r=x=>(P.retEq/100*x+(1-P.retEq/100)*BOND_RET*100).toFixed(1);return LANG==='zh'?`股 ${P.retEq}%／債 ${100-P.retEq}%：退休金約 ${r(P.sippGr)}%、ISA 約 ${r(P.isaGr)}%／年`:`${P.retEq}% shares / ${100-P.retEq}% bonds: pension ≈ ${r(P.sippGr)}%, ISA ≈ ${r(P.isaGr)}% a year`;},
+  help:L('停止工作後，退休金、ISA、海外投資和配偶退休金改用這個股債比例：報酬率＝股票比例 × 你設定的報酬率＋債券比例 × 4%。股票越少，報酬越低，但波動和崩盤的影響也越小。常見做法是退休後 40–60% 股票。','After you stop work, your pension, ISA, investments abroad and partner pension use this mix: return = share in shares × the rate you set + share in bonds × 4%. Fewer shares means lower returns but smaller swings and crashes. 40–60% in shares is common in retirement.')},
+ {k:'cashGr',sec:'returns',min:0,max:8,step:0.25,u:'%',l:L('現金存款利率','Cash savings rate'),help:L('存款的長期平均利率（未扣通膨）。英國存款利率長期大約和通膨差不多。','Long-run average interest on cash, before inflation. Over time UK savings rates have roughly tracked inflation.')},
+ {k:'twGr',sec:'returns',min:2,max:10,step:0.5,u:'%',l:L('海外投資年報酬','Return on investments abroad'),show:()=>P.hasTw},
+ {k:'osPenGr',sec:'returns',min:0,max:10,step:0.5,u:'%',l:L('海外退休金帳戶年報酬','Return on pension pot abroad'),show:()=>P.hasTw&&P.osPen>0},
+ {k:'twCashGr',sec:'returns',min:0,max:8,step:0.25,u:'%',l:L('海外存款利率','Interest on savings abroad'),show:()=>P.hasTw},
+ {k:'twPropGr',sec:'returns',min:0,max:8,step:0.5,u:'%',l:L('海外房價年漲幅','Property abroad, yearly growth'),show:()=>P.hasTw&&P.twProp>0},
+];
+const DEFMAP=Object.fromEntries(DEF.map(d=>[d.k,d]));
+const val=f=>typeof f==='function'?f():f;
+
+// ───────────────────────── Model ─────────────────────────
+function mortPay(p){
+  const n=Math.round((p.mortEnd-p.age)*12);
+  if(!p.hasProp||p.mortBal<=0||n<=0) return 0;
+  const i=p.mortRate/100/12;
+  return i===0?p.mortBal/n:p.mortBal*i/(1-Math.pow(1+i,-n));
+}
+function simulate(p,crash,z){
+  let sipp=p.sipp, cs=p.cash, ns=p.isa, tw=p.hasTw?p.tw:0, tc=p.hasTw?p.twCash:0, tp=p.hasTw?p.twProp:0, op=p.hasTw?p.osPen:0, debt=0, repStart=null;
+  let owned=p.hasProp, propVal=owned?p.propVal:0, mortBal=owned?p.mortBal:0;
+  const pay=mortPay(p), iMo=p.mortRate/100/12;
+  const moveAge=p.move?p.retireAge:Infinity, spa=spaFor(p.age), spYr=spToday(niTotal(p));
+  let lsaUsed=0, lsaUsedS=0, ss=p.hasSpouse?p.spSipp:0;
+  const dAge=p.hasSpouse?p.spAge-p.age:0, spaS=p.hasSpouse?spaFor(p.spAge):Infinity, spYrS=p.hasSpouse?spToday(spNiProj(p)):0;
+  const gS=p.sippGr/100, gI=p.isaGr/100, gT=p.twGr/100;
+  let iUK=1,iTW=1, crashAge=null;
+  if(crash&&crash.when==='pre5') crashAge=p.stopAge-5;
+  if(crash&&crash.when==='retire') crashAge=p.stopAge;
+  const keys=['income','incReg','expTotal','expBase','expHouse','expChild','expParents','expSelf','capex','tax','unmet','debt','liqA','nw','sippA','nsA','propA','twA','twCashA','twPropA','incSal','incRent','incSipp','incNsDraw','incTwDraw','incSP','expNI','cashA','incCashDraw','incTwCashDraw','osPenA','incOsPenDraw','incOsAnn','spSippA','incSpSipp','incSpSal','incSpSP'];
+  const o={}; keys.forEach(k=>o[k]=[]);
+  for(let age=p.age;age<=END_AGE;age++){
+    const i=age-p.age;
+    if(i>0){tp*=1+p.twPropGr/100;iUK*=1+INFL_UK;iTW*=1+INFL_UK;propVal*=1+PROP_GROWTH;}
+    // Sell the home in the year of the move (main residence → no CGT)
+    if(owned&&p.move&&p.afterMove==='sell'&&age===moveAge){
+      const net=propVal*(1-SELL_COST)-mortBal;
+      if(net>=0) ns+=net; else debt+=-net;
+      owned=false;propVal=0;mortBal=0;
+    }
+    // Mortgage: 12 monthly payments
+    let mortPaid=0,mortInt=0;
+    if(owned&&mortBal>0){
+      for(let m=0;m<12&&mortBal>0;m++){
+        const int=mortBal*iMo, prin=Math.min(Math.max(pay-int,0),mortBal);
+        mortBal-=prin; mortPaid+=int+prin; mortInt+=int;
+      }
+    }
+    if(crash&&crash.depth>0&&age===crashAge){const cd=crash.depth*(age<p.stopAge?1:p.retEq/100);ss*=1-cd;op*=1-cd;sipp*=1-cd;ns*=1-cd;tw*=1-cd;}
+    const inTW=age>=moveAge, working=age<p.stopAge, fullTime=working&&age<p.semiAge;
+    const iSal=fullTime?p.salMo*12:working?p.consultMo*12:0;
+    if(fullTime&&p.contrib>0) sipp+=p.contrib*12;
+    const frz=spFrozen(p), fAge=Math.max(spa,p.retireAge);
+    const iSP=age<spa?0:(frz&&age>=fAge?spYr*Math.pow(1+INFL_UK,fAge-p.age):spYr*iUK);
+    // spouse (their age = age + dAge): take-home pay while working; own State Pension, frozen abroad on the same rule
+    const sAge=age+dAge;
+    const iSpSal=(p.hasSpouse&&sAge<p.spStopAge)?p.spSalMo*12:0;
+    const fAgeS=Math.max(spaS,p.retireAge+dAge);
+    const iSpSP=!p.hasSpouse||sAge<spaS?0:(frz&&sAge>=fAgeS?spYrS*Math.pow(1+INFL_UK,fAgeS-dAge-p.age):spYrS*iUK);
+    const iOsAnn=(p.hasTw&&p.osAnnMo>0&&age>=p.osAnnAge)?p.osAnnMo*12*iUK:0; // today's £, rises with CPI
+    let iRent=0,iRoom=0;
+    if(owned){ if(inTW){ if(p.afterMove==='let') iRent=p.rentMo*12*iUK*p.rentEff/100; } else iRoom=p.roomMo*12*iUK; }
+    let inc=iSal+iRent+iRoom+iSP+iOsAnn+iSpSal+iSpSP;
+    const ownAbroad=p.hasTw&&p.twProp>0&&p.twPropLive;
+    const expBase=inTW?(p.expTW+(ownAbroad?0:p.rentTW))*12*iTW:p.expUK*12*iUK;
+    const expHouse=owned?mortPaid+p.svcMo*12*iUK:0;
+    const capex=owned?PROP_CAPEX_YR*iUK:0;
+    let expChild=0;
+    for(let n=1;n<=(p.useKids===false?0:p.kids);n++){
+      const c=p['kidAge'+n]+i, ix=inTW?iTW:iUK;
+      if(c>=5&&c<18) expChild+=p.schoolMo*12*ix; else if(c>=18&&c<21) expChild+=p.uniMo*12*ix;
+    }
+    // parents' care: each parent from parentCareFrom to parentCareTo (their age), converted to yours
+    let nCare=0; for(let n=1;n<=(p.useParents===false?0:p.parentsN);n++){const pa=p['parentAge'+n]+i; if(pa>=p.parentCareFrom&&pa<p.parentCareTo) nCare++;}
+    const expParents=p.parentMo*nCare*12*iTW;
+    const nOwn=(age>=p.careStart?1:0)+(p.hasSpouse&&sAge>=p.careStart?1:0);
+    const expSelf=p.useOwnCare===false?0:p.careMo*nOwn*12*(inTW?iTW:iUK);
+    // Voluntary NI after stopping work, before State Pension age
+    const expNI=(age>=p.stopAge&&age<p.stopAge+niExtraEff(p))?NI_CLASS3_YR*iUK:0;
+    const expTotal=expBase+expHouse+capex+expChild+expParents+expSelf+expNI;
+    // Salary and semi-retirement income are take-home already.
+    const rentTaxable=iRent>0?Math.max(0,iRent-p.svcMo*12*iUK-capex):0;
+    const roomTaxable=Math.max(0,iRoom-RENT_A_ROOM);
+    const propUp=THIS_YEAR+i>=PROP_RATE_FROM?PROP_RATE_UP:0, propInc=rentTaxable+roomTaxable;
+    const mortCredit=iRent>0?(INC_TAX_BASIC+propUp)*Math.min(mortInt,rentTaxable):0; // Section 24: basic property rate × the lower of finance costs and property profits
+    // property income sits on top of other income, so every taxed pound of it pays the extra points
+    const taxP=x=>incomeTax(x,fT)+(propUp&&propInc>0?propUp*Math.min(propInc,Math.max(0,x-paFor(x,fT))):0);
+    const fT=threshF(i);
+    const tfPart=sd=>Math.min(sd*SIPP_TAX_FREE,Math.max(0,LSA-lsaUsed)); // 25% tax-free until the LSA is used up
+    const tfPartS=sd=>Math.min(sd*SIPP_TAX_FREE,Math.max(0,LSA-lsaUsedS));
+    const taxFor=(sd,sds=0)=>Math.max(0,taxP(sd-tfPart(sd)+propInc+iSP)-mortCredit)+(p.hasSpouse?incomeTax(sds-tfPartS(sds)+iSpSP,fT):0);
+    const sippOpen=age>=p.sippAge, incReg=inc;
+    const osOpen=age>=p.osPenAge, spOpen=p.hasSpouse&&sAge>=p.sippAge;
+    let dSS=0, tax=taxFor(0),dOP=0,dC=0,dTC=0,dNS=0,dTW=0,dS=0,unmet=0;
+    let surplus=inc-expTotal-tax;
+    if(surplus>=0){const r=Math.min(debt,surplus);debt-=r;surplus-=r;const sc=surplus*p.saveCash/100;cs+=sc;ns+=surplus-sc;}
+    const anyPen=sippOpen||spOpen;
+    if(anyPen&&debt>0&&repStart===null) repStart=age;
+    const repMin=anyPen&&debt>0?debt/Math.max(1,repStart+DEBT_REPAY_YRS-age):0;
+    let repay=repMin;
+    if(surplus<0||repay>0){
+      let need0=0;
+      for(let k=0;k<10;k++){ // gross up pension withdrawals for the tax they trigger
+        tax=taxFor(dS,dSS); need0=Math.max(0,expTotal+tax-inc);
+        if(repMin>0&&sippOpen){ // room left below the taper point, as cash after 25% tax-free and 40% tax
+          const x=dS-tfPart(dS)+propInc+iSP, room=Math.max(0,PA_TAPER_FROM*fT-x)/(1-SIPP_TAX_FREE);
+          repay=Math.min(debt,Math.max(repMin,(dS-Math.max(0,need0-dC-dTC-dNS-dTW-dOP))+room*(1-(1-SIPP_TAX_FREE)*0.4)));
+        }
+        let need=need0+repay;
+        dC=Math.min(cs,need);need-=dC; dTC=Math.min(tc,need);need-=dTC; dNS=Math.min(ns,need);need-=dNS; dTW=Math.min(tw,need);need-=dTW; dOP=osOpen?Math.min(op,need):0;need-=dOP; dS=sippOpen?Math.min(sipp,need):0;need-=dS; dSS=spOpen?Math.min(ss,need):0;
+      }
+      const paid=dC+dTC+dNS+dTW+dOP+dS+dSS;
+      unmet=Math.max(0,need0-paid);
+      if(anyPen) debt-=Math.max(0,paid-need0);
+      op-=dOP;cs-=dC;tc-=dTC;ns-=dNS;tw-=dTW;sipp-=dS; lsaUsed+=tfPart(dS); ss-=dSS; lsaUsedS+=tfPartS(dSS);
+      inc+=Math.min(paid,need0);
+    }
+    debt=debt*(1+DEBT_RATE)+unmet*(1+DEBT_RATE/2); // shortfall builds up during the year → half a year's interest
+    if(debt<1){debt=0;repStart=null;}
+    // Returns: fixed averages, or (Monte Carlo) average + random shock
+    const eq=working?1:p.retEq/100, mix=g=>eq*g+(1-eq)*BOND_RET, vol=working?EQ_VOL:eq*EQ_VOL+(1-eq)*BOND_VOL;
+    let rS=mix(gS), rI=mix(gI), rT=mix(gT);
+    // σ²/2 drift so the input rate is the long-run annualised (median) return, not an arithmetic mean
+    let rO=p.osPenGr/100; if(z) rO+=0.10*z.zs[i]+0.005;
+    op=Math.max(0,op*(1+Math.max(-0.9,rO)));
+    if(z){ const dr=vol*vol/2; rS+=vol*z.zs[i]+dr; rI+=vol*z.zs[i]+dr; rT+=vol*(0.6*z.zs[i]+0.8*z.zt[i])+dr; }
+    cs=Math.max(0,cs*(1+p.cashGr/100)); tc=Math.max(0,tc*(1+p.twCashGr/100)); // cash: no market risk
+    sipp=Math.max(0,sipp*(1+Math.max(-0.9,rS))); ss=Math.max(0,ss*(1+Math.max(-0.9,rS))); tw=Math.max(0,tw*(1+Math.max(-0.9,rT))); ns=Math.max(0,ns*(1+Math.max(-0.9,rI)));
+    const prop=owned?Math.max(0,propVal-mortBal):0;
+    const push=(k,v)=>o[k].push(Math.round(v));
+    push('income',inc);push('incReg',incReg);push('expTotal',expTotal);push('expBase',expBase);push('expHouse',expHouse);push('expChild',expChild);
+    push('expParents',expParents);push('expSelf',expSelf);push('capex',capex);push('tax',tax);push('unmet',unmet);push('debt',debt);
+    push('liqA',sipp+ss+cs+tc+ns+tw+op);push('nw',Math.max(0,sipp+ss+cs+tc+ns+prop+tw+tp+op-debt));push('spSippA',ss);push('incSpSipp',dSS);push('incSpSal',iSpSal);push('incSpSP',iSpSP);push('osPenA',op);push('incOsPenDraw',dOP);push('incOsAnn',iOsAnn);push('twCashA',tc);push('twPropA',tp);push('incTwCashDraw',dTC);push('cashA',cs);push('incCashDraw',dC);push('sippA',sipp);push('nsA',ns);push('propA',prop);push('twA',tw);
+    push('incSal',iSal);push('incRent',iRent+iRoom);push('incSipp',dS);push('incNsDraw',dNS);push('incTwDraw',dTW);push('incSP',iSP);push('expNI',expNI);
+  }
+  return o;
+}
+// ───────────── Monte Carlo: 400 fixed random market paths (seeded → stable while you drag sliders) ─────────────
+const MC_N=400; let MC_Z=null, MC_TIMER=null;
+function zPaths(){
+  if(MC_Z) return MC_Z;
+  let seed=20261127; const r=()=>{seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
+  const g=()=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  MC_Z=Array.from({length:MC_N},()=>({zs:Array.from({length:80},g),zt:Array.from({length:80},g)}));
+  return MC_Z;
+}
+function monteCarlo(p){
+  const runs=zPaths().map(z=>simulate(p,null,z)), n=runs[0].liqA.length;
+  const pct=q=>Array.from({length:n},(_,i)=>{const v=runs.map(r=>r.liqA[i]).sort((a,b)=>a-b);return v[Math.floor(q*(v.length-1))];});
+  const fail=runs.map(r=>{const k=r.unmet.findIndex(v=>v>0);return k<0?Infinity:p.age+k;});
+  return {p10:pct(.1),p50:pct(.5),p90:pct(.9),prob:a=>fail.filter(f=>f>a).length/runs.length};
+}
+// Convert to today's money: flows in year i ÷ 1.03^i; balances are year-end → ÷ 1.03^(i+1)
+const STOCKS=new Set(['spSippA','osPenA','debt','liqA','nw','sippA','nsA','propA','twA','cashA','twCashA','twPropA']);
+function deflate(d){
+  const r={};
+  for(const k in d) r[k]=d[k].map((v,i)=>v/Math.pow(1+INFL_UK,i+(STOCKS.has(k)?1:0)));
+  return r;
+}
+
+// ───────────────────────── Formatting ─────────────────────────
+const fmt=v=>{const a=Math.abs(v),s=v<0?'-':'';return a>=1e6?s+'£'+(a/1e6).toFixed(2)+'m':s+'£'+Math.round(a/1e3)+'k';};
+const fmtNum=v=>Number(v).toLocaleString('en-GB',{maximumFractionDigits:2});
+const parseNum=x=>{const c=String(x).replace(/[^0-9.\-]/g,'');return c===''?'':Number(c);};
+const fmtMo=v=>(v>=0?'+':'−')+'£'+Math.round(Math.abs(v)).toLocaleString()+t('mo');
+const isDark=()=>{const a=document.documentElement.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;};
+const gc=()=>isDark()?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.06)';
+const tc=()=>isDark()?'#8a8a8a':'#6b6964';
+const fgc=()=>isDark()?'#f5f5f4':'#111110';
+
+// ───────────────────────── Icons ─────────────────────────
+const svgI=(d,sz=16)=>`<svg class="ic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON={
+  ok:svgI('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',18),
+  warn:svgI('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',18),
+  bad:svgI('<path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',18),
+  check:svgI('<path d="M20 6 9 17l-5-5"/>',12),
+};
+
+// ───────────────────────── Persistence ─────────────────────────
+const STORE='cashflow-sim:v1';
+function save(){try{localStorage.setItem(STORE,JSON.stringify({P,IS_SAMPLE,REAL,LANG}));}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.P){P={...SAMPLE,...s.P};if(!('cash' in s.P)){P.cash=0;if(!('isa' in s.P))P.isa=100000;}{const X=s.P,Y=P;if(('parentStart' in X)&&!('parentAge1' in X)){const fr=80,st=X.parentStart,en=X.parentEnd??st+10,ag=X.age??40;for(let n=1;n<=4;n++)Y['parentAge'+n]=ag+fr-st;Y.parentCareFrom=fr;Y.parentCareTo=fr+Math.max(1,en-st);}}{const X=s.P,Y=P;if(('niYears' in X)&&!('niNow' in X)){const q={...SAMPLE,...X};q.move=q.dest?q.dest!=='uk':true;Y.niNow=Math.max(0,X.niYears-ukWorkYears(q));}}{const X=s.P,Y=P;if(!('hasSpouse' in X)){const cn=X.careN??2;Y.hasSpouse=cn>=2;Y.spAge=X.age??40;Y.spNiNow=0;Y.spStopAge=X.stopAge??60;}}if(!('twCash' in s.P)){P.twCash=0;P.twProp=0;if(!('tw' in s.P))P.tw=120000;P.hasTw=P.tw>0;}if(!s.P.dest)P.dest=s.P.move===false?'uk':'tw';IS_SAMPLE=!!s.IS_SAMPLE;REAL=s.REAL!==false;LANG=s.LANG==='en'?'en':'zh';return true;}}catch(e){}return false;}
+
+// ───────────────────────── Controls UI ─────────────────────────
+const OPEN=new Set(SECS.filter(s=>s.open).map(s=>s.id));
+const ICON_ARROW='<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 1.5l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const unitPre=u=>u==='£'?'<span class="u">£</span>':'';
+const unitPost=u=>u==='%'?'<span class="u">%</span>':u==='age'?`<span class="u">${t('age-u')}</span>`:u==='yrs'?`<span class="u">${t('yrs-u')}</span>`:'';
+function renderControls(){
+  const g=document.getElementById('ctrl-grid');
+  let h='';
+  SECS.forEach(s=>{
+    const open=OPEN.has(s.id);
+    const swD=s.sw&&DEFMAP[s.sw];
+    h+=`<div class="sec-head" data-sec="${s.id}"><button class="sec-toggle" type="button" data-sec="${s.id}" aria-expanded="${open}"><span class="sec-title">${t('sec-'+s.id)}</span><span class="sec-sum" id="sum-${s.id}"></span></button>`
+      +(swD?`<label class="switch sec-sw" title="${sub(lt(swD.l))}"><input type="checkbox" id="c-${s.sw}" data-k="${s.sw}" aria-label="${sub(lt(swD.l))}"><span></span></label>`:'')
+      +`<span class="sec-arrow${open?' open':''}" aria-hidden="true">${ICON_ARROW}</span></div>`;
+    h+=`<div class="sec-fields${open?'':' hidden'}" id="sec-${s.id}">`;
+    DEF.filter(d=>d.sec===s.id&&!d.hdr).forEach(d=>{
+      const id='c-'+d.k, name=sub(lt(d.l));
+      if(d.type==='toggle'){
+        h+=`<div class="ctrl-group" data-k="${d.k}"><div class="ctrl-row"><label for="${id}">${name}</label><label class="switch"><input type="checkbox" id="${id}" data-k="${d.k}"><span></span></label></div></div>`;
+      }else if(d.type==='select'){
+        h+=`<div class="ctrl-group" data-k="${d.k}"><div class="ctrl-row"><label for="${id}">${name}</label><select id="${id}" data-k="${d.k}" class="sel">${d.opts.map(([v,l])=>`<option value="${v}">${l[LANG]}</option>`).join('')}</select></div></div>`;
+      }else if(d.type==='seg'){
+        h+=`<div class="ctrl-group" data-k="${d.k}"><div class="ctrl-row"><label>${name}</label><div class="seg">${d.opts.map(([v,l])=>`<button type="button" data-k="${d.k}" data-v="${v}">${l[LANG]}</button>`).join('')}</div></div></div>`;
+      }else{
+        const short=d.u==='age'||d.u==='%'||d.u==='yrs'||d.u==='';
+                // keep the ? on the same line as the end of the label: glue it to the bracketed part, or to the last word
+        const withQm=(n,q)=>{if(!q||/[<&]/.test(n))return n+q;const m=n.match(/^(.*?)([（(][^）)]*[）)])$/);
+          if(m)return `${m[1]}<span class="paren">${m[2]}${q}</span>`;const c=Array.from(n),k=Math.max(0,c.length-2);return c.slice(0,k).join('')+`<span class="nw">${c.slice(k).join('')}${q}</span>`;};
+        const qm=d.help?`<button type="button" class="qm" data-help="${d.k}" aria-expanded="false" aria-controls="help-${d.k}" aria-label="${LANG==='zh'?'說明':'Help'}">?</button>`:'';
+        h+=`<div class="ctrl-group" data-k="${d.k}"><div class="ctrl-row"><label for="${id}">${withQm(name,qm)}</label><span class="num-wrap">${unitPre(d.u)}<input type="text" inputmode="decimal" class="num ${short?'short':''}" id="n-${d.k}" data-k="${d.k}" aria-label="${name}">${unitPost(d.u)}</span></div>`
+          +`<input type="range" id="${id}" data-k="${d.k}" step="${d.step}" aria-label="${name}"><div class="hint" id="h-${d.k}"></div>${d.help?`<div class="help" id="help-${d.k}" hidden>${sub(lt(d.help))}</div>`:''}</div>`;
+      }
+    });
+    if(s.id==='returns'){
+      const btns=[[null,0,'crash-none'],['pre5',.3,'crash-30pre'],['retire',.3,'crash-30ret'],['pre5',.4,'crash-40pre']];
+      h+=`<div class="crash-row"><span class="crash-label">${t('crash-label')}</span>${btns.map(([w,dp,k])=>`<button type="button" class="crash-btn${CRASH.when===w&&CRASH.depth===dp?' active':''}" data-when="${w||''}" data-depth="${dp}">${t(k)}</button>`).join('')}</div>`;
+      h+=`<div class="hint crash-row" id="crash-note" style="color:var(--warn)"></div>`;
+    }
+    h+='</div>';
+  });
+  g.innerHTML=h;
+}
+function syncControls(){
+  DEF.forEach(d=>{
+    if(d.hdr){const c=document.getElementById('c-'+d.k);if(c)c.checked=!!P[d.k];return;}
+    const grp=document.querySelector(`.ctrl-group[data-k="${d.k}"]`); if(!grp) return;
+    grp.hidden=d.show?!d.show():false;
+    if(d.type==='toggle'){document.getElementById('c-'+d.k).checked=!!P[d.k];return;}
+    if(d.type==='select'){document.getElementById('c-'+d.k).value=P[d.k];return;}
+    if(d.type==='seg'){grp.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===P[d.k]));return;}
+    const r=document.getElementById('c-'+d.k), n=document.getElementById('n-'+d.k);
+    r.min=val(d.min); r.max=val(d.max); r.value=P[d.k];
+    { const lo=Number(r.min),hi=Number(r.max); r.style.setProperty('--p',(hi>lo?(P[d.k]-lo)/(hi-lo)*100:0)+'%'); }
+    if(document.activeElement!==n) n.value=fmtNum(P[d.k]);
+    n.min=val(d.min); n.max=val(d.max);
+    const hEl=document.getElementById('h-'+d.k), ht=d.hint?sub(d.hint()):''; hEl.textContent=ht; hEl.hidden=!ht;
+  });
+  SECS.forEach(x=>{const el=document.getElementById('sum-'+x.id);if(el)el.textContent=x.sum?sub(String(x.sum())):'';
+    if(x.sw){const off=!P[x.sw];document.querySelector(`.sec-head[data-sec="${x.id}"]`)?.classList.toggle('off',off);document.getElementById('sec-'+x.id)?.classList.toggle('off',off);}});
+  const cn=document.getElementById('crash-note');
+  if(cn){cn.textContent=CRASH.when?t('crash-note',CRASH.depth):'';cn.hidden=!CRASH.when;}
+}
+// Keep values consistent with each other (ages can't precede today, etc.)
+function normalize(changed){
+  const clamp=k=>{const d=DEFMAP[k];P[k]=Math.min(val(d.max),Math.max(val(d.min),Number(P[k])||0));};
+  if(!DESTS[P.dest]) P.dest='tw';
+  P.move=P.dest!=='uk';
+  DEF.filter(d=>!d.type).forEach(d=>clamp(d.k));
+  if(changed==='stopAge'&&P.semiAge>P.stopAge) P.semiAge=P.stopAge;
+  if(P.stopAge<P.semiAge) P.stopAge=P.semiAge;
+  if(P.parentCareTo<=P.parentCareFrom){ if(changed==='parentCareTo') P.parentCareFrom=P.parentCareTo-1; else P.parentCareTo=P.parentCareFrom+1; }
+}
+function setVal(k,v,fromNumber){
+  const d=DEFMAP[k];
+  if(d.hdr&&v){ // switching a section on: make sure it has something in it, then open it
+    if(k==='useKids'&&!P.kids) P.kids=1;
+    if(k==='useParents'&&!P.parentsN) P.parentsN=1;
+    OPEN.add(d.sec);const f=document.getElementById('sec-'+d.sec),b=document.querySelector(`.sec-toggle[data-sec="${d.sec}"]`);
+    if(f&&b){f.classList.remove('hidden');b.setAttribute('aria-expanded','true');b.parentElement.querySelector('.sec-arrow').classList.add('open');}
+  }
+  if(!d.type){ if(v===''||isNaN(Number(v))) return; v=Number(v); }
+  P[k]=v; IS_SAMPLE=false;
+  normalize(k);
+  if(fromNumber) syncControls();
+  update();
+}
+function bindControls(){
+  const g=document.getElementById('ctrl-grid');
+  g.addEventListener('input',e=>{
+    const k=e.target.dataset.k; if(!k) return;
+    if(e.target.type==='range') setVal(k,e.target.value);
+    else if(e.target.type==='checkbox'){ setVal(k,e.target.checked); syncControls(); }
+    else if(e.target.tagName==='SELECT'){ setVal(k,e.target.value); renderControls(); update(); }
+  });
+  g.addEventListener('change',e=>{ if(e.target.classList.contains('num')){ setVal(e.target.dataset.k,parseNum(e.target.value),true); e.target.value=fmtNum(P[e.target.dataset.k]); } });
+  g.addEventListener('click',e=>{
+    const qb=e.target.closest('.qm');
+    if(qb){e.preventDefault();const box=document.getElementById('help-'+qb.dataset.help),open=box.hidden;box.hidden=!open;qb.setAttribute('aria-expanded',open);return;}
+    const arw=e.target.closest('.sec-arrow'), sec=arw?arw.parentElement.querySelector('.sec-toggle'):e.target.closest('.sec-toggle');
+    if(sec){const id=sec.dataset.sec,f=document.getElementById('sec-'+id),hidden=f.classList.toggle('hidden');
+      sec.parentElement.querySelector('.sec-arrow').classList.toggle('open',!hidden);sec.setAttribute('aria-expanded',!hidden);hidden?OPEN.delete(id):OPEN.add(id);return;}
+    const sb=e.target.closest('.seg button[data-k]');
+    if(sb){setVal(sb.dataset.k,sb.dataset.v);if(sb.dataset.k==='terms'){renderControls();update();}return;}
+    const cb=e.target.closest('.crash-btn');
+    if(cb){CRASH={when:cb.dataset.when||null,depth:Number(cb.dataset.depth)};
+      g.querySelectorAll('.crash-btn').forEach(b=>b.classList.toggle('active',b===cb));update();}
+  });
+}
+
+// ───────────────────────── Charts ─────────────────────────
+const WORK_RGB={full:'52,211,153',consult:'216,196,142',none:'248,113,113',noneSipp:'139,147,240'};
+function segments(p){
+  const mv=p.move?p.retireAge:END_AGE+1;
+  const cuts=[...new Set([p.age,p.semiAge,p.stopAge,mv,p.sippAge,END_AGE+1])].filter(a=>a>=p.age&&a<=END_AGE+1).sort((x,y)=>x-y);
+  const segs=[];
+  for(let i=0;i<cuts.length-1;i++){
+    const f=cuts[i],to=cuts[i+1];
+    const w=f<p.stopAge?(f<p.semiAge?'full':'consult'):(f>=p.sippAge?'noneSipp':'none');
+    const seg={f,t:to,work:w,tw:f>=mv,sipp:f>=p.sippAge}, last=segs[segs.length-1];
+    if(last&&last.work===seg.work&&last.tw===seg.tw&&last.sipp===seg.sipp) last.t=to; else segs.push(seg);
+  }
+  return segs;
+}
+function phasePlugin(p){return{id:'ph',beforeDraw(c){
+  const{ctx,chartArea:ca,scales}=c;if(!ca)return;
+  const w=scales.x.getPixelForValue(1)-scales.x.getPixelForValue(0);
+  const gx=age=>scales.x.getPixelForValue(age-START_AGE)-w/2;
+  const segs=segments(p);
+  segs.forEach(sg=>{
+    const x1=Math.max(gx(sg.f),ca.left),x2=Math.min(gx(sg.t),ca.right);
+    ctx.fillStyle=`rgba(${WORK_RGB[sg.work]},${isDark()?.06:.08})`;ctx.fillRect(x1,ca.top,x2-x1,ca.bottom-ca.top);
+    ctx.fillStyle=sg.tw?'rgba(176,154,92,.75)':'rgba(139,147,240,.6)';ctx.fillRect(x1,ca.top,x2-x1,4);
+  });
+  ctx.save();ctx.strokeStyle=isDark()?'rgba(255,255,255,.12)':'rgba(0,0,0,.12)';ctx.lineWidth=1;ctx.setLineDash([3,4]);
+  [...new Set([...segs.slice(1).map(s=>s.f),spaFor(p.age),p.careStart])].forEach(a=>{
+    if(a<=START_AGE||a>END_AGE)return;const x=gx(a);ctx.beginPath();ctx.moveTo(x,ca.top);ctx.lineTo(x,ca.bottom);ctx.stroke();});
+  ctx.restore();
+}};}
+function legend(id,items){
+  document.getElementById(id).innerHTML=items.map(([c,l,line])=>`<div class="legend-item"><div class="ls${line===1?' line':''}" style="background:${c}"></div>${l}</div>`).join('');
+}
+let MC,LC,EC,IC,NC;
+const VIEW={flow:'net',exp:'group',inc:'group'};
+try{Object.assign(VIEW,JSON.parse(localStorage.getItem('cashflow-sim:view')||'{}'));}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-view] button');if(!b)return;VIEW[b.parentElement.dataset.view]=b.dataset.v;try{localStorage.setItem('cashflow-sim:view',JSON.stringify(VIEW));}catch(_){}update();});
+let MCC, CHART_CTX;
+function drawMC(d,mc){
+  const {pp,base,tt,title,xA,tick}=CHART_CTX;
+    legend('lg-mc',[['rgba(139,147,240,.35)',t('leg-mc-band')],['#8b93f0',t('leg-mc-med'),1],['repeating-linear-gradient(90deg,#999 0 4px,transparent 4px 7px)',t('leg-mc-fixed'),1]]);
+    if(MCC)MCC.destroy();
+    MCC=new Chart(document.getElementById('mcChart'),{type:'line',data:{labels:AGES,datasets:[
+      {label:'90%',data:mc.p90,borderWidth:0,pointRadius:0,backgroundColor:'rgba(139,147,240,.22)',fill:'+1',tension:.3},
+      {label:'10%',data:mc.p10,borderWidth:0,pointRadius:0,fill:false,tension:.3},
+      {label:t('leg-mc-med'),data:mc.p50,borderColor:'#8b93f0',borderWidth:2.5,pointRadius:0,fill:false,tension:.3},
+      {label:t('leg-mc-fixed'),data:d.liqA,borderColor:'#999',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,tension:.3},
+    ]},options:{...base,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title,label:i=>` ${i.dataset.label}: ${fmt(i.raw)}`}}},
+      // the top percentile explodes; cap the axis so the median stays readable
+      scales:{x:xA,y:{min:0,max:Math.max(1,...mc.p50,...d.liqA)*2.2,grid:{color:gc()},ticks:{...tick,callback:v=>fmt(v)}}}},plugins:[pp]});
+  }
+function rebuild(d,p){
+  const pp=phasePlugin(p);
+  const tick={color:tc(),font:{family:'Inter',size:11}};
+  const xA={grid:{color:gc()},ticks:{...tick,maxRotation:0,autoSkip:false,callback:(_,i)=>AGES[i]%5===0?AGES[i]:''}};
+  const tt={backgroundColor:isDark()?'rgba(12,12,12,0.96)':'rgba(255,255,255,0.97)',borderColor:isDark()?'#333':'#e6e4de',borderWidth:1,titleColor:fgc(),bodyColor:isDark()?'#BBB':'#444',footerColor:fgc(),padding:8,
+    titleFont:{family:'Inter',size:12,weight:'600'},bodyFont:{family:'Inter',size:11},footerFont:{family:'Inter',size:11,weight:'500'},boxWidth:8,boxHeight:8,boxPadding:3};
+  const base={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false}};
+  const title=i=>`Age ${AGES[i[0].dataIndex]}`;
+  const yr=LANG==='zh'?'/年':'/yr';
+  const stackOpts=(footer)=>({...base,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title,label:i=>i.raw!==0?` ${i.dataset.label}: ${fmt(i.raw)}${yr}`:null,footer}}},
+    scales:{x:{stacked:true,...xA},y:{stacked:true,grid:{color:gc()},ticks:{...tick,callback:v=>fmt(v)}}}});
+
+  // 1. Yearly cash flow — single axis. 'net' = one balance bar; 'io' = income up, spending down
+  document.querySelectorAll('.seg[data-view] button').forEach(x=>x.classList.toggle('on',VIEW[x.parentElement.dataset.view]===x.dataset.v));
+  document.getElementById('main-sub').textContent=t(VIEW.flow==='net'?'main-sub-net':'main-sub-io');
+  const bal=AGES.map((_,i)=>d.incReg[i]-d.expTotal[i]-d.tax[i]);
+  const flowFooter=items=>{const k=items[0].dataIndex,b=bal[k],L=[`${t('leg-income')}: ${fmt(d.incReg[k])}${yr}`,`${t('leg-expense')}: ${fmt(d.expTotal[k]+d.tax[k])}${yr}`,`${t('net-bal')}: ${fmt(b)}${yr}`];
+    if(b<0){const f=-b-d.unmet[k];if(f>0)L.push(`${t('funded')}: ${fmt(f)}`);if(d.unmet[k]>0)L.push(`${t('unfunded')}: ${fmt(d.unmet[k])}`);}
+    if(d.debt[k]>0)L.push(`${t('acc-debt')}: ${fmt(d.debt[k])}`);return L;};
+  const GREEN='rgba(52,211,153,.75)',RED='rgba(248,113,113,.75)';
+  const flowSets=VIEW.flow==='net'
+    ?[{label:t('net-bal'),data:bal,backgroundColor:bal.map(v=>v>=0?GREEN:RED),borderRadius:2,borderSkipped:false,barPercentage:.9,categoryPercentage:.9}]
+    :[{label:t('leg-income'),data:d.incReg,backgroundColor:GREEN,borderRadius:2,barPercentage:.9,categoryPercentage:.9,stack:'f'},
+      {label:t('leg-expense'),data:d.expTotal.map((v,i)=>-(v+d.tax[i])),backgroundColor:RED,borderRadius:2,barPercentage:.9,categoryPercentage:.9,stack:'f'}];
+  legend('lg-main',VIEW.flow==='net'?[[GREEN,t('leg-surplus')],[RED,t('leg-deficit')]]:[[GREEN,t('leg-income')],[RED,t('leg-expense')]]);
+  if(MC)MC.destroy();
+  MC=new Chart(document.getElementById('mainChart'),{type:'bar',data:{labels:AGES,datasets:flowSets},
+    options:{...base,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title,label:()=>null,footer:flowFooter}}},
+      scales:{x:{stacked:true,...xA},y:{stacked:true,grid:{color:gc()},ticks:{...tick,callback:v=>fmt(v)}}}},plugins:[pp]});
+
+  // 2. Assets over time — two lines, one axis
+  legend('lg-liq',[['#8b93f0',t('leg-liq'),1],['repeating-linear-gradient(90deg,#a78bfa 0 4px,transparent 4px 7px)',t('leg-nw'),1]]);
+  if(LC)LC.destroy();
+  LC=new Chart(document.getElementById('liqChart'),{type:'line',data:{labels:AGES,datasets:[
+    {label:t('leg-liq'),data:d.liqA,borderColor:'#8b93f0',borderWidth:2.5,pointRadius:0,pointHoverRadius:4,tension:.3},
+    {label:t('leg-nw'),data:d.nw,borderColor:'#a78bfa',borderWidth:1.8,borderDash:[5,4],pointRadius:0,pointHoverRadius:4,tension:.3},
+  ]},options:{...base,plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title,label:i=>` ${i.dataset.label}: ${fmt(i.raw)}`}}},
+    scales:{x:xA,y:{min:0,grid:{color:gc()},ticks:{...tick,callback:v=>fmt(v)}}}},plugins:[pp]});
+
+  // spending
+  const mv=p.move?p.retireAge:Infinity;
+  const ex=[
+    ['rgba(139,147,240,.8)',t('leg-uk'),AGES.map((a,i)=>a<mv?d.expBase[i]:0)],
+    ['rgba(140,128,84,.8)',t('leg-tw'),AGES.map((a,i)=>a>=mv?d.expBase[i]:0)],
+    ['rgba(79,91,145,.85)',t('leg-house'),d.expHouse],
+    ['rgba(216,196,142,.85)',t('leg-edu'),d.expChild],
+    ['rgba(167,139,250,.85)',t('leg-par'),d.expParents],
+    ['rgba(232,121,160,.85)',t('leg-self'),d.expSelf],
+    ['rgba(120,120,120,.6)',t('leg-capex'),d.capex],
+    ['rgba(200,200,196,.85)',t('leg-ni'),d.expNI],
+    ['rgba(248,113,113,.6)',t('leg-tax'),d.tax],
+  ];
+  const exG=[
+    ['rgba(139,147,240,.8)',t('leg-living'),d.expBase],
+    ['rgba(79,91,145,.85)',t('leg-housing'),d.expHouse.map((v,i)=>v+d.capex[i])],
+    ['rgba(216,196,142,.85)',t('leg-edu'),d.expChild],
+    ['rgba(232,121,160,.85)',t('leg-care'),d.expParents.map((v,i)=>v+d.expSelf[i])],
+    ['rgba(248,113,113,.6)',t('leg-taxni'),d.tax.map((v,i)=>v+d.expNI[i])],
+  ];
+  const exS=(VIEW.exp==='group'?exG:ex).filter(x=>x[2].some(v=>v>0));
+  legend('lg-exp',exS);
+  if(EC)EC.destroy();
+  EC=new Chart(document.getElementById('expChart'),{type:'bar',data:{labels:AGES,datasets:exS.map(([c,l,v])=>({label:l,data:v,backgroundColor:c,stack:'e'}))},
+    options:stackOpts(items=>`${t('total')}: ${fmt(items.reduce((s,i)=>s+i.raw,0))}${yr}`),plugins:[pp]});
+
+  // income
+  const inc=[
+    ['rgba(52,211,153,.85)',t('leg-sal'),d.incSal],['rgba(110,200,160,.7)',t('leg-spsal'),d.incSpSal],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP],['rgba(160,160,156,.9)',t('leg-spsp'),d.incSpSP],
+    ['rgba(110,140,155,.9)',t('leg-cash'),d.incCashDraw],['rgba(150,170,180,.85)',t('leg-twcd'),d.incTwCashDraw],['rgba(167,139,250,.85)',t('leg-isa'),d.incNsDraw],['rgba(176,154,92,.85)',t('leg-twd'),d.incTwDraw],['rgba(196,160,120,.85)',t('leg-osd'),d.incOsPenDraw],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(216,196,142,.85)',t('leg-sipp'),d.incSipp],['rgba(190,170,120,.85)',t('leg-spsipp'),d.incSpSipp],
+  ];
+  const drawn=AGES.map((_,i)=>d.incSpSipp[i]+d.incCashDraw[i]+d.incTwCashDraw[i]+d.incNsDraw[i]+d.incTwDraw[i]+d.incOsPenDraw[i]+d.incSipp[i]);
+  const incG=[['rgba(52,211,153,.85)',t('leg-sal'),d.incSal.map((v,i)=>v+d.incSpSal[i])],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP.map((v,i)=>v+d.incSpSP[i])],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(120,120,120,.75)',t('leg-drawn'),drawn]];
+  const incS=(VIEW.inc==='group'?incG:inc).filter(x=>x[2].some(v=>v>0));
+  legend('lg-inc',incS);
+  if(IC)IC.destroy();
+  IC=new Chart(document.getElementById('incChart'),{type:'bar',data:{labels:AGES,datasets:incS.map(([c,l,v])=>({label:l,data:v,backgroundColor:c,stack:'i'}))},
+    options:stackOpts(items=>`${t('total')}: ${fmt(items.reduce((s,i)=>s+i.raw,0))}${yr}`),plugins:[pp]});
+
+  // assets
+  const nw=[
+    ['rgba(216,196,142,.8)',t('leg-sippA'),d.sippA],['rgba(190,170,120,.8)',t('leg-spsippA'),d.spSippA],['rgba(110,140,155,.85)',t('leg-cashA'),d.cashA],['rgba(52,211,153,.8)',t('leg-isaA'),d.nsA],['rgba(139,147,240,.6)',t('leg-prop'),d.propA],
+    ['rgba(150,170,180,.8)',t('leg-twCashA'),d.twCashA],['rgba(176,154,92,.8)',t('leg-twA'),d.twA],['rgba(140,110,90,.8)',t('leg-twPropA'),d.twPropA],['rgba(196,160,120,.8)',t('leg-osPenA'),d.osPenA],['rgba(248,113,113,.75)',t('leg-debt'),d.debt.map(v=>-v)],
+  ].filter(x=>x[2].some(v=>v!==0));
+  legend('lg-nw',nw);
+  const maxPos=Math.max(1,...AGES.map((_,i)=>d.spSippA[i]+d.osPenA[i]+d.sippA[i]+d.cashA[i]+d.twCashA[i]+d.nsA[i]+d.twA[i]+d.propA[i]+d.twPropA[i])),maxDebt=Math.max(0,...d.debt);
+  if(NC)NC.destroy();
+  const nwOpts=stackOpts(items=>{const k=items[0].dataIndex;return[`${t('leg-liq')}: ${fmt(d.liqA[k])}`,`${t('networth')}: ${fmt(d.nw[k])}`];});
+  nwOpts.plugins.tooltip.callbacks.label=i=>i.raw!==0?` ${i.dataset.label}: ${fmt(i.raw)}`:null;
+  if(maxDebt>0) nwOpts.scales.y.min=-Math.min(maxDebt,maxPos); // keep assets readable when debt compounds
+  CHART_CTX={pp,base,tt,title,xA,tick};
+  NC=new Chart(document.getElementById('nwChart'),{type:'bar',data:{labels:AGES,datasets:nw.map(([c,l,v])=>({label:l,data:v,backgroundColor:c,stack:'n'}))},options:nwOpts,plugins:[pp]});
+}
+
+// ───────────────────────── Page update ─────────────────────────
+function applyStatic(){
+  document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[LANG][el.dataset.i18n];if(typeof v==='string')el.innerHTML=sub(v);});
+  const lc=LANG==='en'?'en':P.terms;
+  document.getElementById('lang-cur').textContent=lc==='en'?'EN':lc==='hk'?'港':'台';
+  document.querySelectorAll('#lang-menu [data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===lc));
+  document.documentElement.lang=LANG==='en'?'en':(P.terms==='hk'?'zh-Hant-HK':'zh-Hant-TW');
+  document.getElementById('note-nw').textContent=t('note-nw');
+  document.title=LANG==='zh'?'退休現金流試算｜英國退休、移居台灣香港亞洲 · UX CIRCLES':'Retirement Cash Flow Simulator — UK & moving to Asia · UX CIRCLES';
+}
+function update(){
+  applyStatic();
+  START_AGE=P.age; AGES=Array.from({length:END_AGE-P.age+1},(_,i)=>P.age+i);
+  syncControls();
+  const raw=simulate(P,CRASH), d=REAL?deflate(raw):raw, p=P;
+  const idx=a=>a-START_AGE, df=a=>REAL?1:Math.pow(1+INFL_UK,a-START_AGE); // df: today's → shown money for start-of-year milestones
+  const twOn=p.hasTw?1:0, initLiq=p.sipp+p.cash+p.isa+twOn*(p.tw+p.twCash+p.osPen), initNW=initLiq+twOn*p.twProp+(p.hasProp?Math.max(0,p.propVal-p.mortBal):0);
+  const at=(arr,a,init)=>a<=START_AGE?init:a-START_AGE>arr.length?arr[arr.length-1]:arr[idx(a)-1];
+  const spa=spaFor(p.age);
+
+  document.getElementById('m-real').classList.toggle('on',REAL);
+  document.getElementById('m-nom').classList.toggle('on',!REAL);
+  document.getElementById('subtitle').textContent=t(REAL?'sub-real':'sub-nom');
+  document.querySelector('[data-i18n="card-exp-sub"]').textContent=t(REAL&&p.hasProp&&p.mortBal>0?'exp-sub-real':'card-exp-sub');
+  document.getElementById('summary-sub').textContent=t(REAL?'summary-real':'summary-nom');
+  document.getElementById('sample-banner').hidden=!IS_SAMPLE;
+
+  // milestone stats
+  const ms=[['stat-stop',p.stopAge],p.move?['stat-move',p.retireAge]:['stat-spa',spa],['stat-sipp',p.sippAge]].sort((a,b)=>a[1]-b[1]);
+  [['s-now',['stat-now',START_AGE]],...ms.map((m,i)=>['s-m'+(i+1),m])].forEach(([id,[lk,a]])=>{
+    document.getElementById(id+'-lbl').textContent=t(lk);
+    const liq=at(d.liqA,a,initLiq), locked=a<p.sippAge?at(d.sippA,a,p.sipp):0, nw=at(d.nw,a,initNW);
+    const el=document.getElementById(id); el.textContent=fmt(liq); el.style.color=liq>0?'var(--pos)':'var(--bad)';
+    document.getElementById(id+'-label').innerHTML=`Age ${a} · ${t('liquid')}`+(locked>0?`<br>${t('incl-locked',fmt(locked))}`:'')+`<br>${t('networth')} ${fmt(nw)}`;
+  });
+
+  // phase cards
+  const phaseAvg=(a0,a1)=>{let s=0,n=0;for(let a=a0;a<a1&&a<=END_AGE;a++){const k=idx(a);s+=d.incReg[k]-d.expTotal[k]-d.tax[k];n++;}return n?s/n/12:0;};
+  const phaseGap=(a0,a1)=>{let g=0;for(let a=a0;a<a1&&a<=END_AGE;a++){const k=idx(a);g+=Math.max(0,d.expTotal[k]+d.tax[k]-d.incReg[k]);}return g;};
+  const mv=p.move?p.retireAge:Infinity;
+  const locOf=(a0,a1)=>a1<=mv?t('loc-uk'):a0>=mv?t('loc-tw'):t('loc-mixed');
+  const setCard=(key,a0,a1,emptyKey)=>{
+    const flow=document.getElementById(`sc-${key}-flow`),lbl=document.getElementById(`sc-${key}-lbl`),dur=document.getElementById(`sc-${key}-dur`);
+    if(a1<=a0){flow.textContent=t(emptyKey);flow.style.color='var(--pos)';lbl.textContent=t(`sc-${key}-lbl-base`);dur.textContent='';return false;}
+    const v=phaseAvg(a0,a1);
+    flow.textContent=fmtMo(v);flow.style.color=v>=0?'var(--pos)':'var(--bad)';
+    lbl.textContent=t(v>=0?`sc-${key}-lbl-pos`:`sc-${key}-lbl-neg`);dur.textContent=t('sc-dur',a0,a1-1,locOf(a0,a1));return true;
+  };
+  setCard('semi',Math.max(p.semiAge,START_AGE),p.stopAge,'sc-none-consult');
+  const bridgeEl=document.getElementById('sc-tw-bridge');
+  if(setCard('tw',Math.max(p.stopAge,START_AGE),p.sippAge,'sc-none-bridge')){
+    const pool=at(d.cashA,p.stopAge,p.cash)+at(d.twCashA,p.stopAge,twOn*p.twCash)+at(d.nsA,p.stopAge,p.isa)+at(d.twA,p.stopAge,twOn*p.tw), gap=phaseGap(p.stopAge,p.sippAge);
+    bridgeEl.textContent=t('sc-bridge',fmt(pool),fmt(gap));bridgeEl.style.color=pool<gap?'var(--bad)':'';
+  }else{bridgeEl.textContent=t('sc-no-bridge-sub');bridgeEl.style.color='';}
+
+  // sustainable income at pension access
+  const ks=Math.min(idx(Math.max(p.sippAge,START_AGE)),AGES.length-1);
+  const sippV=at(d.sippA,Math.max(p.sippAge,START_AGE),p.sipp), debtV=at(d.debt,Math.max(p.sippAge,START_AGE),0);
+  const netRent=(d.incRent[ks]-d.expHouse[ks]-d.capex[ks])/12, spMo=d.incSP[ks]/12;
+  const tot=Math.max(0,sippV-debtV)*SWR/12+netRent+spMo;
+  document.getElementById('sc-sipp-inc').textContent=`£${Math.round(tot).toLocaleString()}${t('mo')}`;
+  document.getElementById('sc-sipp-sub').textContent=t('sc-sipp-sub',fmt(sippV),debtV>0?fmt(debtV):null);
+
+  // phase chips
+  document.getElementById('phase-labels').innerHTML=segments(p).map(sg=>{
+    const w=sg.work==='full'?t('work-full'):sg.work==='consult'?t('work-consult',p.consultMo.toLocaleString()):t('work-none');
+    return `<div class="pt"><span class="dot" style="background:rgb(${WORK_RGB[sg.work]})"></span>${sg.t-1>sg.f?`${sg.f}–${sg.t-1}`:sg.f} ${sg.tw?t('loc-tw'):t('loc-uk')} · ${w}${sg.sipp?' · SIPP '+ICON.check:''}</div>`;
+  }).join('')+`<div class="pt" style="border:none;padding-left:0">${t('phase-key')}</div>`;
+
+  // warnings
+  const paint=(el,tone,text)=>{const c={bad:['rgba(248,113,113,.10)','rgba(248,113,113,.40)','var(--bad)'],warn:['rgba(242,178,92,.10)','rgba(242,178,92,.40)','var(--warn)'],ok:['rgba(52,211,153,.07)','rgba(52,211,153,.30)','var(--pos)']}[tone];
+    el.hidden=false;el.style.background=c[0];el.style.border='1px solid '+c[1];el.style.color=c[2];el.innerHTML=ICON[tone]+'<span></span>';el.lastChild.textContent=text;};
+  const firstUnmet=(sd,from=0)=>{const k=sd.unmet.findIndex((v,i)=>v>0&&AGES[i]>=from);return k<0?null:AGES[k];};
+  const nwZero=sd=>{const k=sd.nw.findIndex((v,i)=>i>0&&v<=0);return k<0?null:AGES[k];};
+  const liqAge=firstUnmet(raw), nwAge=nwZero(raw);
+  const lw=document.getElementById('liq-warning');
+  if(liqAge&&liqAge<p.sippAge){const again=firstUnmet(raw,p.sippAge);paint(lw,'bad',t('liq-bridge',liqAge,p.sippAge-liqAge,fmt(debtV))+(again?t('liq-again',again):''));}
+  else if(liqAge&&!raw.propA[idx(liqAge)]) paint(lw,'bad',t('liq-noprop',liqAge));
+  else if(liqAge) paint(lw,liqAge<=85?'bad':'warn',t(liqAge<=85?'liq-85':liqAge<=90?'liq-90':'liq-91',liqAge));
+  else paint(lw,'ok',t('liq-ok',END_AGE));
+  const nwEl=document.getElementById('nw-warning');
+  if(nwAge&&!raw.propA[idx(nwAge)-1]) paint(nwEl,'bad',t('nw-noprop',nwAge));
+  else if(nwAge) paint(nwEl,nwAge<=90?'bad':'warn',t(nwAge<=85?'nw-bad':'nw-warn',nwAge)); else paint(nwEl,'ok',t('nw-ok',END_AGE));
+
+  // dock
+  const tone=(liqAge&&liqAge<p.sippAge)||(nwAge&&nwAge<=85)?'result-bad':(liqAge&&liqAge<90)||nwAge?'result-warn':'result-ok';
+  ['dock','sheet'].forEach(k=>{document.getElementById(k+'-settings').textContent=t('dock-settings',p);
+    const r=document.getElementById(k+'-result');r.textContent=`${t('dock-liq',liqAge)} · ${t('dock-nw',nwAge)}`;r.className='dock-result '+tone;});
+
+  // resilience
+  const SC=[[null,0],['pre5',.3],['retire',.3],['pre5',.4]];
+  document.getElementById('resilience-grid').innerHTML=SC.map(([when,depth],j)=>{
+    const sd=simulate(p,{when,depth}),dep=firstUnmet(sd),z=nwZero(sd);let c,v,s;
+    if(!dep){c='var(--pos)';v=t('res-safe');s=t('res-safe-sub');}
+    else if(dep<p.sippAge){c='var(--bad)';v=t('res-danger',dep);s=t('res-danger-sub',p.sippAge-dep,z);}
+    else{c=dep<90?'var(--warn)':'var(--fg2)';v=t('res-ok',dep);s=t('res-ok-sub',z);}
+    return `<div class="sc-card"><div class="sc-label">${t('scen')[j]}</div><div class="sc-val" style="color:${c}">${v}</div><div class="sc-sub">${s}</div></div>`;
+  }).join('');
+
+  document.getElementById('shared-banner').hidden=!SHARED;
+  rebuild(d,p);
+  // Monte Carlo is the slow part: run it once dragging pauses
+  clearTimeout(MC_TIMER);
+  MC_TIMER=setTimeout(()=>{
+    const mc=monteCarlo(p), dfS=i=>REAL?Math.pow(1+INFL_UK,i+1):1;
+    const mcd={p10:mc.p10.map((v,i)=>v/dfS(i)),p50:mc.p50.map((v,i)=>v/dfS(i)),p90:mc.p90.map((v,i)=>v/dfS(i))};
+    document.getElementById('mc-row').innerHTML=[80,85,90,95,99].filter(a=>a>p.age).map(a=>{const pr=mc.prob(a),c=pr>=.85?'var(--pos)':pr>=.6?'var(--warn)':'var(--bad)';
+      return `<div class="mc-tile"><div class="a">${t('mc-to',a)}</div><div class="v" style="color:${c}">${Math.round(pr*100)}%</div></div>`;}).join('');
+    drawMC(d,mcd);
+  },120);
+  save();
+}
+
+// ───────────────────────── Onboarding ─────────────────────────
+const OB=[
+ {q:'q-age',f:[['age','age']]},
+ {q:'q-spouse',yn:'hasSpouse',sub:'q-spouse-sub',f:[['spAge','age'],['spNiNow','yrs'],['spSalMo','£']]},
+ {q:'q-pension',f:[['sipp','£'],['cash','£'],['isa','£']]},
+ {q:'q-tw',yn:'hasTw',sub:'q-tw-sub',f:[['twCash','£'],['tw','£'],['twProp','£'],['osPen','£']]},
+ {q:'q-prop',yn:'hasProp',f:[['propVal','£'],['mortBal','£'],['mortPayMo','£'],['mortYears','yrs']]},
+ {q:'q-work',f:[['salMo','£'],['stopAge','age'],['niNow','yrs']]},
+ {q:'q-move',dest:true,f:[['retireAge','age'],['expTW','£'],['rentTW','£']]},
+ {q:'q-spend',f:[['expUK','£',true]]},
+ {q:'q-kids',f:[['kids','']]},
+];
+let OBV={};
+// Onboarding-only fields: people know their monthly payment and years left, not their rate.
+const OBX={mortPayMo:{min:0,max:20000},mortYears:{min:0,max:45}};
+// Monthly payment + balance + months → annual rate (%), by bisection on the annuity formula
+function solveRate(B,Pm,n){
+  if(!(B>0&&Pm>0&&n>0)) return null;
+  if(Pm*n<=B) return 0;                                   // payment too small to clear in time at 0%: treat as 0%
+  const f=i=>B*i/(1-Math.pow(1+i,-n))-Pm;
+  let lo=1e-7,hi=0.02; if(f(hi)<0) return 24;              // cap at 24%/yr
+  for(let k=0;k<60;k++){const m=(lo+hi)/2; if(f(m)>0) hi=m; else lo=m;}
+  return Math.round(lo*12*100*100)/100;
+}
+function openOnboarding(init){
+  applyStatic();
+  OBV=init||{...P,mortPayMo:Math.round(mortPay(P)),mortYears:Math.max(0,P.mortEnd-P.age),...(IS_SAMPLE?{hasSpouse:null,hasTw:null,hasProp:null}:{})};
+  const body=document.getElementById('ob-body');
+  body.innerHTML=OB.map((s,i)=>`<div class="ob-q"><div class="q"><b>${i+1}</b>${t(s.q)}</div>`+(s.sub?`<div class="hint">${t(s.sub)}</div>`:'')
+    +(s.dest?`<div class="yn dest">${DEST_KEYS.map(k=>`<button type="button" data-dest="${k}">${DESTS[k][LANG]}</button>`).join('')}</div>`:'')
+    +(s.yn?`<div class="yn" data-yn="${s.yn}"><button type="button" data-v="1">${t(s.yn2?'yes2':'yes')}</button><button type="button" data-v="0">${t(s.yn2?'no2':'no')}</button></div>`:'')
+    +`<div class="ob-fields" ${s.yn?`data-dep="${s.yn}"`:s.dest?'data-dep-dest':''}>${s.f.map(([k,u,hint])=>{
+      const short=u!=='£',lab=hint?t('f-'+k):(s.f.length>1||u==='£'?t('f-'+k):'');
+      return `<label class="ob-f">${lab?`<span>${lab}</span>`:''}<span class="num-wrap">${unitPre(u)}<input type="text" inputmode="decimal" class="num ${short?'short':''}" data-ob="${k}" value="${fmtNum(OBV[k])}" min="${val((DEFMAP[k]||OBX[k]).min)}" max="${val((DEFMAP[k]||OBX[k]).max)}" aria-label="${t(s.q)} ${lab}">${unitPost(u)}</span></label>`;}).join('')}</div></div>`).join('');
+  const syncYN=()=>{
+    body.querySelectorAll('[data-yn]').forEach(g=>{const k=g.dataset.yn;g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',OBV[k]!=null&&(b.dataset.v==='1')===!!OBV[k]));
+      body.querySelector(`[data-dep="${k}"]`).hidden=!OBV[k];});
+    body.querySelectorAll('[data-dest]').forEach(b=>b.classList.toggle('on',b.dataset.dest===OBV.dest));
+    body.querySelector('[data-dep-dest]').hidden=OBV.dest==='uk';
+  };
+  syncYN();
+  body.onchange=e=>{const i=e.target.closest('[data-ob]');if(i){const v=parseNum(i.value);if(v!=='')i.value=fmtNum(v);}};
+  body.onclick=e=>{const db=e.target.closest('[data-dest]');if(db){OBV.dest=db.dataset.dest;const ex=body.querySelector('[data-ob="expTW"]');if(DESTS[OBV.dest].cost)ex.value=DESTS[OBV.dest].cost;syncYN();return;}
+    const b=e.target.closest('.yn button');if(b){OBV[b.parentElement.dataset.yn]=b.dataset.v==='1';syncYN();}};
+  document.getElementById('ob-lang-slot').appendChild(document.getElementById('lang'));
+  document.getElementById('ob').hidden=false;
+  document.body.style.overflow='hidden';
+  setTimeout(()=>body.querySelector('input')?.focus(),50);
+}
+function closeOnboarding(){document.querySelector('.hdr-actions').appendChild(document.getElementById('lang'));document.getElementById('ob').hidden=true;document.body.style.overflow='';}
+document.getElementById('ob-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n={...P,hasProp:!!OBV.hasProp,hasTw:!!OBV.hasTw,hasSpouse:!!OBV.hasSpouse,dest:OBV.dest,move:OBV.dest!=='uk'};
+  document.querySelectorAll('[data-ob]').forEach(inp=>{const v=parseNum(inp.value);if(inp.value!==''&&!isNaN(v))n[inp.dataset.ob]=v;});
+  // derived defaults for anything not asked
+  n.semiAge=Math.min(n.semiAge,n.stopAge); if(n.semiAge<n.age) n.semiAge=n.stopAge;
+  if(n.retireAge<n.age) n.retireAge=Math.max(n.age,n.stopAge);
+  // mortgage: derive the rate and payoff age from balance, monthly payment and years left
+  if(n.hasProp&&n.mortBal>0&&n.mortPayMo>0){
+    let yrs=n.mortYears>0?n.mortYears:25, r=solveRate(n.mortBal,n.mortPayMo,yrs*12);
+    if(r===0&&n.mortPayMo*yrs*12<n.mortBal) yrs=Math.ceil(n.mortBal/n.mortPayMo/12); // payment can't clear it in time: stretch the term
+    n.mortRate=Math.min(10,r??n.mortRate); n.mortEnd=Math.min(95,n.age+yrs);
+  }
+  delete n.mortPayMo; delete n.mortYears;
+  if(n.mortEnd<=n.age) n.mortEnd=Math.min(95,n.age+25);
+  if(n.terms==='hk'&&n.osPen>0&&n.osPenAge===60) n.osPenAge=65;
+  if(n.hasSpouse) n.spStopAge=Math.max(n.spAge,n.stopAge+(n.spAge-n.age));
+  n.parentsN=0; n.useParents=false; // not asked up front; switch it on in the section header
+  n.useKids=n.kids>0; n.useOwnCare=true;
+  P=n; IS_SAMPLE=false; normalize(); closeOnboarding(); renderControls(); update();
+});
+document.getElementById('ob-sample').addEventListener('click',()=>{const tm=P.terms;P={...SAMPLE,terms:tm,dest:tm,expTW:tm==='hk'?DESTS.hk.cost:SAMPLE.expTW};IS_SAMPLE=true;closeOnboarding();renderControls();update();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ob').hidden&&!IS_SAMPLE)closeOnboarding();});
+
+// ───────────────────────── Header actions ─────────────────────────
+document.getElementById('btn-setup').addEventListener('click',()=>openOnboarding());
+document.getElementById('btn-sample-setup').addEventListener('click',()=>openOnboarding());
+document.getElementById('m-real').addEventListener('click',()=>{REAL=true;update();});
+document.getElementById('m-nom').addEventListener('click',()=>{REAL=false;update();});
+// Language menu. Choosing Taiwan or Hong Kong also sets the default destination,
+// but only while the page shows the example or the questionnaire is open — never over the user's own numbers.
+function setLang(code){
+  LANG=code==='en'?'en':'zh';
+  if(code!=='en') P.terms=code;
+  const obOpen=!document.getElementById('ob').hidden;
+  if(code!=='en'&&(IS_SAMPLE||obOpen)){
+    const d=DESTS[code]; P.dest=code; P.move=true; if(IS_SAMPLE) P.expTW=d.cost;
+    if(obOpen){ document.querySelectorAll('#ob-body [data-ob]').forEach(inp=>{const v=parseNum(inp.value);if(v!=='')OBV[inp.dataset.ob]=v;});
+      OBV.dest=code; OBV.expTW=d.cost; OBV.terms=code; }
+  }
+  applyStatic(); renderControls(); update();
+  if(obOpen) openOnboarding({...OBV,terms:P.terms});
+}
+(function(){
+  const btn=document.getElementById('lang-btn'), menu=document.getElementById('lang-menu');
+  const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');};
+  btn.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',open);if(open)menu.querySelector('[aria-checked="true"]')?.focus();});
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;close();setLang(b.dataset.lang);btn.focus();});
+  document.addEventListener('click',e=>{if(!e.target.closest('#lang'))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();btn.focus();}});
+})();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>update());
+
+// ───────────────────────── Share, CSV, print ─────────────────────────
+let SHARED=false;
+const MINE=STORE+':mine';
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=x=>JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/')))));
+function toast(msg){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}
+function shareURL(){const diff={};for(const k in P)if(k!=='move'&&(P[k]!==SAMPLE[k]||k==='cash'||k==='twCash'||k==='tw'||k==='hasSpouse'))diff[k]=P[k];return location.href.split('#')[0]+'#s='+enc(diff);}
+function loadShared(){
+  const m=location.hash.match(/^#s=([\w-]*)/); if(!m) return false;
+  try{
+    const o=dec(m[1]);
+    try{ if(localStorage.getItem(MINE)===null) localStorage.setItem(MINE,localStorage.getItem(STORE)||'null'); }catch(e){}
+    if(!('cash' in o)){o.cash=0;if(!('isa' in o))o.isa=100000;}
+    {const X=o,Y=o;if(('parentStart' in X)&&!('parentAge1' in X)){const fr=80,st=X.parentStart,en=X.parentEnd??st+10,ag=X.age??40;for(let n=1;n<=4;n++)Y['parentAge'+n]=ag+fr-st;Y.parentCareFrom=fr;Y.parentCareTo=fr+Math.max(1,en-st);}}
+    {const X=o,Y=o;if(('niYears' in X)&&!('niNow' in X)){const q={...SAMPLE,...X};q.move=q.dest?q.dest!=='uk':true;Y.niNow=Math.max(0,X.niYears-ukWorkYears(q));}}
+    {const X=o,Y=o;if(!('hasSpouse' in X)){const cn=X.careN??2;Y.hasSpouse=cn>=2;Y.spAge=X.age??40;Y.spNiNow=0;Y.spStopAge=X.stopAge??60;}}
+    if(!('twCash' in o)){o.twCash=0;o.twProp=0;if(!('tw' in o))o.tw=120000;o.hasTw=o.tw>0;}
+    P={...SAMPLE,...o}; IS_SAMPLE=false;
+    history.replaceState(null,'',location.pathname+location.search);
+    return true;
+  }catch(e){ return false; }
+}
+document.getElementById('btn-share').addEventListener('click',()=>{
+  const url=shareURL();
+  const fail=()=>window.prompt(t('copy-fail'),url);
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(url).then(()=>toast(t('copied')),fail); else fail();
+});
+document.getElementById('btn-restore').addEventListener('click',()=>{
+  let mine=null; try{mine=JSON.parse(localStorage.getItem(MINE)||'null');localStorage.removeItem(MINE);}catch(e){}
+  SHARED=false;
+  if(mine&&mine.P){P={...SAMPLE,...mine.P};IS_SAMPLE=!!mine.IS_SAMPLE;normalize();update();}
+  else{P={...SAMPLE};IS_SAMPLE=true;normalize();update();openOnboarding();}
+});
+document.getElementById('btn-csv').addEventListener('click',()=>{
+  const raw=simulate(P,CRASH), d=REAL?deflate(raw):raw;
+  const cols=[['Age',i=>AGES[i]],[t('leg-income'),i=>d.incReg[i]],[t('leg-expense'),i=>d.expTotal[i]+d.tax[i]],[t('leg-tax'),i=>d.tax[i]],[t('net-bal'),i=>d.incReg[i]-d.expTotal[i]-d.tax[i]],
+    [t('leg-sippA'),i=>d.sippA[i]],[t('leg-cashA'),i=>d.cashA[i]],[t('leg-isaA'),i=>d.nsA[i]],[t('leg-twCashA'),i=>d.twCashA[i]],[t('leg-twA'),i=>d.twA[i]],[t('leg-twPropA'),i=>d.twPropA[i]],[t('leg-osPenA'),i=>d.osPenA[i]],[t('leg-spsippA'),i=>d.spSippA[i]],[t('leg-prop'),i=>d.propA[i]],[t('leg-debt'),i=>d.debt[i]],[t('leg-liq'),i=>d.liqA[i]],[t('networth'),i=>d.nw[i]]];
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const rows=[q(t(REAL?'sub-real':'sub-nom')),cols.map(c=>q(c[0])).join(','),...AGES.map((_,i)=>cols.map(c=>Math.round(c[1](i))).join(','))];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='cashflow-simulation.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+});
+function assumptionsText(){
+  const v=d=>{const x=P[d.k];
+    if(d.type==='toggle') return t(x?'on':'off');
+    if(d.type==='select'||d.type==='seg') return (d.opts.find(o=>o[0]===x)||[,{zh:x,en:x}])[1][LANG];
+    return d.u==='£'?`£${Number(x).toLocaleString()}`:d.u==='%'?`${x}%`:`${x}`;};
+  return DEF.filter(d=>!d.show||d.show()).map(d=>`${sub(lt(d.l))}: ${v(d)}`).join(' · ');
+}
+function fillPrint(){document.getElementById('print-assump').innerHTML=`<div class="card-title">${t('pa-title')}</div><div>${assumptionsText()}</div><div style="margin-top:6px">${t(REAL?'sub-real':'sub-nom')}</div>`;}
+window.addEventListener('beforeprint',fillPrint); // also covers the browser's own Print menu
+document.getElementById('btn-print').addEventListener('click',()=>{fillPrint();window.print();});
+
+// ───────────────────────── Boot ─────────────────────────
+const hadSaved=load();
+const fromLink=loadShared();
+try{SHARED=localStorage.getItem(MINE)!==null;}catch(e){SHARED=fromLink;}
+normalize();
+applyStatic(); renderControls(); bindControls(); update();
+if(!hadSaved&&!fromLink) openOnboarding();
+
+// ───────────────────────── Floating controls on narrow screens ─────────────────────────
+(function(){
+  const home=document.getElementById('ctrl-home'),controls=home.querySelector('.controls');
+  const dock=document.getElementById('ctrl-dock'),bar=document.getElementById('dock-bar');
+  const sheet=document.getElementById('ctrl-sheet'),body=document.getElementById('sheet-body');
+  const wide=matchMedia('(min-width:1100px)');
+  let homeVisible=true,open=false;
+  const sync=()=>{const show=!wide.matches&&!homeVisible&&!open;dock.hidden=!show;document.body.classList.toggle('dock-on',show);};
+  const openSheet=()=>{if(open)return;open=true;home.style.minHeight=home.offsetHeight+'px';body.appendChild(controls);
+    sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');bar.setAttribute('aria-expanded','true');document.body.classList.add('sheet-open');sync();};
+  const closeSheet=()=>{if(!open)return;open=false;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');bar.setAttribute('aria-expanded','false');
+    document.body.classList.remove('sheet-open');setTimeout(()=>{if(!open){home.appendChild(controls);home.style.minHeight='';}},270);sync();};
+  bar.addEventListener('click',openSheet);
+  document.getElementById('sheet-close').addEventListener('click',closeSheet);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+  const head=document.getElementById('sheet-head');let y0=null;
+  head.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;},{passive:true});
+  head.addEventListener('touchmove',e=>{if(y0===null)return;const dy=e.touches[0].clientY-y0;if(dy>0)sheet.style.transform=`translateY(${dy}px)`;},{passive:true});
+  head.addEventListener('touchend',e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;sheet.style.transform='';y0=null;if(dy>60)closeSheet();});
+  if('IntersectionObserver' in window) new IntersectionObserver(([en])=>{homeVisible=en.isIntersecting;if(homeVisible&&open&&en.intersectionRatio>0.25)closeSheet();sync();},{threshold:[0,0.25]}).observe(home);
+  wide.addEventListener('change',()=>{if(wide.matches)closeSheet();sync();});
+  sync();
+})();
+document.addEventListener('touchstart',e=>{
+  const cs=[MC,LC,EC,IC,NC,MCC].filter(Boolean);
+  if(!cs.some(c=>c.canvas.contains(e.target)))cs.forEach(c=>{c.tooltip.setActiveElements([],[]);c.update();});
+},{passive:true});
+</script>
+</body>
+</html>
