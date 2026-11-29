@@ -224,8 +224,10 @@ body.dock-on{padding-bottom:100px;}
 
 /* ── Wide screens: sticky sidebar ── */
 @media (min-width:1100px){
-  .page{max-width:1400px;display:grid;grid-template-columns:372px minmax(0,1fr);column-gap:20px;row-gap:16px;align-items:start;}
-  .page>*{grid-column:2;}
+  /* spacing comes from margins, not row-gap: the controls span spare rows, and empty rows must not add gaps under the footer */
+  .page{max-width:1400px;display:grid;grid-template-columns:372px minmax(0,1fr);column-gap:20px;row-gap:0;align-items:start;}
+  .page>*{grid-column:2;margin-bottom:16px;}
+  .page>*:last-child{margin-bottom:0;}
   .page>.header{grid-column:1/-1;} /* banners stay in the right column so the controls start right under the header */
   #ctrl-home{grid-column:1;grid-row:2/span 30;align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;border-radius:var(--r-lg);scrollbar-width:thin;}
   .ctrl-grid{grid-template-columns:1fr;}
