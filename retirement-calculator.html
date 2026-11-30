@@ -182,6 +182,9 @@ input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var
 .mc-tile .v{font-size:24px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
 
 /* ── Footer ── */
+.footer .guide-link{display:inline-block;margin:4px 0 10px;font-weight:600;color:var(--accent);text-decoration:none;}
+.footer .guide-link:hover{text-decoration:underline;}
+.help a{color:var(--accent);}
 .footer{font-size:12.5px;color:var(--fg2);line-height:1.75;border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:8px;}
 .more{margin-top:10px;}
 .more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:500;color:var(--fg);padding:4px 0;}
@@ -424,6 +427,7 @@ body.dock-on{padding-bottom:100px;}
       <p><strong data-i18n="privacy-title">隱私</strong></p><p data-i18n="privacy-long"></p>
       <p><strong data-i18n="src-title">資料來源</strong></p><p data-i18n="src"></p>
     </div></details>
+    <a class="guide-link" href="/retirement/" data-i18n="guide-link">英國退休指南：國家退休金、NI、SIPP 用白話講清楚 →</a>
     <div class="credit"><a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span data-i18n="credit-by">設計：</span><strong>UX CIRCLES</strong><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
   </div>
 </div>
@@ -593,7 +597,7 @@ const T={zh:{
  'card-nw':'資產負債組成','card-nw-sub':'各項資產加總，扣掉負債就是淨資產。',
  'card-resilience':'崩盤韌性','card-resilience-sub':'不同崩盤情境下，流動資產第一次不夠用的年齡',
  'note-resilience':'紅色：退休金能提領前就不夠用。橙色：90 歲前用完。綠色：撐到 99 歲。',
- 'disc-title':'免責聲明','disc':'本工具僅供教育與試算參考，不構成財務、稅務或投資建議。<br>・<b>不保證正確</b>：模型經過簡化，可能有錯誤或遺漏，我們不保證計算結果正確、完整或適用於你的情況，也不對依據本工具所做的決定負責。<br>・<b>法規會改變</b>：英國及其他國家的稅制、退休金、國家退休金和補繳 NI 規定經常調整；本工具依 2026 年 11 月的規定設計，之後可能過時。<br>・<b>匯率風險</b>：海外資產與海外生活費都以英鎊計算，沒有反映匯率波動；實際能用的錢可能因匯率而大幅增減。<br>・<b>假設只是假設</b>：未來報酬、通膨、房價、壽命都無法預測，結果完全取決於你輸入的數字。<br>做重大財務決定前，請諮詢受 FCA 監管的財務顧問；英國居民也可以使用免費的 MoneyHelper 服務。',
+ 'guide-link':'英國退休指南：國家退休金、NI、SIPP 用白話講清楚 →','disc-title':'免責聲明','disc':'本工具僅供教育與試算參考，不構成財務、稅務或投資建議。<br>・<b>不保證正確</b>：模型經過簡化，可能有錯誤或遺漏，我們不保證計算結果正確、完整或適用於你的情況，也不對依據本工具所做的決定負責。<br>・<b>法規會改變</b>：英國及其他國家的稅制、退休金、國家退休金和補繳 NI 規定經常調整；本工具依 2026 年 11 月的規定設計，之後可能過時。<br>・<b>匯率風險</b>：海外資產與海外生活費都以英鎊計算，沒有反映匯率波動；實際能用的錢可能因匯率而大幅增減。<br>・<b>假設只是假設</b>：未來報酬、通膨、房價、壽命都無法預測，結果完全取決於你輸入的數字。<br>做重大財務決定前，請諮詢受 FCA 監管的財務顧問；英國居民也可以使用免費的 MoneyHelper 服務。',
  'privacy-long':'本頁沒有後端、沒有帳號、不追蹤。你的數字只存在這台裝置的瀏覽器（localStorage），清除瀏覽資料就會刪除。',
  'ob-title':'先回答幾個問題','ob-intro':'大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。','ob-sample':'先看範例','ob-go':'看試算結果',
  'yes':'有','no':'沒有','yes2':'會','no2':'不會',
@@ -669,7 +673,7 @@ const T={zh:{
  'card-nw':'Assets & Liabilities','card-nw-sub':'Everything you own, minus debt, is your net worth.',
  'card-resilience':'Crash Resilience','card-resilience-sub':'Age at which liquid assets first fall short, for each crash',
  'note-resilience':'Red: runs short before the pension can be drawn. Orange: runs out before 90. Green: lasts to 99.',
- 'disc-title':'Disclaimer','disc':'This tool is for education and illustration only and is not financial, tax or investment advice.<br>・<b>No guarantee of accuracy</b>: the model is simplified and may contain errors or omissions. We do not guarantee that results are correct, complete or right for your situation, and accept no responsibility for decisions based on them.<br>・<b>Rules change</b>: tax, pensions, the State Pension and voluntary NI rules in the UK and elsewhere change often. The tool reflects rules as of November 2026 and may go out of date.<br>・<b>Exchange-rate risk</b>: assets and living costs abroad are worked out in pounds and ignore currency movements; what you can actually spend may rise or fall sharply with exchange rates.<br>・<b>Assumptions are assumptions</b>: future returns, inflation, house prices and lifespan cannot be predicted; results depend entirely on the numbers you enter.<br>Before making major financial decisions, speak to an FCA-regulated financial adviser; UK residents can also use the free MoneyHelper service.',
+ 'guide-link':'UK retirement guide (in Chinese): State Pension, NI and SIPP explained →','disc-title':'Disclaimer','disc':'This tool is for education and illustration only and is not financial, tax or investment advice.<br>・<b>No guarantee of accuracy</b>: the model is simplified and may contain errors or omissions. We do not guarantee that results are correct, complete or right for your situation, and accept no responsibility for decisions based on them.<br>・<b>Rules change</b>: tax, pensions, the State Pension and voluntary NI rules in the UK and elsewhere change often. The tool reflects rules as of November 2026 and may go out of date.<br>・<b>Exchange-rate risk</b>: assets and living costs abroad are worked out in pounds and ignore currency movements; what you can actually spend may rise or fall sharply with exchange rates.<br>・<b>Assumptions are assumptions</b>: future returns, inflation, house prices and lifespan cannot be predicted; results depend entirely on the numbers you enter.<br>Before making major financial decisions, speak to an FCA-regulated financial adviser; UK residents can also use the free MoneyHelper service.',
  'privacy-long':'No back end, no accounts, no tracking. Your numbers live only in this browser (localStorage) and are deleted when you clear site data.',
  'ob-title':'A few quick questions','ob-intro':"About a minute. You can fine-tune everything with the sliders afterwards. Use pounds in today's money.",'ob-sample':'Show an example','ob-go':'See my results',
  'yes':'Yes','no':'No','yes2':'Yes','no2':'No',
@@ -777,7 +781,7 @@ const DEF=[
     if(base>=35) return zh?'到停止工作時已滿 35 年，不需要補繳':'Already 35 years by the time you stop — no need to top up';
     const eff=niExtraEff(P); if(n>eff) return zh?`只有 ${eff} 年能算進年資（最多 35 年、須在國家退休金開始前）：共約 £${(eff*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(eff*STATE_PENSION_FULL/35).toLocaleString()}`:`Only ${eff} years can count (35 max, before State Pension age): ≈ £${(eff*NI_CLASS3_YR).toLocaleString()}, adds £${Math.round(eff*STATE_PENSION_FULL/35).toLocaleString()}/yr`;
     return n===0?(zh?`每補 1 年約 £${NI_CLASS3_YR}，國家退休金每年多 £${Math.round(STATE_PENSION_FULL/35)}`:`Each year ≈ £${NI_CLASS3_YR}, adds £${Math.round(STATE_PENSION_FULL/35)}/yr to State Pension`):(zh?`共約 £${(n*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}`:`≈ £${(n*NI_CLASS3_YR).toLocaleString()} total, adds £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}/yr`);},help:L('停止工作或搬到海外後，自願補繳國民保險（Class 3，2026/27 每週 £18.40，每年約 £957）可以補滿年資、提高國家退休金，通常 3 年左右回本。2026 年 4 月起，人在海外只能繳 Class 3，而且必須曾在英國連續居住 10 年或已繳滿 10 年 NI；補繳前請先向 HMRC 確認資格。','After you stop work or move abroad, voluntary Class 3 NI (£18.40 a week in 2026/27, about £957 a year) can fill gaps and raise your State Pension, usually paying for itself in about 3 years. Since April 2026, people abroad can only pay Class 3 and need 10 continuous years of UK residence or 10 years of paid NI — check your eligibility with HMRC first.')},
- {k:'niNow',sec:'income',min:0,max:35,step:1,u:'yrs',l:L('目前已有的 NI 年資','NI years so far'),hint:()=>{const zh=LANG==='zh',v=niProj(P),tot=niTotal(P),a=Math.round(spToday(tot)),s=spaFor(P.age);
+ {k:'niNow',sec:'income',min:0,max:35,step:1,u:'yrs',l:L('目前已有的 NI 年資','NI years so far'),help:L('至少 10 年才領得到國家退休金，35 年領全額。可以在 GOV.UK 查自己的 NI 紀錄。<a href="/retirement/state-pension-ni">NI 年資怎麼算、不夠怎麼補 →</a>','You need at least 10 years for any State Pension and 35 for the full amount; check your record on GOV.UK. <a href="/retirement/state-pension-ni">How NI years work and how to fill gaps (in Chinese) →</a>'),hint:()=>{const zh=LANG==='zh',v=niProj(P),tot=niTotal(P),a=Math.round(spToday(tot)),s=spaFor(P.age);
     const fz=spFrozen(P)?(zh?'。住在{D}會凍結：不再隨通膨調漲':'. Frozen while you live {inD}: no yearly increases'):'';
     const head=zh?`停止在英國工作時約 ${v} 年`:`About ${v} years when UK work ends`;
     return head+(tot<10?(zh?'，未滿 10 年 → 沒有國家退休金':', under 10 → no State Pension'):(zh?`，國家退休金 £${a.toLocaleString()}/年（今日幣值），${s} 歲起`:`, State Pension £${a.toLocaleString()}/yr (today's £) from ${s}`))+fz;},

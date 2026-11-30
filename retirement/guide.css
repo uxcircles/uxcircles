@@ -1,0 +1,59 @@
+/* Retirement guides — same tokens as the calculator (dark first, light follows the system) */
+:root{
+  --font:'Inter','Noto Sans TC',system-ui,-apple-system,sans-serif;
+  --bg:#050505;--bg2:#0c0c0c;--bg3:#171717;--border:#232323;--border-strong:#333;
+  --fg:#f5f5f4;--fg2:#a1a1a1;--accent:#8b93f0;--accent-fg:#0b0c1f;--accent-soft:rgba(139,147,240,.14);
+  --warn:#f2b25c;color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f6f5f2;--bg2:#ffffff;--bg3:#f1f0ec;--border:#e6e4de;--border-strong:#d4d1c8;
+  --fg:#111110;--fg2:#62605a;--accent:#5b63d6;--accent-fg:#ffffff;--accent-soft:rgba(91,99,214,.10);--warn:#b45309;color-scheme:light;}}
+:root[data-theme="light"]{--bg:#f6f5f2;--bg2:#ffffff;--bg3:#f1f0ec;--border:#e6e4de;--border-strong:#d4d1c8;
+  --fg:#111110;--fg2:#62605a;--accent:#5b63d6;--accent-fg:#ffffff;--accent-soft:rgba(91,99,214,.10);--warn:#b45309;color-scheme:light;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;padding:0 16px 48px;}
+a{color:var(--accent);text-underline-offset:3px;}
+.top{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--border);}
+.top a.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:650;font-size:15px;}
+.mark{width:28px;height:28px;flex-shrink:0;}
+.top .cta{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;}
+main{max-width:760px;margin:0 auto;}
+.crumb{font-size:13px;color:var(--fg2);margin:28px 0 10px;}
+.crumb a{color:var(--fg2);}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.25;letter-spacing:-.02em;font-weight:750;margin:0 0 14px;}
+.lede{font-size:18px;color:var(--fg2);margin-bottom:14px;}
+.meta{font-size:13px;color:var(--fg2);margin-bottom:28px;}
+h2{font-size:24px;line-height:1.35;letter-spacing:-.01em;font-weight:700;margin:44px 0 12px;}
+h3{font-size:19px;font-weight:650;margin:28px 0 8px;}
+p,ul,ol{margin:0 0 16px;}
+ul,ol{padding-left:1.3em;}
+li{margin-bottom:6px;}
+strong{font-weight:650;}
+.box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin:22px 0;}
+.box h2{margin-top:0;font-size:18px;}
+.box ul{margin-bottom:0;}
+.tip{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:20px 0;}
+.tip p:last-child{margin-bottom:0;}
+.note{border-left:3px solid var(--warn);background:var(--bg2);border-radius:0 12px 12px 0;padding:14px 18px;margin:20px 0;}
+.note p:last-child{margin-bottom:0;}
+.tbl{width:100%;overflow-x:auto;margin:16px 0 22px;}
+table{width:100%;border-collapse:collapse;font-size:15px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;}
+th{font-weight:650;color:var(--fg2);font-size:13px;}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--border-strong);border-radius:18px;padding:20px 22px;margin:36px 0;}
+.calc p{margin:0;flex:1;min-width:220px;}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:650;font-size:15px;padding:11px 18px;border-radius:12px;white-space:nowrap;}
+.cards{display:grid;gap:12px;margin:24px 0;}
+.card{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:18px 20px;color:var(--fg);text-decoration:none;}
+a.card:hover{border-color:var(--accent);}
+.card .k{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em;}
+.card h2,.card h3{margin:4px 0 6px;font-size:19px;}
+.card p{margin:0;font-size:15px;color:var(--fg2);line-height:1.6;}
+.card.soon{opacity:.6;}
+.src{font-size:14px;color:var(--fg2);}
+.src li{margin-bottom:4px;}
+footer{max-width:760px;margin:48px auto 0;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--fg2);line-height:1.7;}
+footer p{margin-bottom:8px;}
+@media (max-width:520px){body{font-size:16px;} h2{font-size:21px;} .top .cta{font-size:13px;}}
