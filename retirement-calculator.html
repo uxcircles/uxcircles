@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>退休現金流試算｜英國退休、移居台灣香港亞洲 · UX CIRCLES</title>
-<meta name="description" content="住在英國，想知道退休金、ISA 和房產夠不夠用到 99 歲？輸入你的數字，試算英國退休或移居台灣、香港、馬來西亞、日本後的現金流與淨資產。含英國所得稅、國家退休金、補繳 NI 與隨機市場模擬。免費、免註冊，資料不會上傳。">
+<meta name="description" content="住在英國，想知道退休金、ISA 和房產夠不夠用到 99 歲？輸入你的數字，試算英國退休或移居台灣、香港、馬來西亞、西班牙、葡萄牙後的現金流與淨資產。含英國所得稅、國家退休金、補繳 NI 與隨機市場模擬。免費、免註冊，資料不會上傳。">
 <link rel="canonical" href="https://ux-circles.com/retirement-calculator">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ux-circles.com/og/retirement-calculator.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"退休現金流試算 · Retirement Cash Flow Simulator","url":"https://ux-circles.com/retirement-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["zh-Hant","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Retirement cash-flow and net-worth simulator for people in the UK, including moving to Taiwan, Hong Kong, Malaysia or Japan. Runs entirely in the browser.","creator":{"@type":"Organization","name":"UX CIRCLES","url":"https://ux-circles.com/professionals"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"退休現金流試算 · Retirement Cash Flow Simulator","url":"https://ux-circles.com/retirement-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["zh-Hant","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Retirement cash-flow and net-worth simulator for people in the UK, including moving to Taiwan, Hong Kong, Malaysia, Spain or Portugal. Runs entirely in the browser.","creator":{"@type":"Organization","name":"UX CIRCLES","url":"https://ux-circles.com/professionals"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <script src="/retirement/analytics.js"></script>
 <script src="/consent.js?v=9" defer></script>
@@ -482,7 +482,6 @@ const DESTS={
   es:{zh:'西班牙',en:'Spain',dzh:'西班牙',den:'Spain',din:'in Spain',dto:'to Spain',cost:1400,frozen:false},
   pt:{zh:'葡萄牙',en:'Portugal',dzh:'葡萄牙',den:'Portugal',din:'in Portugal',dto:'to Portugal',cost:1150,frozen:false},
   my:{zh:'馬來西亞',en:'Malaysia',dzh:'馬來西亞',den:'Malaysia',din:'in Malaysia',dto:'to Malaysia',cost:900,frozen:true},
-  jp:{zh:'日本',en:'Japan',dzh:'日本',den:'Japan',din:'in Japan',dto:'to Japan',cost:1500,frozen:true},
   other:{zh:'其他地方',en:'Somewhere else',dzh:'海外',den:'overseas',din:'overseas',dto:'abroad',cost:1500,frozen:null},   // 'other': the user says
 };
 const DEST_KEYS=Object.keys(DESTS);
@@ -1078,6 +1077,7 @@ function syncControls(){
 // Keep values consistent with each other (ages can't precede today, etc.)
 function normalize(changed){
   const clamp=k=>{const d=DEFMAP[k];P[k]=Math.min(val(d.max),Math.max(val(d.min),Number(P[k])||0));};
+  if(P.dest==='jp'){ P.dest='other'; P.spUprated=false; } // Japan was removed as a preset
   if(!DESTS[P.dest]) P.dest='tw';
   P.move=P.dest!=='uk';
   DEF.filter(d=>!d.type).forEach(d=>clamp(d.k));
