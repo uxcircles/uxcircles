@@ -542,9 +542,11 @@ const spaFor=age=>{const by=THIS_YEAR-age;return by<1960?66:by<1978?67:68;};
 
 // ───────────────────────── Defaults (example household) ─────────────────────────
 const TERMS_DEFAULT=(()=>{try{return /zh-(HK|MO)|yue/i.test(navigator.language||'')?'hk':'tw';}catch(e){return 'tw';}})();
+// Default retirement place per wording: Taiwan wording → Taiwan; Hong Kong wording → stay in the UK (few move back to Hong Kong to retire)
+const destFor=t=>t==='hk'?'uk':'tw';
 const SAMPLE={
   niExtra:0,
-  age:40, semiAge:50, stopAge:60, dest:TERMS_DEFAULT, move:true, retireAge:50, sippAge:57,
+  age:40, semiAge:50, stopAge:60, dest:destFor(TERMS_DEFAULT), move:destFor(TERMS_DEFAULT)!=='uk', retireAge:50, sippAge:57,
   sipp:80000, cash:20000, isa:25000, contrib:0,   // example household ≈ ONS median wealth for ages 35–44 (£210k), a little above
   spUprated:false,
   terms:TERMS_DEFAULT,
@@ -553,7 +555,7 @@ const SAMPLE={
   salMo:3500, consultMo:1000, niNow:5,
   hasProp:true, propVal:350000, mortBal:250000, mortRate:4.5, mortEnd:70, svcMo:194, roomMo:450,
   afterMove:'let', rentMo:1600, rentEff:85,
-  rentTW:0, expUK:2100, expTW:TERMS_DEFAULT==='hk'?1900:1800,
+  rentTW:0, expUK:2100, expTW:1800,
   kids:1, kidAge1:5, kidAge2:3, kidAge3:1, kidAge4:0, schoolMo:600, uniMo:500,
   parentsN:2, parentMo:800, parentAge1:70, parentAge2:67, parentAge3:65, parentAge4:63, parentCareFrom:80, parentCareTo:90,
   careStart:75, careMo:1200,
@@ -1449,7 +1451,7 @@ document.getElementById('ob-form').addEventListener('submit',e=>{
   n.useKids=n.kids>0; n.useOwnCare=true;
   P=n; IS_SAMPLE=false; normalize(); closeOnboarding(); renderControls(); update();
 });
-document.getElementById('ob-sample').addEventListener('click',()=>{track('calc_view_example');const tm=P.terms;P={...SAMPLE,terms:tm,dest:tm,expTW:tm==='hk'?DESTS.hk.cost:SAMPLE.expTW};IS_SAMPLE=true;closeOnboarding();renderControls();update();});
+document.getElementById('ob-sample').addEventListener('click',()=>{track('calc_view_example');const tm=P.terms;P={...SAMPLE,terms:tm,dest:destFor(tm),move:destFor(tm)!=='uk',expTW:SAMPLE.expTW};IS_SAMPLE=true;closeOnboarding();renderControls();update();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ob').hidden&&!IS_SAMPLE)closeOnboarding();});
 
 // ───────────────────────── Header actions ─────────────────────────
@@ -1465,9 +1467,9 @@ function setLang(code){
   if(code!=='en') P.terms=code;
   const obOpen=!document.getElementById('ob').hidden;
   if(code!=='en'&&(IS_SAMPLE||obOpen)){
-    const d=DESTS[code]; P.dest=code; P.move=true; if(IS_SAMPLE) P.expTW=d.cost;
+    const dc=destFor(code), d=DESTS[dc]; P.dest=dc; P.move=dc!=='uk'; if(IS_SAMPLE) P.expTW=SAMPLE.expTW; // the example keeps its own living cost
     if(obOpen){ document.querySelectorAll('#ob-body [data-ob]').forEach(inp=>{const v=parseNum(inp.value);if(v!=='')OBV[inp.dataset.ob]=v;});
-      OBV.dest=code; OBV.expTW=d.cost; OBV.terms=code; }
+      OBV.dest=dc; if(d.cost) OBV.expTW=d.cost; OBV.terms=code; }
   }
   applyStatic(); renderControls(); update();
   if(obOpen) openOnboarding({...OBV,terms:P.terms});
