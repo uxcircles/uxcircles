@@ -21,6 +21,8 @@
 <meta name="twitter:image" content="https://ux-circles.com/og/retirement-calculator.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"退休現金流試算 · Retirement Cash Flow Simulator","url":"https://ux-circles.com/retirement-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["zh-Hant","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Retirement cash-flow and net-worth simulator for people in the UK, including moving to Taiwan, Hong Kong, Malaysia or Japan. Runs entirely in the browser.","creator":{"@type":"Organization","name":"UX CIRCLES","url":"https://ux-circles.com/professionals"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script src="/retirement/analytics.js"></script>
+<script src="/consent.js?v=9" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 /* ── Design tokens: dark-first, champagne accent (light theme follows the system) ── */
@@ -185,6 +187,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var
 .footer .guide-link{display:inline-block;margin:4px 0 10px;font-weight:600;color:var(--accent);text-decoration:none;}
 .footer .guide-link:hover{text-decoration:underline;}
 .help a{color:var(--accent);}
+.footer .cookie-link{color:var(--fg2);font-size:12px;align-self:flex-start;}
 .footer{font-size:12.5px;color:var(--fg2);line-height:1.75;border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:8px;}
 .more{margin-top:10px;}
 .more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13px;font-weight:500;color:var(--fg);padding:4px 0;}
@@ -428,6 +431,7 @@ body.dock-on{padding-bottom:100px;}
       <p><strong data-i18n="src-title">資料來源</strong></p><p data-i18n="src"></p>
     </div></details>
     <a class="guide-link" href="/retirement/" data-i18n="guide-link">英國退休指南：國家退休金、NI、SIPP 用白話講清楚 →</a>
+    <a href="#" class="cookie-link" data-cookie-settings data-i18n="cookie-settings">Cookie 設定</a>
     <div class="credit"><a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span data-i18n="credit-by">設計：</span><strong>UX CIRCLES</strong><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
   </div>
 </div>
@@ -598,7 +602,7 @@ const T={zh:{
  'card-resilience':'崩盤韌性','card-resilience-sub':'不同崩盤情境下，流動資產第一次不夠用的年齡',
  'note-resilience':'紅色：退休金能提領前就不夠用。橙色：90 歲前用完。綠色：撐到 99 歲。',
  'guide-link':'英國退休指南：國家退休金、NI、SIPP 用白話講清楚 →','disc-title':'免責聲明','disc':'本工具僅供教育與試算參考，不構成財務、稅務或投資建議。<br>・<b>不保證正確</b>：模型經過簡化，可能有錯誤或遺漏，我們不保證計算結果正確、完整或適用於你的情況，也不對依據本工具所做的決定負責。<br>・<b>法規會改變</b>：英國及其他國家的稅制、退休金、國家退休金和補繳 NI 規定經常調整；本工具依 2026 年 11 月的規定設計，之後可能過時。<br>・<b>匯率風險</b>：海外資產與海外生活費都以英鎊計算，沒有反映匯率波動；實際能用的錢可能因匯率而大幅增減。<br>・<b>假設只是假設</b>：未來報酬、通膨、房價、壽命都無法預測，結果完全取決於你輸入的數字。<br>做重大財務決定前，請諮詢受 FCA 監管的財務顧問；英國居民也可以使用免費的 MoneyHelper 服務。',
- 'privacy-long':'本頁沒有後端、沒有帳號、不追蹤。你的數字只存在這台裝置的瀏覽器（localStorage），清除瀏覽資料就會刪除。',
+ 'privacy-long':'本頁沒有後端、沒有帳號。你的數字只存在這台裝置的瀏覽器（localStorage），清除瀏覽資料就會刪除。如果你同意 Cookie，我們會用 Google Analytics 統計匿名的瀏覽和功能使用情況（例如多少人完成問卷），但不會傳送你輸入的任何數字。','cookie-settings':'Cookie 設定',
  'ob-title':'先回答幾個問題','ob-intro':'大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。','ob-sample':'先看範例','ob-go':'看試算結果',
  'yes':'有','no':'沒有','yes2':'會','no2':'不會',
  'sec-profile':'基本資料','sec-timeline':'時間軸','sec-assets':'英國資產','sec-saving':'每月存錢（工作期間）','sec-abroad':'海外資產','sec-income':'工作收入與 NI','sec-property':'英國房產','sec-spending':'生活費','sec-spouse':'配偶／伴侶','sec-children':'子女','sec-parents':'長輩照護','sec-owncare':'自己老年照護','excluded':'不計入','none':'無','sec-returns':'報酬率與崩盤',
@@ -674,7 +678,7 @@ const T={zh:{
  'card-resilience':'Crash Resilience','card-resilience-sub':'Age at which liquid assets first fall short, for each crash',
  'note-resilience':'Red: runs short before the pension can be drawn. Orange: runs out before 90. Green: lasts to 99.',
  'guide-link':'UK retirement guide (in Chinese): State Pension, NI and SIPP explained →','disc-title':'Disclaimer','disc':'This tool is for education and illustration only and is not financial, tax or investment advice.<br>・<b>No guarantee of accuracy</b>: the model is simplified and may contain errors or omissions. We do not guarantee that results are correct, complete or right for your situation, and accept no responsibility for decisions based on them.<br>・<b>Rules change</b>: tax, pensions, the State Pension and voluntary NI rules in the UK and elsewhere change often. The tool reflects rules as of November 2026 and may go out of date.<br>・<b>Exchange-rate risk</b>: assets and living costs abroad are worked out in pounds and ignore currency movements; what you can actually spend may rise or fall sharply with exchange rates.<br>・<b>Assumptions are assumptions</b>: future returns, inflation, house prices and lifespan cannot be predicted; results depend entirely on the numbers you enter.<br>Before making major financial decisions, speak to an FCA-regulated financial adviser; UK residents can also use the free MoneyHelper service.',
- 'privacy-long':'No back end, no accounts, no tracking. Your numbers live only in this browser (localStorage) and are deleted when you clear site data.',
+ 'privacy-long':'No back end, no accounts. Your numbers live only in this browser (localStorage) and are deleted when you clear site data. If you accept cookies, Google Analytics counts anonymous visits and feature use (for example, how many people finish the questions); none of the numbers you enter are ever sent.','cookie-settings':'Cookie settings',
  'ob-title':'A few quick questions','ob-intro':"About a minute. You can fine-tune everything with the sliders afterwards. Use pounds in today's money.",'ob-sample':'Show an example','ob-go':'See my results',
  'yes':'Yes','no':'No','yes2':'Yes','no2':'No',
  'sec-profile':'About you','sec-timeline':'Timeline','sec-assets':'UK assets','sec-saving':'Monthly saving (while working)','sec-abroad':'Assets abroad','sec-income':'Work & NI','sec-property':'UK property','sec-spending':'Living costs','sec-spouse':'Partner','sec-children':'Children','sec-parents':"Parents' care",'sec-owncare':'Own care in old age','excluded':'Not included','none':'None','sec-returns':'Returns & crashes',
@@ -1002,6 +1006,8 @@ const ICON={
 
 // ───────────────────────── Persistence ─────────────────────────
 const STORE='cashflow-sim:v1';
+// Analytics events (sent only if the visitor accepted cookies). Never include amounts, ages or other inputs.
+const track=(n,o)=>{try{window.track&&window.track(n,o);}catch(e){}};
 function save(){try{localStorage.setItem(STORE,JSON.stringify({P,IS_SAMPLE,REAL,LANG}));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.P){P={...SAMPLE,...s.P};if(!('cash' in s.P)){P.cash=0;if(!('isa' in s.P))P.isa=100000;}{const X=s.P,Y=P;if(('parentStart' in X)&&!('parentAge1' in X)){const fr=80,st=X.parentStart,en=X.parentEnd??st+10,ag=X.age??40;for(let n=1;n<=4;n++)Y['parentAge'+n]=ag+fr-st;Y.parentCareFrom=fr;Y.parentCareTo=fr+Math.max(1,en-st);}}{const X=s.P,Y=P;if(('niYears' in X)&&!('niNow' in X)){const q={...SAMPLE,...X};q.move=q.dest?q.dest!=='uk':true;Y.niNow=Math.max(0,X.niYears-ukWorkYears(q));}}{const X=s.P,Y=P;if(!('hasSpouse' in X)){const cn=X.careN??2;Y.hasSpouse=cn>=2;Y.spAge=X.age??40;Y.spNiNow=0;Y.spStopAge=X.stopAge??60;}}if(!('twCash' in s.P)){P.twCash=0;P.twProp=0;if(!('tw' in s.P))P.tw=120000;P.hasTw=P.tw>0;}if(!s.P.dest)P.dest=s.P.move===false?'uk':'tw';IS_SAMPLE=!!s.IS_SAMPLE;REAL=s.REAL!==false;LANG=s.LANG==='en'?'en':'zh';return true;}}catch(e){}return false;}
 
@@ -1096,7 +1102,7 @@ function bindControls(){
   g.addEventListener('input',e=>{
     const k=e.target.dataset.k; if(!k) return;
     if(e.target.type==='range') setVal(k,e.target.value);
-    else if(e.target.type==='checkbox'){ setVal(k,e.target.checked); syncControls(); }
+    else if(e.target.type==='checkbox'){ setVal(k,e.target.checked); syncControls(); if(DEFMAP[k].hdr) track('calc_section_switch',{section:DEFMAP[k].sec,on:e.target.checked}); }
     else if(e.target.tagName==='SELECT'){ setVal(k,e.target.value); renderControls(); update(); }
   });
   g.addEventListener('change',e=>{ if(e.target.classList.contains('num')){ setVal(e.target.dataset.k,parseNum(e.target.value),true); e.target.value=fmtNum(P[e.target.dataset.k]); } });
@@ -1109,7 +1115,7 @@ function bindControls(){
     const sb=e.target.closest('.seg button[data-k]');
     if(sb){setVal(sb.dataset.k,sb.dataset.v);if(sb.dataset.k==='terms'){renderControls();update();}return;}
     const cb=e.target.closest('.crash-btn');
-    if(cb){CRASH={when:cb.dataset.when||null,depth:Number(cb.dataset.depth)};
+    if(cb){CRASH={when:cb.dataset.when||null,depth:Number(cb.dataset.depth)};track('calc_crash_scenario',{scenario:(cb.dataset.when||'none')+'_'+cb.dataset.depth});
       g.querySelectorAll('.crash-btn').forEach(b=>b.classList.toggle('active',b===cb));update();}
   });
 }
@@ -1149,7 +1155,7 @@ function legend(id,items){
 let MC,LC,EC,IC,NC;
 const VIEW={flow:'net',exp:'group',inc:'group'};
 try{Object.assign(VIEW,JSON.parse(localStorage.getItem('cashflow-sim:view')||'{}'));}catch(e){}
-document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-view] button');if(!b)return;VIEW[b.parentElement.dataset.view]=b.dataset.v;try{localStorage.setItem('cashflow-sim:view',JSON.stringify(VIEW));}catch(_){}update();});
+document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-view] button');if(!b)return;track('calc_chart_view',{chart:b.parentElement.dataset.view,view:b.dataset.v});VIEW[b.parentElement.dataset.view]=b.dataset.v;try{localStorage.setItem('cashflow-sim:view',JSON.stringify(VIEW));}catch(_){}update();});
 let MCC, CHART_CTX;
 function drawMC(d,mc){
   const {pp,base,tt,title,xA,tick}=CHART_CTX;
@@ -1423,6 +1429,7 @@ function openOnboarding(init){
 function closeOnboarding(){document.querySelector('.hdr-actions').appendChild(document.getElementById('lang'));document.getElementById('ob').hidden=true;document.body.style.overflow='';}
 document.getElementById('ob-form').addEventListener('submit',e=>{
   e.preventDefault();
+  track('calc_questionnaire_done',{destination:OBV.dest,partner:!!OBV.hasSpouse,abroad_assets:!!OBV.hasTw,uk_home:!!OBV.hasProp});
   const n={...P,hasProp:!!OBV.hasProp,hasTw:!!OBV.hasTw,hasSpouse:!!OBV.hasSpouse,dest:OBV.dest,move:OBV.dest!=='uk'};
   document.querySelectorAll('[data-ob]').forEach(inp=>{const v=parseNum(inp.value);if(inp.value!==''&&!isNaN(v))n[inp.dataset.ob]=v;});
   // derived defaults for anything not asked
@@ -1442,7 +1449,7 @@ document.getElementById('ob-form').addEventListener('submit',e=>{
   n.useKids=n.kids>0; n.useOwnCare=true;
   P=n; IS_SAMPLE=false; normalize(); closeOnboarding(); renderControls(); update();
 });
-document.getElementById('ob-sample').addEventListener('click',()=>{const tm=P.terms;P={...SAMPLE,terms:tm,dest:tm,expTW:tm==='hk'?DESTS.hk.cost:SAMPLE.expTW};IS_SAMPLE=true;closeOnboarding();renderControls();update();});
+document.getElementById('ob-sample').addEventListener('click',()=>{track('calc_view_example');const tm=P.terms;P={...SAMPLE,terms:tm,dest:tm,expTW:tm==='hk'?DESTS.hk.cost:SAMPLE.expTW};IS_SAMPLE=true;closeOnboarding();renderControls();update();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ob').hidden&&!IS_SAMPLE)closeOnboarding();});
 
 // ───────────────────────── Header actions ─────────────────────────
@@ -1453,6 +1460,7 @@ document.getElementById('m-nom').addEventListener('click',()=>{REAL=false;update
 // Language menu. Choosing Taiwan or Hong Kong also sets the default destination,
 // but only while the page shows the example or the questionnaire is open — never over the user's own numbers.
 function setLang(code){
+  track('calc_language',{lang:code});
   LANG=code==='en'?'en':'zh';
   if(code!=='en') P.terms=code;
   const obOpen=!document.getElementById('ob').hidden;
@@ -1497,6 +1505,7 @@ function loadShared(){
   }catch(e){ return false; }
 }
 document.getElementById('btn-share').addEventListener('click',()=>{
+  track('calc_share');
   const url=shareURL();
   const fail=()=>window.prompt(t('copy-fail'),url);
   if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(url).then(()=>toast(t('copied')),fail); else fail();
@@ -1508,6 +1517,7 @@ document.getElementById('btn-restore').addEventListener('click',()=>{
   else{P={...SAMPLE};IS_SAMPLE=true;normalize();update();openOnboarding();}
 });
 document.getElementById('btn-csv').addEventListener('click',()=>{
+  track('calc_csv');
   const raw=simulate(P,CRASH), d=REAL?deflate(raw):raw;
   const cols=[['Age',i=>AGES[i]],[t('leg-income'),i=>d.incReg[i]],[t('leg-expense'),i=>d.expTotal[i]+d.tax[i]],[t('leg-tax'),i=>d.tax[i]],[t('leg-rent'),i=>d.incRent[i]],[t('leg-osrent'),i=>d.incOsRent[i]],[t('net-bal'),i=>d.incReg[i]-d.expTotal[i]-d.tax[i]],
     [t('leg-sippA'),i=>d.sippA[i]],[t('leg-cashA'),i=>d.cashA[i]],[t('leg-isaA'),i=>d.nsA[i]],[t('leg-twCashA'),i=>d.twCashA[i]],[t('leg-twA'),i=>d.twA[i]],[t('leg-twPropA'),i=>d.twPropA[i]],[t('leg-osPenA'),i=>d.osPenA[i]],[t('leg-spsippA'),i=>d.spSippA[i]],[t('leg-prop'),i=>d.propA[i]],[t('leg-debt'),i=>d.debt[i]],[t('leg-liq'),i=>d.liqA[i]],[t('networth'),i=>d.nw[i]]];
@@ -1525,7 +1535,7 @@ function assumptionsText(){
 }
 function fillPrint(){document.getElementById('print-assump').innerHTML=`<div class="card-title">${t('pa-title')}</div><div>${assumptionsText()}</div><div style="margin-top:6px">${t(REAL?'sub-real':'sub-nom')}</div>`;}
 window.addEventListener('beforeprint',fillPrint); // also covers the browser's own Print menu
-document.getElementById('btn-print').addEventListener('click',()=>{fillPrint();window.print();});
+document.getElementById('btn-print').addEventListener('click',()=>{track('calc_print');fillPrint();window.print();});
 
 // ───────────────────────── Boot ─────────────────────────
 // Moved from the old workers.dev address: it hands over what was saved there as #m=… — keep it as this visitor's own scenario
@@ -1535,6 +1545,7 @@ document.getElementById('btn-print').addEventListener('click',()=>{fillPrint();w
   history.replaceState(null,'',location.pathname+location.search);})();
 const hadSaved=load();
 const fromLink=loadShared();
+if(fromLink) track('calc_open_shared_link');
 try{SHARED=localStorage.getItem(MINE)!==null;}catch(e){SHARED=fromLink;}
 normalize();
 applyStatic(); renderControls(); bindControls(); update();
