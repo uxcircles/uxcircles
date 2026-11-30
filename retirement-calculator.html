@@ -560,7 +560,7 @@ const SAMPLE={
   careStart:75, careMo:1200,
   useKids:true, useParents:true, useOwnCare:true,
   hasSpouse:true, spAge:40, spNiNow:5, spNiAccrue:true, spStopAge:60, spSalMo:2000, spSipp:30000,
-  retEq:50, saveCash:0,
+  retEq:50, saveCash:0, sippFill:true,
   sippGr:7, isaGr:6, twGr:6, cashGr:3.5, twCashGr:1.75, twPropGr:2.5,
 };
 let P={...SAMPLE};
@@ -584,7 +584,7 @@ const T={zh:{
  'more-mc-s':'了解模擬方式',
  'more-foot-s':'免責聲明、隱私與資料來源',
  'privacy-title':'隱私',
- 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ ISA／投資 → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，算進淨資產、不會賣掉；有出租的話，租金算進收入並以英國房產稅率計稅，搬進去自住後就停止。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
+ 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ ISA／投資 → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。停止工作、退休金可以領之後，預設每年先從退休金提領到 20% 稅級用完（應稅收入約 £50,270，配偶各自計算），再用其他的錢；多提的轉進 ISA／投資。這樣能用掉每年的低稅率，避免晚年大筆提領被課 40% 以上。可在「報酬率與崩盤」裡關掉。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，算進淨資產、不會賣掉；有出租的話，租金算進收入並以英國房產稅率計稅，搬進去自住後就停止。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
  'note-mc-more':'<ul><li><b>波動幅度</b>股票每年約 ±14%，債券約 ±5%；停止工作後依你設定的股債比例混合；海外資產和英國市場部分連動；現金不受影響。</li><li><b>報酬率</b>你設定的報酬率視為長期平均，所以中位數會接近固定報酬的結果。</li><li><b>怎麼看圖</b>陰影是第 10 到第 90 百分位，實線是中位數，虛線是固定報酬。</li><li><b>機率</b>「到 X 歲」是 400 種走勢中，一路不需要借貸、全靠流動資產付生活費的比例。</li></ul><p><a href="/retirement/monte-carlo">完整說明：成功機率怎麼看、要多少才夠 →</a></p>',
  'disc-short':'僅供教育與試算參考，不保證計算正確，也不構成財務建議。所有計算都在你的瀏覽器裡進行，數字不會上傳。',
  'pa-title':'假設摘要','src-title':'資料來源','credit-by':'設計：',
@@ -660,7 +660,7 @@ const T={zh:{
  'more-mc-s':'How the simulation works',
  'more-foot-s':'Disclaimer, privacy and sources',
  'privacy-title':'Privacy',
- 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off).</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list — Taiwan, Hong Kong, Malaysia, Japan and others — it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
+ 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off). Once you have stopped work and can draw your pension, by default the pension is drawn first each year up to the top of the 20% band (taxable income about £50,270, each partner separately); anything not needed moves into ISA / investments. This uses each year’s low tax rates instead of large higher-rate withdrawals later. You can turn it off under Returns and crashes.</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list — Taiwan, Hong Kong, Malaysia, Japan and others — it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
  'note-mc-more':'<ul><li><b>How much it moves</b>Shares about ±14% a year, bonds about ±5%; after you stop work they mix in the share you set; overseas assets partly move with the UK market; cash does not move.</li><li><b>Returns</b>The rates you set are treated as long-run averages, so the median lands close to the fixed-return result.</li><li><b>Reading the chart</b>Shading is the 10th–90th percentile, the solid line the median, the dashed line fixed returns.</li><li><b>The percentages</b>“To age X” is the share of 400 paths where living costs are paid from liquid assets all the way, without borrowing.</li></ul><p><a href="/retirement/monte-carlo">Full explanation (in Chinese): reading the success rate →</a></p>',
  'disc-short':'For education and illustration only — no guarantee of accuracy, and not financial advice. Everything runs in your browser; your numbers are never uploaded.',
  'pa-title':'Assumptions','src-title':'Sources','credit-by':'Designed by ',
@@ -822,6 +822,7 @@ const DEF=[
  {k:'careMo',sec:'owncare',min:0,max:6000,step:50,u:'£',l:L('老年照護每位每月','Own care per person, monthly'),help:L('老年需要居家看護或住安養機構的費用，每人每月。','Cost of home care or a care home in old age, per person per month.')},
  {k:'sippGr',sec:'returns',min:2,max:10,step:0.5,u:'%',l:L('退休金年報酬（名目）','Pension return (nominal)'),help:L('長期平均年報酬（未扣通膨）。以股票為主的組合常用 5–7%。隨機模擬會在這個平均值上下波動。','Long-run average yearly return before inflation. 5–7% is common for mostly-equity portfolios. The random simulation varies around this average.')},
  {k:'isaGr',sec:'returns',min:2,max:10,step:0.5,u:'%',l:L('ISA／投資年報酬（名目）','ISA/investments return (nominal)'),help:L('長期平均年報酬（未扣通膨），工作期間使用。停止工作後依下方的股票比例調整。','Long-run average yearly return before inflation, used while working. After you stop work it follows the share in shares below.')},
+ {k:'sippFill',sec:'returns',type:'toggle',l:L('退休後每年先用退休金的低稅率額度','Each year, use the pension’s low-tax room first'),help:L('停止工作、退休金可以領之後，每年先從退休金提領到 20% 稅級用完為止（應稅收入約 £50,270），不夠的再用現金和 ISA；多提的錢轉進 ISA／投資。這樣能用掉每年的免稅額和低稅率，避免晚年一次提領大筆、被課 40% 以上。關掉則是傳統做法：先用現金和 ISA，退休金留到最後。','Once you have stopped work and can draw your pension, each year draw it up to the top of the 20% band (taxable income about £50,270) before using cash and ISA; anything not needed moves into ISA / investments. This uses each year’s Personal Allowance and basic rate instead of large, higher-rate withdrawals later. Off: the traditional order, with the pension used last.')},
  {k:'retEq',sec:'returns',min:0,max:100,step:10,u:'%',l:L('退休後股票比例','Share in shares after you stop work'),
   hint:()=>{const r=x=>(P.retEq/100*x+(1-P.retEq/100)*BOND_RET*100).toFixed(1);return LANG==='zh'?`股 ${P.retEq}%／債 ${100-P.retEq}%：退休金約 ${r(P.sippGr)}%、ISA 約 ${r(P.isaGr)}%／年`:`${P.retEq}% shares / ${100-P.retEq}% bonds: pension ≈ ${r(P.sippGr)}%, ISA ≈ ${r(P.isaGr)}% a year`;},
   help:L('停止工作後，退休金、ISA、海外投資和配偶退休金改用這個股債比例：報酬率＝股票比例 × 你設定的報酬率＋債券比例 × 4%。股票越少，報酬越低，但波動和崩盤的影響也越小。常見做法是退休後 40–60% 股票。','After you stop work, your pension, ISA, investments abroad and partner pension use this mix: return = share in shares × the rate you set + share in bonds × 4%. Fewer shares means lower returns but smaller swings and crashes. 40–60% in shares is common in retirement.')},
@@ -920,13 +921,19 @@ function simulate(p,crash,z){
     const sippOpen=age>=p.sippAge, incReg=inc;
     const osOpen=age>=p.osPenAge, spOpen=p.hasSpouse&&sAge>=p.sippAge;
     let dSS=0, tax=taxFor(0),dOP=0,dC=0,dTC=0,dNS=0,dTW=0,dS=0,unmet=0;
+    // Low-tax pension draw: once working income has stopped, take the pension each year up to the top of the
+    // basic-rate band (each person on their own allowance), before cash and ISA. Extra cash is saved.
+    const fillTo=(PA+BASIC_BAND)*fT;
+    const vS=(p.sippFill!==false&&sippOpen&&iSal<=0&&sipp>0)?Math.min(sipp,Math.max(0,fillTo-propInc-iSP)/(lsaUsed<LSA?1-SIPP_TAX_FREE:1)):0;
+    const vSS=(p.sippFill!==false&&spOpen&&iSpSal<=0&&ss>0)?Math.min(ss,Math.max(0,fillTo-iSpSP)/(lsaUsedS<LSA?1-SIPP_TAX_FREE:1)):0;
+    const lowTax=vS>0||vSS>0;
     let surplus=inc-expTotal-tax;
-    if(surplus>=0){const r=Math.min(debt,surplus);debt-=r;surplus-=r;const sc=surplus*p.saveCash/100;cs+=sc;ns+=surplus-sc;}
+    if(surplus>=0&&!lowTax){const r=Math.min(debt,surplus);debt-=r;surplus-=r;const sc=surplus*p.saveCash/100;cs+=sc;ns+=surplus-sc;}
     const anyPen=sippOpen||spOpen;
     if(anyPen&&debt>0&&repStart===null) repStart=age;
     const repMin=anyPen&&debt>0?debt/Math.max(1,repStart+DEBT_REPAY_YRS-age):0;
     let repay=repMin;
-    if(surplus<0||repay>0){
+    if(surplus<0||repay>0||lowTax){
       let need0=0;
       for(let k=0;k<10;k++){ // gross up pension withdrawals for the tax they trigger
         tax=taxFor(dS,dSS); need0=Math.max(0,expTotal+tax-inc);
@@ -935,11 +942,18 @@ function simulate(p,crash,z){
           repay=Math.min(debt,Math.max(repMin,(dS-Math.max(0,need0-dC-dTC-dNS-dTW-dOP))+room*(1-(1-SIPP_TAX_FREE)*0.4)));
         }
         let need=need0+repay;
-        dC=Math.min(cs,need);need-=dC; dTC=Math.min(tc,need);need-=dTC; dNS=Math.min(ns,need);need-=dNS; dTW=Math.min(tw,need);need-=dTW; dOP=osOpen?Math.min(op,need):0;need-=dOP; dS=sippOpen?Math.min(sipp,need):0;need-=dS; dSS=spOpen?Math.min(ss,need):0;
+        const v1=Math.min(sipp,vS), v2=Math.min(ss,vSS); need-=v1+v2; const pos=()=>Math.max(0,need); // low-tax pension draw comes first
+        dC=Math.min(cs,pos());need-=dC; dTC=Math.min(tc,pos());need-=dTC; dNS=Math.min(ns,pos());need-=dNS; dTW=Math.min(tw,pos());need-=dTW; dOP=osOpen?Math.min(op,pos()):0;need-=dOP;
+        const s2=sippOpen?Math.min(sipp-v1,pos()):0; need-=s2; dS=v1+s2; dSS=v2+(spOpen?Math.min(ss-v2,pos()):0);
       }
       const paid=dC+dTC+dNS+dTW+dOP+dS+dSS;
-      unmet=Math.max(0,need0-paid);
-      if(anyPen) debt-=Math.max(0,paid-need0);
+      if(lowTax){ // everything drawn, less spending and tax: repay debt, save the rest
+        const net=inc+paid-expTotal-tax;
+        if(net>=0){ const rd=Math.min(debt,net); debt-=rd; const sv=net-rd, sc=sv*p.saveCash/100; cs+=sc; ns+=sv-sc; } else unmet=-net;
+      } else {
+        unmet=Math.max(0,need0-paid);
+        if(anyPen) debt-=Math.max(0,paid-need0);
+      }
       op-=dOP;cs-=dC;tc-=dTC;ns-=dNS;tw-=dTW;sipp-=dS; lsaUsed+=tfPart(dS); ss-=dSS; lsaUsedS+=tfPartS(dSS);
       inc+=Math.min(paid,need0);
     }
