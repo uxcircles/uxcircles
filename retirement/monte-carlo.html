@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>「400 種市場走勢」是什麼？看懂退休試算的成功機率｜英國退休指南 · UX CIRCLES</title>
+<meta name="description" content="退休試算裡的隨機模擬（Monte Carlo）是什麼？為什麼要跑 400 種市場走勢、成功機率 50% 代表什麼、要多少才算安全，以及怎麼提高成功機率。">
+<link rel="canonical" href="https://ux-circles.com/retirement/monte-carlo">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="UX CIRCLES">
+<meta property="og:title" content="「400 種市場走勢」是什麼？看懂退休試算的成功機率">
+<meta property="og:description" content="固定報酬算出來的結果，其實大約只有一半的機會成真。看懂隨機模擬和成功機率。">
+<meta property="og:url" content="https://ux-circles.com/retirement/monte-carlo">
+<meta property="og:image" content="https://ux-circles.com/og/retirement-calculator.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"「400 種市場走勢」是什麼？看懂退休試算的成功機率","inLanguage":"zh-Hant-TW","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"UX CIRCLES","url":"https://ux-circles.com"},"publisher":{"@type":"Organization","name":"UX CIRCLES","url":"https://ux-circles.com"},"mainEntityOfPage":"https://ux-circles.com/retirement/monte-carlo","image":"https://ux-circles.com/og/retirement-calculator.png"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="guide.css">
+<style>.paths{display:block;width:100%;height:auto;margin:18px 0 6px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;} .cap{font-size:14px;color:var(--fg2);margin-bottom:22px;}</style>
+<script src="analytics.js"></script>
+<script src="/consent.js?v=9" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="18" width="14" height="14" rx="3" fill="#3f4a7a"/><rect x="18" y="18" width="14" height="14" rx="3" fill="#5b63d6"/><rect x="18" y="2" width="14" height="14" rx="3" fill="#8b93f0"/></svg>英國退休指南</a>
+  <a class="cta" href="../retirement-calculator">退休試算 →</a>
+</header>
+
+<main>
+<p class="crumb"><a href="./">英國退休指南</a> ／ 隨機模擬與成功機率</p>
+<h1>「400 種市場走勢」是什麼？看懂退休試算的成功機率</h1>
+<p class="lede">試算器上方的結果，是假設每年報酬都剛好 7%。但真實的股市不會這麼聽話。「成功機率」就是在回答：如果市場像過去一樣忽高忽低，你的錢有多少機會撐到那個年紀？</p>
+<p class="meta">最後更新：2026 年 11 月 30 日</p>
+
+<div class="box">
+  <h2>重點整理</h2>
+  <ul>
+    <li><strong>試算器讓每年的報酬隨機起伏，跑 400 次，</strong>每一次都是一種可能的人生，再數有幾次錢夠用。</li>
+    <li><strong>「到 90 歲 60%」</strong>代表 400 種走勢裡，有 240 種到 90 歲都不用借錢。</li>
+    <li><strong>固定報酬算出來的年齡，大約就是 50% 的情況。</strong>只看那個數字，等於把計畫押在擲硬幣上。</li>
+    <li><strong>沒有標準答案，</strong>但很多人會希望到 90 歲的成功機率有 80% 以上。</li>
+    <li><strong>這不是預測，</strong>而是讓你看見「市場運氣」對你的計畫影響有多大。</li>
+  </ul>
+</div>
+
+<h2>為什麼不能只看固定報酬？</h2>
+<p>假設股市長期平均每年 7%，這不代表每年都賺 7%。實際上可能是：+22%、−8%、+15%、−30%、+12%……平均下來 7%，但過程起伏很大。</p>
+<p>工作的時候，起伏影響不大。但退休後每年都要領錢出來，<strong>遇到大跌的年份，就得在低點賣掉投資來生活</strong>，賣掉的部分就等不到反彈了。所以同樣的平均報酬，順序不同，結果可以差很多。<a href="investing-early">報酬順序風險的例子 →</a></p>
+
+<h2>「400 種走勢」怎麼算出來的？</h2>
+<svg class="paths" viewBox="0 0 640 260" role="img" aria-label="示意圖：多條可能的資產走勢線，從同一點出發後逐漸分散，有些在 80 多歲歸零，有些持續成長">
+  <g fill="none" stroke-width="1.4" opacity=".55">
+    <path d="M20 200 C120 150 220 110 300 105 S460 150 620 120" stroke="#8b93f0"/>
+    <path d="M20 200 C120 160 220 140 300 150 S420 220 470 240" stroke="#8b93f0"/>
+    <path d="M20 200 C120 140 220 80 300 70 S460 60 620 40" stroke="#8b93f0"/>
+    <path d="M20 200 C120 170 220 160 300 175 S380 235 410 240" stroke="#f87171"/>
+    <path d="M20 200 C120 150 220 125 300 125 S480 190 560 240" stroke="#8b93f0"/>
+    <path d="M20 200 C120 145 220 100 300 95 S460 95 620 85" stroke="#8b93f0"/>
+    <path d="M20 200 C120 165 220 150 300 165 S400 225 440 240" stroke="#f87171"/>
+  </g>
+  <path d="M20 200 C120 155 220 120 300 120 S470 170 540 240" fill="none" stroke="#8b93f0" stroke-width="3"/>
+  <line x1="20" y1="240" x2="620" y2="240" stroke="currentColor" opacity=".25"/>
+  <text x="20" y="256" font-size="12" fill="currentColor" opacity=".6">現在</text>
+  <text x="290" y="256" font-size="12" fill="currentColor" opacity=".6">停止工作</text>
+  <text x="560" y="256" font-size="12" fill="currentColor" opacity=".6">99 歲</text>
+</svg>
+<p class="cap">示意圖：每一條線是一種可能的市場走勢。粗線是中間值，紅線是太早把錢用完的情況。</p>
+<ol>
+  <li><strong>每一年的報酬隨機抽一個數字。</strong>股票的波動假設為每年約 14%，債券約 5%：大部分年份落在平均附近，偶爾大漲或大跌。現金存款不受影響。</li>
+  <li><strong>長期平均還是你設定的報酬率。</strong>試算器有做調整，讓中間值的那條走勢大致等於你填的報酬率，不會因為加入波動就變得比較悲觀或樂觀。</li>
+  <li><strong>從現在一路算到 99 歲，</strong>收入、支出、稅、提領順序都跟上面的試算完全一樣，只有報酬每年不同。</li>
+  <li><strong>重複 400 次，</strong>每次抽到的報酬順序都不一樣。最後數一數：到 80、85、90、95、99 歲時，各有幾次「完全不用借錢」。</li>
+</ol>
+<p>為什麼是 400 次？次數夠多，結果才穩定；但也不能太多，否則手機上算起來會卡。400 次時，成功機率的誤差大約在幾個百分點之內，足夠用來判斷計畫好不好。試算器每次用同一組隨機數字，所以你調整設定時，看到的變化是設定造成的，不是運氣。</p>
+
+<h2>圖表怎麼看？</h2>
+<ul>
+  <li><strong>中間的實線（中位數）：</strong>400 種走勢裡排在正中間的那一條，一半比它好、一半比它差。</li>
+  <li><strong>淡色範圍（10% 到 90%）：</strong>排除最好和最差各 10% 的走勢，剩下八成落在這個範圍內。範圍越寬，代表結果越受市場運氣影響。</li>
+  <li><strong>虛線（固定報酬）：</strong>每年都剛好賺到設定報酬時的結果，通常跟中位數很接近。</li>
+</ul>
+
+<h2>成功機率要多少才夠？</h2>
+<p>以試算器的範例家庭為例（40 歲、50 歲半退休、60 歲停止工作並回台灣、照顧兩位長輩）：</p>
+<div class="tbl"><table>
+  <thead><tr><th>到幾歲</th><th class="n">80</th><th class="n">85</th><th class="n">90</th><th class="n">95</th></tr></thead>
+  <tbody>
+    <tr><td>成功機率</td><td class="n">53%</td><td class="n">37%</td><td class="n">28%</td><td class="n">23%</td></tr>
+  </tbody>
+</table></div>
+<p>固定報酬算出來是「81 歲流動資產用完」，看起來好像還好。但隨機模擬告訴你：<strong>連撐到 80 歲都只有一半的機會</strong>，撐到 90 歲不到三成。</p>
+<p>沒有一個數字適用所有人，以下是常見的參考：</p>
+<ul>
+  <li><strong>80% 以上：</strong>大部分情況下都夠，比較安心。</li>
+  <li><strong>50% 到 80%：</strong>有一定風險，最好準備備案，例如延後退休、降低支出，或保留房子當最後的資產。</li>
+  <li><strong>50% 以下：</strong>錢用完的機會比夠用還大，建議調整計畫。</li>
+  <li><strong>接近 100%：</strong>也不一定是好事，可能代表你存太多、花太少，或工作太久。</li>
+</ul>
+
+<h2>怎麼提高成功機率？</h2>
+<p>同樣用範例家庭，看看「到 90 歲」的成功機率怎麼變：</p>
+<div class="tbl"><table>
+  <thead><tr><th>調整</th><th class="n">到 90 歲成功機率</th></tr></thead>
+  <tbody>
+    <tr><td>原本</td><td class="n">28%</td></tr>
+    <tr><td>晚 2 年退休（52 歲半退休、62 歲停止工作）</td><td class="n">36%</td></tr>
+    <tr><td>退休後每月少花 £200</td><td class="n">36%</td></tr>
+    <tr><td>不用負擔長輩照護</td><td class="n">55%</td></tr>
+    <tr><td>退休後股票比例從 50% 調到 70%</td><td class="n">31%</td></tr>
+    <tr><td>退休後股票比例從 50% 調到 30%</td><td class="n">25%</td></tr>
+  </tbody>
+</table></div>
+<p>幾個觀察：</p>
+<ul>
+  <li><strong>大筆支出的影響最大。</strong>這個家庭的長輩照護費用，比晚兩年退休的影響還大。</li>
+  <li><strong>晚一點退休、少花一點，效果差不多。</strong>每月省 £200 和多工作 2 年，對這個家庭的效果相近。</li>
+  <li><strong>股債比不是越保守越好。</strong>債券能降低大跌時的傷害，但長期報酬也比較低；退休期如果長達 30 年以上，太保守反而可能讓錢不夠用。要在「穩定」和「成長」之間取得平衡。</li>
+</ul>
+
+<div class="note">
+  <p><strong>模擬的限制：</strong>每年的報酬是獨立隨機抽出的，真實市場有時會連續幾年表現差，或大跌後快速反彈。通膨固定為每年 3%，沒有模擬匯率變化，也沒有模擬稅法改變。所以成功機率是用來比較不同計畫的工具，不是精準的預測。</p>
+</div>
+
+<div class="calc">
+  <p><strong>看看你的成功機率：</strong>在試算器裡往下捲到「成功機率」，調整退休年齡、支出或股債比，看數字怎麼變。</p>
+  <a class="btn" href="../retirement-calculator">打開退休試算 →</a>
+</div>
+
+<h2>延伸閱讀</h2>
+<ul class="src">
+  <li><a href="investing-early">為什麼要儘早投資？報酬率為什麼抓 7%？退休後為什麼要加債券？</a></li>
+  <li><a href="glossary">退休試算名詞解釋</a></li>
+</ul>
+</main>
+
+<footer>
+  <p>本文僅供一般資訊參考，不構成投資、財務或退休金建議，也不保證內容完全正確。過去的報酬不代表未來，投資有虧損的可能。文中的數字來自試算器的範例家庭，用來說明概念。</p>
+  <p><a href="./">英國退休指南</a> ・ <a href="../retirement-calculator">退休試算</a> ・ 設計：<a href="https://ux-circles.com/professionals">UX CIRCLES</a> ・ <a href="#" data-cookie-settings>Cookie 設定</a></p>
+</footer>
+</body>
+</html>
