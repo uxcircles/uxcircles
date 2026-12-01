@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450"><defs><filter id="paper" x="-8%" y="-8%" width="116%" height="122%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="5" result="t"/>
+  <feDiffuseLighting in="t" lighting-color="#ffffff" surfaceScale=".7" result="lit"><feDistantLight azimuth="235" elevation="68"/></feDiffuseLighting>
+  <feComposite in="lit" in2="SourceAlpha" operator="in" result="tex"/>
+  <feBlend in="SourceGraphic" in2="tex" mode="multiply" result="papered"/>
+  <feComposite in="papered" in2="SourceAlpha" operator="in" result="cut"/>
+  <feDropShadow in="cut" dx="3" dy="6" stdDeviation="4" flood-color="#22003f" flood-opacity="0.24"/>
+</filter></defs><g filter="url(#paper)"><rect x="40" y="54" width="520" height="350" rx="56" fill="#ece4f4" transform="rotate(2 300.0 229.0)"/></g><g filter="url(#paper)"><rect x="130" y="130" width="340" height="270" rx="0" fill="#d9c9ea" /></g><g filter="url(#paper)"><rect x="116" y="112" width="368" height="56" rx="6" fill="#360064" /><rect x="160" y="240" width="170" height="160" rx="4" fill="#ece4f4" /><rect x="360" y="232" width="84" height="168" rx="4" fill="#360064" /></g><g filter="url(#paper)"><path d="M116 168 H484 V200 q-23 26 -46 0 q-23 26 -46 0 q-23 26 -46 0 q-23 26 -46 0 q-23 26 -46 0 q-23 26 -46 0 q-23 26 -46 0 q-23 26 -46 0 Z" fill="#ff9b00" /><circle cx="428" cy="318" r="7" fill="#ffe900" /></g></svg>
