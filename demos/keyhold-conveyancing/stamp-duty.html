@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stamp Duty calculator · Keyhold Conveyancing</title>
+<meta name="description" content="Estimate Stamp Duty in England, including first-time buyer relief and the non-resident surcharge.">
+<link rel="alternate" hreflang="en" href="https://ux-circles.com/demos/keyhold-conveyancing/stamp-duty.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://ux-circles.com/demos/keyhold-conveyancing/zh/stamp-duty.html">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script defer src="assets/site.js?v=3"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-bar" role="note">
+  <div class="wrap concept-inner">
+    <p><span class="concept-tag">Demo</span><span class="concept-long">Fictional firm. A design demo: Keyhold Conveyancing, its lawyer and its licence number are invented.</span></p>
+    <a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span class="concept-by">Designed by </span><strong>UX CIRCLES</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="Keyhold Conveyancing, home">
+      <svg class="brand-mark" viewBox="0 0 240 225" aria-hidden="true"><path d="M5 103 L120 7 L235 103 M34 79 V205 Q34 218 47 218 H193 Q206 218 206 205 V79 M120 100 A26 26 0 1 1 119.9 100 Z M110 150 L104 186 H136 L130 150"/></svg>
+      <span class="brand-name">Keyhold<br>Conveyancing</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Services</a><a href="stamp-duty.html" aria-current=page>Stamp Duty</a><a href="faqs.html">FAQs</a><a href="./#quote">Free quote</a></nav>
+    <a class="lang" href="zh/stamp-duty.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    <a class="head-call" href="tel:+447700900431">+44 7700 900431</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="Menu">
+      <a href="services.html">Services</a><a href="stamp-duty.html" aria-current=page>Stamp Duty</a><a href="faqs.html">FAQs</a><a href="./#quote">Free quote</a>
+      <a href="tel:+447700900431">Call +44 7700 900431</a>
+      <a href="https://wa.me/447700900431?text=Hello%20Marcus%2C%20I%20have%20a%20conveyancing%20question.">WhatsApp</a>
+      <a class="lang" href="zh/stamp-duty.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Stamp Duty calculator</h1>
+    <p class="lede">Residential Stamp Duty Land Tax in England, at the rates in force since 1 April 2025. Includes first-time buyer relief, the 5% higher rates for additional homes and the 2% non-resident surcharge.</p>
+  </div>
+</section>
+<section class="calc-sec">
+  <div class="wrap calc-in">
+    <form class="calc" data-sdlt onsubmit="return false">
+      <label for="sd-price">Purchase price</label>
+      <span class="money big"><span aria-hidden="true">£</span><input id="sd-price" name="price" inputmode="numeric" autocomplete="off" value="350,000"></span>
+      <fieldset><legend>After buying, you will own</legend><div class="pills">
+        <label class="pill"><input type="radio" name="type" value="ftb"><span>My first home ever</span></label>
+        <label class="pill"><input type="radio" name="type" value="home" checked><span>Only this home</span></label>
+        <label class="pill"><input type="radio" name="type" value="add"><span>More than one home</span></label>
+      </div></fieldset>
+      <label class="pill"><input type="checkbox" name="nonres"><span>I am not UK resident</span></label>
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <p class="calc-k">Estimated Stamp Duty</p>
+      <p class="calc-total" data-total>£0</p>
+      <p class="calc-eff" data-eff></p>
+      <table class="bands"><thead><tr><th>Band</th><th>Rate</th><th>Tax</th></tr></thead><tbody data-rows></tbody></table>
+      <div class="calc-notes" data-notes></div>
+      <a class="btn btn-red" data-wa-sdlt href="https://wa.me/447700900431?text=Hello%20Marcus%2C%20could%20you%20check%20my%20Stamp%20Duty%3F">Ask Marcus to check it</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="small calc-foot">An estimate, not advice. Rates checked against GOV.UK in November 2026. Property in Wales pays Land Transaction Tax instead, which this calculator does not cover. Reliefs, mixed-use and properties over £500,000 bought through a company follow other rules.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg class="foot-mark" viewBox="0 0 240 225" aria-hidden="true"><path d="M5 103 L120 7 L235 103 M34 79 V205 Q34 218 47 218 H193 Q206 218 206 205 V79 M120 100 A26 26 0 1 1 119.9 100 Z M110 150 L104 186 H136 L130 150"/></svg>
+      <p class="foot-name">Keyhold Conveyancing</p>
+      <p>CLC Licensed Conveyancing Lawyer<br>Licence number 10000 · England and Wales</p>
+    </div>
+    <div>
+      <p><a href="tel:+447700900431">+44 7700 900431</a><br>Phone and WhatsApp</p>
+      <p>Monday to Friday, 9:30 to 17:00<br><span class="open-now" data-open></span></p>
+    </div>
+    <div>
+      <p><a href="services.html">Services</a> · <a href="stamp-duty.html">Stamp Duty</a> · <a href="faqs.html">FAQs</a></p>
+      <p><a href="privacy.html">Privacy and accessibility</a> · <a class="lang" href="zh/stamp-duty.html" lang="zh-Hant" hreflang="zh-Hant">中文</a></p>
+      <p class="small">Calculators on this site give estimates, not legal or tax advice.</p>
+      <p class="small">Fictional demo by <a href="https://ux-circles.com/professionals" target="_blank" rel="noopener">UX CIRCLES</a></p>
+    </div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+447700900431">Call</a>
+  <a href="https://wa.me/447700900431?text=Hello%20Marcus%2C%20I%20have%20a%20conveyancing%20question.">WhatsApp</a>
+  <a href="./#quote">Free quote</a>
+</nav>
+</body>
+</html>

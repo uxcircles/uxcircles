@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>印花稅計算機 · Keyhold Conveyancing</title>
+<meta name="description" content="估算英格蘭印花稅，包括首次置業寬減及非居民附加費。">
+<link rel="alternate" hreflang="en" href="https://ux-circles.com/demos/keyhold-conveyancing/stamp-duty.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://ux-circles.com/demos/keyhold-conveyancing/zh/stamp-duty.html">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<script defer src="../assets/site.js?v=3"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<div class="concept-bar" role="note">
+  <div class="wrap concept-inner">
+    <p><span class="concept-tag">示範</span><span class="concept-long">虛構事務所。設計示範：Keyhold Conveyancing、律師及牌照號碼均為虛構。</span></p>
+    <a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span class="concept-by">設計：</span><strong>UX CIRCLES</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../zh/" aria-label="Keyhold Conveyancing 首頁">
+      <svg class="brand-mark" viewBox="0 0 240 225" aria-hidden="true"><path d="M5 103 L120 7 L235 103 M34 79 V205 Q34 218 47 218 H193 Q206 218 206 205 V79 M120 100 A26 26 0 1 1 119.9 100 Z M110 150 L104 186 H136 L130 150"/></svg>
+      <span class="brand-name">Keyhold<br>Conveyancing</span>
+    </a>
+    <nav class="nav" aria-label="主選單"><a href="../zh/services.html">服務</a><a href="../zh/stamp-duty.html" aria-current=page>印花稅</a><a href="../zh/faqs.html">常見問題</a><a href="../zh/#quote">免費報價</a></nav>
+    <a class="lang" href="../stamp-duty.html" lang="en" hreflang="en">English</a>
+    <a class="head-call" href="tel:+447700900431">+44 7700 900431</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">選單</button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="選單">
+      <a href="../zh/services.html">服務</a><a href="../zh/stamp-duty.html" aria-current=page>印花稅</a><a href="../zh/faqs.html">常見問題</a><a href="../zh/#quote">免費報價</a>
+      <a href="tel:+447700900431">致電 +44 7700 900431</a>
+      <a href="https://wa.me/447700900431?text=%E4%BD%A0%E5%A5%BD%20Marcus%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E7%89%A9%E6%A5%AD%E8%BD%89%E8%AE%93%E3%80%82">WhatsApp</a>
+      <a class="lang" href="../stamp-duty.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>印花稅計算機</h1>
+    <p class="lede">英格蘭住宅物業印花稅（SDLT），按 2025 年 4 月 1 日起生效的稅率計算，包括首次置業寬減、額外物業 5% 附加及非居民 2% 附加費。</p>
+  </div>
+</section>
+<section class="calc-sec">
+  <div class="wrap calc-in">
+    <form class="calc" data-sdlt onsubmit="return false">
+      <label for="sd-price">樓價</label>
+      <span class="money big"><span aria-hidden="true">£</span><input id="sd-price" name="price" inputmode="numeric" autocomplete="off" value="350,000"></span>
+      <fieldset><legend>買入後，你會擁有</legend><div class="pills">
+        <label class="pill"><input type="radio" name="type" value="ftb"><span>首次置業</span></label>
+        <label class="pill"><input type="radio" name="type" value="home" checked><span>只有這一個物業</span></label>
+        <label class="pill"><input type="radio" name="type" value="add"><span>多於一個物業</span></label>
+      </div></fieldset>
+      <label class="pill"><input type="checkbox" name="nonres"><span>我不是英國居民</span></label>
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <p class="calc-k">估算印花稅</p>
+      <p class="calc-total" data-total>£0</p>
+      <p class="calc-eff" data-eff></p>
+      <table class="bands"><thead><tr><th>樓價區間</th><th>稅率</th><th>稅款</th></tr></thead><tbody data-rows></tbody></table>
+      <div class="calc-notes" data-notes></div>
+      <a class="btn btn-red" data-wa-sdlt href="https://wa.me/447700900431?text=%E4%BD%A0%E5%A5%BD%20Marcus%EF%BC%8C%E6%83%B3%E8%AB%8B%E4%BD%A0%E7%A2%BA%E8%AA%8D%E6%88%91%E7%9A%84%E5%8D%B0%E8%8A%B1%E7%A8%85%E3%80%82">請 Marcus 確認</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="small calc-foot">只供估算，並非專業意見。稅率已於 2026 年 11 月按 GOV.UK 核對。威爾斯物業須繳付 Land Transaction Tax，本計算機並不適用。各類寬減、商住兩用物業，以及經公司購買超過 £500,000 的物業另有規則。</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg class="foot-mark" viewBox="0 0 240 225" aria-hidden="true"><path d="M5 103 L120 7 L235 103 M34 79 V205 Q34 218 47 218 H193 Q206 218 206 205 V79 M120 100 A26 26 0 1 1 119.9 100 Z M110 150 L104 186 H136 L130 150"/></svg>
+      <p class="foot-name">Keyhold Conveyancing</p>
+      <p>CLC 持牌物業轉讓律師<br>牌照號碼 10000 · 英格蘭及威爾斯</p>
+    </div>
+    <div>
+      <p><a href="tel:+447700900431">+44 7700 900431</a><br>電話及 WhatsApp</p>
+      <p>星期一至五 上午 9:30 至下午 5:00<br><span class="open-now" data-open></span></p>
+    </div>
+    <div>
+      <p><a href="../zh/services.html">服務</a> · <a href="../zh/stamp-duty.html">印花稅</a> · <a href="../zh/faqs.html">常見問題</a></p>
+      <p><a href="../zh/privacy.html">私隱及無障礙</a> · <a class="lang" href="../stamp-duty.html" lang="en" hreflang="en">English</a></p>
+      <p class="small">本網站的計算工具只提供估算，並非法律或稅務意見。</p>
+      <p class="small">虛構示範：<a href="https://ux-circles.com/professionals" target="_blank" rel="noopener">UX CIRCLES</a></p>
+    </div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="快捷操作">
+  <a href="tel:+447700900431">致電</a>
+  <a href="https://wa.me/447700900431?text=%E4%BD%A0%E5%A5%BD%20Marcus%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E7%89%A9%E6%A5%AD%E8%BD%89%E8%AE%93%E3%80%82">WhatsApp</a>
+  <a href="../zh/#quote">免費報價</a>
+</nav>
+</body>
+</html>
