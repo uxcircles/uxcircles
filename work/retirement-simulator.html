@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retirement Simulator — Case Study | UX CIRCLES</title>
+<meta name="description" content="Case study: designing a retirement cash-flow simulator for people in the UK who may retire in Taiwan, with UK tax, State Pension rules and 400 simulated markets hidden behind 7 questions.">
+<link rel="canonical" href="https://ux-circles.com/work/retirement-simulator">
+<meta property="og:title" content="Retirement Simulator — Product Design Case Study | UX CIRCLES">
+<meta property="og:description" content="Hiding 100+ UK pension and tax rules behind 7 questions: the design decisions behind a free retirement simulator.">
+<meta property="og:url" content="https://ux-circles.com/work/retirement-simulator">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ux-circles.com/work-retirement-simulator.webp">
+<link rel="icon" type="image/webp" href="/logo-dark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"></noscript>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  img, video { max-width: 100%; }
+
+  :root {
+    --bg: #f7f5f2;
+    --bg2: #f0ecf7;
+    --purple: #6b5ce7;
+    --purple-light: #9b8ef5;
+    --purple-dark: #2d1f6e;
+    --text: #1a1433;
+    --text-muted: #6b6585;
+    --text-dim: #a09cba;
+    --border: rgba(107, 92, 231, 0.12);
+    --border-bright: rgba(107, 92, 231, 0.3);
+  }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247, 245, 242, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo img { height: 28px; width: auto; filter: brightness(0); }
+  .nav-logo { text-decoration: none; }
+
+  .nav-back {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    padding: 9rem 2rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--purple); }
+
+  .hero-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title-zh {
+    font-size: 1.1rem;
+    color: var(--purple);
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 640px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-desc-zh {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 640px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .meta-item { }
+  .meta-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .meta-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 8rem;
+  }
+
+  /* Full bleed video/image */
+  .full-media {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-bottom: 5rem;
+    background: #0d0d1a;
+  }
+
+  .full-media video,
+  .full-media img {
+    width: 100%;
+    display: block;
+    max-height: 85vh;
+    object-fit: cover;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 5rem;
+  }
+
+  .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .section .zh {
+    font-size: 0.95rem;
+    color: var(--purple);
+    margin-bottom: 1.25rem;
+  }
+
+  .section p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    margin-bottom: 0.75rem;
+    max-width: 680px;
+  }
+
+  .section p.zh-p {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  /* Two-col media */
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .media-grid video,
+  .media-grid img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(45, 31, 110, 0.12);
+    display: block;
+    background: #0d0d1a;
+  }
+
+  .media-single {
+    margin: 2.5rem 0;
+  }
+
+  .media-single video,
+  .media-single img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(45, 31, 110, 0.12);
+    display: block;
+    background: #0d0d1a;
+  }
+
+  .media-caption {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Side-by-side: text left, phone right */
+  .section-split {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 5rem;
+  }
+
+  .section-split .split-text {}
+
+  .section-split .split-media video,
+  .section-split .split-media img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(45, 31, 110, 0.18);
+    display: block;
+    background: #0d0d1a;
+  }
+
+  @media (max-width: 700px) {
+    .section-split { grid-template-columns: 1fr; gap: 2rem; }
+    .section-split .split-media { max-width: 260px; margin: 0 auto; }
+  }
+
+  /* Highlight quote */
+  .pull-quote {
+    border-left: 3px solid var(--purple);
+    padding: 1.25rem 2rem;
+    margin: 3rem 0;
+    background: var(--bg2);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0 !important;
+  }
+
+  .pull-quote .zh {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--purple);
+    margin-top: 0.5rem !important;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.08em;
+    color: var(--purple);
+    border: 0.5px solid var(--border-bright);
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+    background: rgba(107, 92, 231, 0.05);
+  }
+
+  /* CTA */
+  .case-cta {
+    background: var(--purple-dark);
+    border-radius: 8px;
+    padding: 4rem 3rem;
+    text-align: center;
+    margin-top: 5rem;
+  }
+
+  .case-cta h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-cta .zh { color: var(--purple-light); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .case-cta p { color: rgba(255,255,255,0.6); font-size: 0.95rem; font-weight: 300; margin-bottom: 2rem; max-width: none; }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff;
+    color: var(--purple-dark);
+    text-decoration: none;
+    padding: 0.85rem 2.25rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    margin: 0.4rem;
+  }
+  .cta-btn:hover { background: var(--bg2); transform: translateY(-2px); }
+  .cta-btn.secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    border: 0.5px solid rgba(255,255,255,0.3);
+  }
+  .cta-btn.secondary:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  @media (max-width: 768px) {
+    .media-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+    .case-cta { padding: 3rem 1.5rem; }
+  }
+
+  .icon-arrow { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex-shrink: 0; }
+</style>
+<style>
+  .list { color: var(--text-muted); font-weight: 300; line-height: 1.85; max-width: 680px; margin: 0.5rem 0 1rem 1.2rem; }
+  .list li { margin-bottom: 0.45rem; }
+  .list strong { color: var(--text); font-weight: 500; }
+  .rules { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; max-width: 760px; }
+  .rules span { font-size: 0.8rem; color: var(--text-muted); background: #fff; border: 0.5px solid var(--border-bright); border-radius: 999px; padding: 0.3rem 0.8rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+  .stat { background: #fff; border: 0.5px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+  .stat b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: var(--purple); letter-spacing: -0.02em; }
+  .stat span { font-size: 0.85rem; color: var(--text-muted); }
+  @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+  .section-split .split-media video { border-radius: 16px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Retirement Simulator — product design case study","url":"https://ux-circles.com/work/retirement-simulator","creator":{"@id":"https://ux-circles.com/#organization"},"genre":"Case study","about":"Designing a retirement cash-flow simulator for people in the UK","image":"https://ux-circles.com/work/media/rs-hero.webp"}
+</script>
+<script src="/consent.js?v=9" defer></script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="/logo-landscape-transparent.webp" alt="UX CIRCLES"></a>
+  <a href="/work" class="nav-back">← All work</a>
+</nav>
+
+<div class="hero">
+  <p class="hero-label">Product Design · Fintech · Personal project</p>
+  <h1 class="hero-title">Retirement Simulator</h1>
+  <p class="hero-title-zh">英國退休現金流試算 — 把上百條規則藏在 7 個問題後面</p>
+  <p class="hero-desc">I live in the UK, might move back to Taiwan one day, and my parents are getting older. Every retirement calculator I tried handled one of those. None handled all three. So I designed one for my own family, then opened it up for anyone in the same situation.</p>
+  <p class="hero-desc-zh">住在英國、可能回台灣、爸媽漸漸老了。市面上的退休試算只能處理其中一件事。所以我為自己的家設計了一個，再開放給有同樣處境的人。</p>
+  <div class="hero-meta">
+    <div class="meta-item"><p class="meta-label">Type</p><p class="meta-value">Web app</p></div>
+    <div class="meta-item"><p class="meta-label">Role</p><p class="meta-value">Product design &amp; build</p></div>
+    <div class="meta-item"><p class="meta-label">Audience</p><p class="meta-value">Taiwanese &amp; Hong Kongers in the UK</p></div>
+    <div class="meta-item"><p class="meta-label">Live</p><p class="meta-value"><a href="/retirement-calculator" style="color:var(--purple);text-decoration:none;">ux-circles.com/retirement-calculator <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="full-media" style="background:#050505"><img src="/work/media/rs-hero.webp" alt="The retirement simulator on desktop: assumptions on the left, results and warnings on the right" style="object-fit:contain;max-height:none"></div>
+
+  <div class="section">
+    <p class="section-label">01 — The problem</p>
+    <h2>One life, three systems</h2>
+    <p class="zh">一個人生，三套制度</p>
+    <p>Retirement for someone in my position depends on three things that are usually planned separately: UK pensions and tax, the cost and rules of living abroad, and the cost of caring for parents in another country. Most tools model one. The decisions that matter sit in the overlap: when to move, when to stop working, what happens when care costs start.</p>
+  </div>
+
+  <div class="section">
+    <p class="section-label">02 — The constraint</p>
+    <h2>100+ rules, and every one of them matters to somebody</h2>
+    <p class="zh">上百條規則，每一條都有人在意</p>
+    <p>Getting the numbers right meant modelling a lot of UK detail, each rule checked against GOV.UK or ONS:</p>
+    <div class="rules">
+      <span>Income tax bands, frozen to 2031</span><span>Personal Allowance taper</span><span>25% tax-free pension cash, Lump Sum Allowance</span><span>State Pension: 10 / 35 NI years</span><span>State Pension age by birth date</span><span>Frozen State Pension abroad</span><span>Voluntary NI from abroad (10-year rule)</span><span>Property income rates from 2027</span><span>Mortgage interest relief</span><span>Rent-a-Room relief</span><span>Pension access age 55 → 57</span><span>Inflation and today's money</span><span>400 simulated markets</span>
+    </div>
+    <div class="pull-quote"><p>The hard part wasn't the maths. It was deciding what to hide.</p><p class="zh">難的不是計算，而是決定哪些要藏起來。</p></div>
+  </div>
+
+  <div class="section-split">
+    <div class="split-text section" style="margin-bottom:0">
+      <p class="section-label">03 — Decision one</p>
+      <h2>Seven questions to start</h2>
+      <p class="zh">7 個問題就能開始</p>
+      <p>A first visit asks only what a person can answer from memory: age, partner, savings, home, assets abroad, where they'd retire, monthly costs. Everything else starts from a sensible default and can be refined later with a slider or a typed number.</p>
+      <p>Questions people struggle with were rewritten into ones they can answer. "When will your parents need care?" became "How old are your parents?"; a mortgage rate became "monthly payment and years left".</p>
+    </div>
+    <div class="split-media"><video src="/work/media/rs-segA.mp4" poster="/work/media/rs-segA-poster.webp" muted loop playsinline preload="metadata" aria-label="The questionnaire: a result in under a minute"></video><p class="media-caption">The questionnaire: a result in under a minute</p></div>
+  </div>
+
+  <div class="section-split">
+    <div class="split-text section" style="margin-bottom:0">
+      <p class="section-label">04 — Decision two</p>
+      <h2>One switch per big decision</h2>
+      <p class="zh">每個重大決定，一個開關</p>
+      <p>Children, parents' care, care in old age, assets abroad, a partner, a UK home: each section has a switch in its header. Turning it off excludes it from the plan but keeps every number, so people can compare "with" and "without" in one tap.</p>
+      <p>For the example household, switching parents' care on moves the age money runs out from 91 to 81. That single moment explains the tool better than any paragraph.</p>
+    </div>
+    <div class="split-media"><video src="/work/media/rs-segB2.mp4" poster="/work/media/rs-segB2-poster.webp" muted loop playsinline preload="metadata" aria-label="Parents’ care on: the line drops and the result turns from 91 to 81"></video><p class="media-caption">Parents’ care on: the line drops and the result turns from 91 to 81</p></div>
+  </div>
+
+  <div class="section-split">
+    <div class="split-text section" style="margin-bottom:0">
+      <p class="section-label">05 — Decision three</p>
+      <h2>Today's money by default</h2>
+      <p class="zh">預設用今日幣值</p>
+      <p>A balance of £1m in 2046 sounds comfortable. In today's money it is about £550k. Showing nominal figures by default flatters every plan, so results are shown in today's money, with nominal one tap away for anyone comparing with a pension statement.</p>
+    </div>
+    <div class="split-media"><video src="/work/media/rs-segC.mp4" poster="/work/media/rs-segC-poster.webp" muted loop playsinline preload="metadata" aria-label="Switching between today’s money and nominal pounds"></video><p class="media-caption">Switching between today’s money and nominal pounds</p></div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">06 — The details</p>
+    <h2>Smaller decisions that add up</h2>
+    <p class="zh">累積起來的小決定</p>
+    <ul class="list">
+      <li><strong>Summary first, detail on demand.</strong> Spending and income charts open in a grouped view; the detailed breakdown is a toggle away.</li>
+      <li><strong>Short notes, "learn more" for the rest.</strong> Each result has one line of explanation; the full method sits behind a disclosure.</li>
+      <li><strong>Luck made visible.</strong> A fixed 7% return hides risk, so 400 simulated market paths show the chance of not running out by 80, 85 and 90.</li>
+      <li><strong>Three wordings.</strong> Taiwanese and Hong Kong Chinese use different terms for the same things (勞退 vs 強積金), so the interface switches vocabulary, not just language.</li>
+      <li><strong>Private by design.</strong> All maths runs in the browser; numbers never leave the device. Analytics only with consent, and never the inputs.</li>
+    </ul>
+    <div class="media-single"><img src="/work/media/rs-charts.webp" alt="Charts: yearly cash flow and assets over time, with the timeline strip showing life stages"><p class="media-caption">Charts read as life stages: a coloured strip marks where you live and whether you're working.</p></div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">07 — Iteration</p>
+    <h2>What changed after real use</h2>
+    <p class="zh">實際使用後改了什麼</p>
+    <p>The first version worked. Using it with real numbers is what made it right:</p>
+    <ul class="list">
+      <li><strong>The example household was too wealthy.</strong> Rebased on the ONS median for ages 35–44, so first-time visitors don't feel behind before they start.</li>
+      <li><strong>A tax spike nobody would choose.</strong> Borrowing before the pension unlocked was repaid in one taxable lump. It's now spread over up to five years, and each year's pension draw uses the low-tax allowance first. Lifetime tax fell by 15–20% in tests.</li>
+      <li><strong>A wrong assumption about people.</strong> Hong Kong users were defaulted to retiring in Hong Kong; almost nobody in the UK plans to. The default became "stay in the UK".</li>
+      <li><strong>Rules that changed mid-build.</strong> The 2026 Budget raised property income tax from April 2027; the model and the explanations were updated the same week.</li>
+    </ul>
+    <p>The product was built over more than a hundred rounds of back-and-forth with Claude. The AI wrote the code; the calls on what to show, what to hide and what to simplify were mine.</p>
+  </div>
+
+  <div class="section">
+    <p class="section-label">08 — Beyond the tool</p>
+    <h2>A calculator people understand</h2>
+    <p class="zh">讓人看得懂的試算器</p>
+    <p>A tool is only as useful as the concepts behind it. Alongside the simulator sits a set of plain-language guides in Chinese: State Pension and NI years, SIPP versus ISA, why returns are assumed at 7%, the frozen State Pension, the cost of caring for parents, and where in the UK to retire.</p>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>questions to a first result</span></div>
+      <div class="stat"><b>400</b><span>simulated market paths</span></div>
+      <div class="stat"><b>10</b><span>plain-language guides</span></div>
+    </div>
+  </div>
+
+  <div class="tags">
+    <span class="tag">Product Design</span><span class="tag">Fintech</span><span class="tag">Data Visualisation</span><span class="tag">Complex Rules</span><span class="tag">Multilingual</span><span class="tag">AI-assisted Build</span>
+  </div>
+
+  <div class="case-cta">
+    <h3>Working on a complex financial product?</h3>
+    <p class="zh">正在做複雜的金融產品嗎？</p>
+    <p>Turning rules, risk and numbers into something people can act on is what I do.</p>
+    <div>
+      <a href="/#contact" class="cta-btn">Get in touch <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/retirement-calculator" class="cta-btn secondary">Try the simulator <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--text-dim)">The simulator is for illustration only and is not financial advice.</p>
+</div>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play():e.target.pause()),{threshold:0.2});
+  document.querySelectorAll('video').forEach(v=>io.observe(v));
+</script>
+</body>
+</html>
