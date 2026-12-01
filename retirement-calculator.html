@@ -551,7 +551,7 @@ const SAMPLE={
   terms:TERMS_DEFAULT,
   osPen:0, osPenAge:60, osPenGr:4, osAnnMo:0, osAnnAge:65,
   hasTw:true, twCash:20000, tw:10000, twProp:0, twPropLive:true, twRentMo:0,
-  salMo:3500, consultMo:1000, niNow:5,
+  salMo:3500, consultMo:1000, payGr:2, niNow:5,
   hasProp:true, propVal:350000, mortBal:250000, mortRate:4.5, mortEnd:70, svcMo:194, roomMo:450,
   afterMove:'let', rentMo:1600, rentEff:85,
   rentTW:0, expUK:2100, expTW:1800,
@@ -771,6 +771,7 @@ const DEF=[
  {k:'osAnnAge',sec:'abroad',min:50,max:75,step:1,u:'age',l:L('年金開始年齡','Pension income starts at'),show:()=>P.hasTw&&P.osAnnMo>0,hint:()=>LANG==='zh'?(P.terms==='hk'?'':'台灣勞保老年年金：1962 年後出生為 65 歲'):'Taiwan Labour Insurance: 65 if born after 1962'},
  {k:'twPropLive',sec:'abroad',type:'toggle',l:L('移居後住在這間房子','Live in it after moving'),show:()=>P.hasTw&&P.twProp>0&&P.move},
  {k:'salMo',sec:'income',min:0,max:20000,step:100,u:'£',l:L('全職月收入（稅後）','Full-time income per month (after tax)'),help:L('扣掉所得稅、NI 和退休金提撥之後，實際入帳的金額。','What actually lands in your account after income tax, NI and pension contributions.')},
+ {k:'payGr',sec:'income',min:0,max:6,step:0.5,u:'%',l:L('每年加薪（名目）','Pay rise per year (nominal)'),help:L('薪水、半退休收入、配偶薪水和每月退休金提撥，每年調漲的幅度。通膨假設 3%：填 3% 代表購買力不變；預設 2% 比較保守，等於購買力每年少約 1%。有些年沒加薪、換工作降薪的話，可以填更低。','How much salary, part-time income, your partner’s pay and monthly pension contributions rise each year. Inflation is assumed at 3%: 3% keeps buying power flat; the default 2% is cautious, about 1% less buying power a year. Use less if raises are rare.')},
  {k:'consultMo',sec:'income',min:0,max:10000,step:100,u:'£',l:L('半退休月收入（稅後）','Semi-retired income per month (after tax)'),hint:()=>LANG==='zh'?'兼職、接案、顧問都算；在英國或從海外遠端都可以':'Part-time, freelance or consulting — in the UK or remotely from abroad'},
  {k:'hasSpouse',hdr:true,sec:'spouse',type:'toggle',l:L('有配偶或伴侶','Partner or spouse')},
  {k:'spAge',sec:'spouse',min:20,max:90,step:1,u:'age',l:L('配偶現在幾歲','Partner age now'),show:()=>P.hasSpouse},
@@ -874,13 +875,14 @@ function simulate(p,crash,z){
     }
     if(crash&&crash.depth>0&&age===crashAge){const cd=crash.depth*(age<p.stopAge?1:p.retEq/100);ss*=1-cd;op*=1-cd;sipp*=1-cd;ns*=1-cd;tw*=1-cd;}
     const inTW=age>=moveAge, working=age<p.stopAge, fullTime=working&&age<p.semiAge;
-    const iSal=fullTime?p.salMo*12:working?p.consultMo*12:0;
-    if(fullTime&&p.contrib>0) sipp+=p.contrib*12;
+    const payF=Math.pow(1+(p.payGr??0)/100,i); // pay and contributions rise by the pay-rise rate (nominal)
+    const iSal=(fullTime?p.salMo*12:working?p.consultMo*12:0)*payF;
+    if(fullTime&&p.contrib>0) sipp+=p.contrib*12*payF;
     const frz=spFrozen(p), fAge=Math.max(spa,p.retireAge);
     const iSP=age<spa?0:(frz&&age>=fAge?spYr*Math.pow(1+INFL_UK,fAge-p.age):spYr*iUK);
     // spouse (their age = age + dAge): take-home pay while working; own State Pension, frozen abroad on the same rule
     const sAge=age+dAge;
-    const iSpSal=(p.hasSpouse&&sAge<p.spStopAge)?p.spSalMo*12:0;
+    const iSpSal=(p.hasSpouse&&sAge<p.spStopAge)?p.spSalMo*12*payF:0;
     const fAgeS=Math.max(spaS,p.retireAge+dAge);
     const iSpSP=!p.hasSpouse||sAge<spaS?0:(frz&&sAge>=fAgeS?spYrS*Math.pow(1+INFL_UK,fAgeS-dAge-p.age):spYrS*iUK);
     const iOsAnn=(p.hasTw&&p.osAnnMo>0&&age>=p.osAnnAge)?p.osAnnMo*12*iUK:0; // today's £, rises with CPI
