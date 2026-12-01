@@ -653,7 +653,9 @@
   .free-note a { color: inherit; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 900px) { .free-grid { grid-template-columns: 1fr; } }
-  .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; text-align: left; margin-top: 3rem; }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; text-align: left; margin-top: 1.25rem; }
+  .demo-group { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.15rem; text-align: left; margin-top: 3rem; color: var(--text, #1a1433); }
+  .demo-group span { font-weight: 400; color: var(--text-dim); margin-left: .4rem; font-size: .95rem; }
   .demo-card { display: flex; flex-direction: column; background: #fff; border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
   .demo-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(45, 31, 110, 0.12); }
   .demo-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 0.5px solid var(--border); }
@@ -1057,8 +1059,9 @@
 <section class="services" id="demos">
   <p class="services-label">Demo sites</p>
   <h2 class="services-title">See it working</h2>
-  <p class="services-title-zh" lang="zh-Hant">四個示範網站，英文、繁中、廣東話、簡中四語完整呈現</p>
+  <p class="services-title-zh" lang="zh-Hant">十三個示範網站 依行業分類</p>
   <p class="demo-disclaimer">These are fictional firms designed by UX CIRCLES to show the approach. Names, people, fees and regulatory numbers are invented.</p>
+  <h3 class="demo-group">Accountants <span lang="zh-Hant">會計師</span></h3>
   <div class="demo-grid">
     <a class="demo-card" href="https://uxcircles.github.io/demo-accountant/" target="_blank" rel="noopener">
       <img src="demo-accountant.webp" alt="Harbour Lin Accountants demo website homepage" width="1440" height="900" loading="lazy">
@@ -1069,21 +1072,33 @@
         <span class="demo-link">View demo · EN / 繁 / 粵 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
       </div>
     </a>
+    <a class="demo-card" href="/demos/ma-chow-accountants/" target="_blank" rel="noopener">
+      <img src="demo-ma-chow.webp" alt="Ma &amp; Chow Accountants demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Ma &amp; Chow Accountants</p>
+        <p class="service-name-zh" lang="zh-Hant">曼城馬周會計師樓</p>
+        <p class="service-desc">Manchester accountants for Hong Kong families: a Stamp Duty calculator, the next HMRC dates and paper-cut illustrations, Chinese first.</p>
+        <span class="demo-link">View demo · 繁 / EN <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/kwt-accountancy/" target="_blank" rel="noopener">
+      <img src="demo-kwt.webp" alt="KWT Accountancy demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">KWT Accountancy</p>
+        <p class="service-name-zh" lang="zh-Hant">KWT 會計事務所</p>
+        <p class="service-desc">A one-accountant practice laid out like a newspaper, with live HMRC and Companies House dates and a company deadline tool.</p>
+        <span class="demo-link">View demo · EN / 繁 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+  </div>
+  <h3 class="demo-group">Solicitors &amp; immigration <span lang="zh-Hant">律師及移民</span></h3>
+  <div class="demo-grid">
     <a class="demo-card" href="https://uxcircles.github.io/demo-immigration/" target="_blank" rel="noopener">
       <img src="demo-immigration.webp" alt="Laurelgate Immigration Law demo website homepage" width="1440" height="900" loading="lazy">
       <div class="demo-body">
         <p class="service-name">Laurelgate Immigration Law</p>
         <p class="service-name-zh" lang="zh-Hant">桂門移民法律</p>
         <p class="service-desc">Immigration solicitors for Hong Kong & Taiwanese clients — route finder and an SRA-style published fee table.</p>
-        <span class="demo-link">View demo · EN / 繁 / 粵 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </div>
-    </a>
-    <a class="demo-card" href="https://uxcircles.github.io/demo-estate-agent/" target="_blank" rel="noopener">
-      <img src="demo-estate-agent.webp" alt="Alder & Wren demo website homepage" width="1440" height="900" loading="lazy">
-      <div class="demo-body">
-        <p class="service-name">Alder & Wren</p>
-        <p class="service-name-zh" lang="zh-Hant">雅德地產</p>
-        <p class="service-desc">London estate agent — listings with tenure, council tax and EPC up front, area guides and a buying guide.</p>
         <span class="demo-link">View demo · EN / 繁 / 粵 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
       </div>
     </a>
@@ -1094,6 +1109,81 @@
         <p class="service-name-zh" lang="zh-Hant">陳嘉信律師</p>
         <p class="service-desc">Cantonese-speaking solicitor in London for Hong Kong families — fixed-fee BN(O) packages, a solicitor profile and WhatsApp booking.</p>
         <span class="demo-link">View demo · EN / 繁 / 粵 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/hart-wen-solicitors/" target="_blank" rel="noopener">
+      <img src="demo-hart-wen.webp" alt="Hart Wen Solicitors demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Hart Wen Solicitors</p>
+        <p class="service-name-zh" lang="zh-Hant">Hart Wen 律師事務所</p>
+        <p class="service-desc">A boutique London firm for overseas clients: London and Hong Kong clocks, published fees and a team page.</p>
+        <span class="demo-link">View demo · EN / 繁 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/k-lo-solicitors/" target="_blank" rel="noopener">
+      <img src="demo-k-lo.webp" alt="K Lo &amp; Co. Solicitors demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">K Lo &amp; Co.</p>
+        <p class="service-name-zh" lang="zh-Hant">盧嘉朗律師行</p>
+        <p class="service-desc">Manchester solicitors for Hong Kong families, Cantonese first, with a first-meeting checklist and WhatsApp enquiries.</p>
+        <span class="demo-link">View demo · EN / 繁 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/hale-quan-solicitors/" target="_blank" rel="noopener">
+      <img src="demo-hale-quan.webp" alt="Hale &amp; Quan Solicitors demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Hale &amp; Quan Solicitors</p>
+        <p class="service-name-zh" lang="zh-Hant">Hale &amp; Quan 律師事務所</p>
+        <p class="service-desc">Glasgow asylum and immigration solicitors: an appeal-deadline worksheet, legal aid guidance and three languages.</p>
+        <span class="demo-link">View demo · EN / 繁 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/arclight-immigration/" target="_blank" rel="noopener">
+      <img src="demo-arclight.webp" alt="Arclight Immigration demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Arclight Immigration</p>
+        <p class="service-name-zh" lang="zh-Hant">Arclight 移民顧問</p>
+        <p class="service-desc">Leeds immigration advisers with a settlement-date tool that shows when you can apply for ILR and citizenship.</p>
+        <span class="demo-link">View demo · EN / 繁 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/keyhold-conveyancing/" target="_blank" rel="noopener">
+      <img src="demo-keyhold.webp" alt="Keyhold Conveyancing demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Keyhold Conveyancing</p>
+        <p class="service-name-zh" lang="zh-Hant">Keyhold 物業轉讓</p>
+        <p class="service-desc">Enter your offer date to see each stage up to getting the keys, plus a Stamp Duty calculator.</p>
+        <span class="demo-link">View demo · EN / 繁 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+  </div>
+  <h3 class="demo-group">Property &amp; mortgages <span lang="zh-Hant">地產及房貸</span></h3>
+  <div class="demo-grid">
+    <a class="demo-card" href="https://uxcircles.github.io/demo-estate-agent/" target="_blank" rel="noopener">
+      <img src="demo-estate-agent.webp" alt="Alder & Wren demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Alder & Wren</p>
+        <p class="service-name-zh" lang="zh-Hant">雅德地產</p>
+        <p class="service-desc">London estate agent — listings with tenure, council tax and EPC up front, area guides and a buying guide.</p>
+        <span class="demo-link">View demo · EN / 繁 / 粵 / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/homewell-property/en/" target="_blank" rel="noopener">
+      <img src="demo-homewell.webp" alt="Homewell Property demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Homewell Property</p>
+        <p class="service-name-zh" lang="zh-Hant">Homewell 物業</p>
+        <p class="service-desc">Manchester estate and letting agent: listings, a landlord welcome offer and a Chinese-first design.</p>
+        <span class="demo-link">View demo · 繁 / EN <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demos/northvane-mortgages/" target="_blank" rel="noopener">
+      <img src="demo-northvane.webp" alt="Northvane Mortgages demo website homepage" width="1440" height="900" loading="lazy">
+      <div class="demo-body">
+        <p class="service-name">Northvane Mortgages</p>
+        <p class="service-name-zh" lang="zh-Hant">Northvane 房貸</p>
+        <p class="service-desc">A mortgage broker with a compass-style calculator for buying, remortgaging, buy-to-let and bridging loans.</p>
+        <span class="demo-link">View demo · EN / 简 <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
       </div>
     </a>
   </div>

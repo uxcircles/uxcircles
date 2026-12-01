@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stamp Duty calculator · Ma & Chow Accountants</title>
+<meta name="description" content="Stamp Duty from 1 April 2025 for first-time buyers, people who kept a home in Hong Kong and non-UK residents, with refunds explained.">
+<link rel="alternate" hreflang="zh-Hant" href="https://ux-circles.com/demos/ma-chow-accountants/stamp-duty.html">
+<link rel="alternate" hreflang="en" href="https://ux-circles.com/demos/ma-chow-accountants/en/stamp-duty.html">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#360064">
+<link rel="preload" href="../assets/fonts/redhat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/redhat-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=18">
+<script defer src="../assets/site.js?v=18"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-bar" role="note">
+  <div class="wrap concept-inner">
+    <p><span class="concept-tag">Demo</span><span class="concept-long">Fictional firm. A design demo: Ma &amp; Chow Accountants, its people, numbers and address are invented.</span></p>
+    <a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span class="concept-by">Designed by </span><strong>UX CIRCLES</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</div>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Ma &amp; Chow Accountants, home">
+      <img src="../assets/img/logo.svg" width="1000" height="205" alt="Ma &amp; Chow Accountants Limited">
+      <span class="brand-zh" lang="zh-Hant">曼城馬周會計師樓</span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Services</a><a href="stamp-duty.html" aria-current=page>Stamp Duty</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+    <a class="lang" href="../stamp-duty.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    <a class="head-call" href="tel:+447700900248">+44 7700 900248</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="Menu">
+      <a href="services.html">Services</a><a href="stamp-duty.html" aria-current=page>Stamp Duty</a><a href="about.html">About</a><a href="index.html#contact">Contact</a>
+      <a href="tel:+447700900248">Call +44 7700 900248</a>
+      <a href="https://wa.me/447700900248">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sub hero-home" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <h1 id="hero-h">Stamp Duty for people moving from Hong Kong</h1>
+    <figure class="hero-illo">
+      <img src="../assets/img/stamp-duty-1000.webp" srcset="../assets/img/stamp-duty-640.webp 640w, ../assets/img/stamp-duty-1000.webp 1000w, ../assets/img/stamp-duty-1600.webp 1600w" sizes="(min-width: 1021px) 560px, 100vw" width="1000" height="540" alt="Paper-cut illustration: a Stamp Duty (SDLT) receipt and a large key">
+    </figure>
+    <form class="tool" id="sdlt-full" data-sdlt novalidate>
+  <div class="tool-in">
+    <label class="price">
+      <span class="lbl">Purchase price</span>
+      <span class="price-box"><span aria-hidden="true">£</span><input name="price" inputmode="numeric" autocomplete="off" value="300,000" aria-describedby="sdlt-full-scope"></span>
+    </label>
+    <fieldset class="seg">
+      <legend class="lbl">After buying, you will own</legend>
+      <label><input type="radio" name="type" value="ftb"><span><span class="seg-l">My first home ever</span></span></label>
+      <label><input type="radio" name="type" value="home" checked><span><span class="seg-l">Only this home</span></span></label>
+      <label><input type="radio" name="type" value="add"><span><span class="seg-l">More than one home</span></span></label>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="nonres"><span>I have spent fewer than 183 days in the UK in the 12 months before buying (non-UK resident, +2%)</span></label>
+  </div>
+  <output class="receipt" aria-live="polite" for="sdlt-full">
+    <span class="r-total"><span>Stamp Duty to pay</span><b data-total>£0</b></span>
+    <span class="r-eff" data-eff></span>
+    <table><caption class="vh">Tax by band</caption><tbody data-rows></tbody></table>
+    <span class="r-notes" data-notes></span>
+    <a class="r-wa" data-wa-sdlt href="https://wa.me/447700900248?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20Stamp%20Duty.">WhatsApp this estimate to us</a>
+  </output>
+  <p class="tool-scope" id="sdlt-full-scope">Residential rates from 1 April 2025, England and Northern Ireland. An estimate, not advice.</p>
+</form>
+  </div>
+</section>
+<div class="wrap prose">
+  <section aria-labelledby="s1">
+    <h2 id="s1">What changed on 1 April 2025</h2>
+    <p>The temporary thresholds from September 2022 ended. Stamp Duty now starts at £125,000 instead of £250,000, and first-time buyers pay nothing only up to £300,000 instead of £425,000. A £300,000 home that cost £2,500 in Stamp Duty under the old rates now costs £5,000.</p>
+    <div class="tables"><table class="rates"><caption>Standard residential rates</caption><thead><tr><th scope=col>Portion of the price</th><th scope=col>Rate</th></tr></thead><tbody><tr><th scope=row>£0 – £125,000</th><td>0%</td></tr><tr><th scope=row>£125,001 – £250,000</th><td>2%</td></tr><tr><th scope=row>£250,001 – £925,000</th><td>5%</td></tr><tr><th scope=row>£925,001 – £1.5m</th><td>10%</td></tr><tr><th scope=row>Over £1.5m</th><td>12%</td></tr></tbody></table><table class="rates"><caption>First-time buyer relief</caption><thead><tr><th scope=col>Portion of the price</th><th scope=col>Rate</th></tr></thead><tbody><tr><th scope=row>£0 – £300,000</th><td>0%</td></tr><tr><th scope=row>£300,001 – £500,000</th><td>5%</td></tr><tr><th scope=row>Price over £500,000</th><td>No relief: standard rates</td></tr></tbody></table></div>
+    <p>Add 5% to every band if you will own more than one home, and 2% if you are not UK resident for Stamp Duty purposes. Purchases under £40,000 do not pay the higher rates.</p>
+  </section>
+  <section aria-labelledby="s2">
+    <h2 id="s2">Questions we are asked most</h2>
+    <details><summary>I sold my flat in Hong Kong before moving. Am I a first-time buyer?</summary><p>No. First-time buyer relief is only for people who have never owned a home anywhere in the world. You pay the standard rates, but not the 5% higher rates, because this will be your only home.</p></details>
+    <details><summary>I kept my flat in Hong Kong. Does that matter?</summary><p>Yes. Homes you own outside the UK count, so buying in the UK means you own more than one and usually pay the 5% higher rates on top.</p></details>
+    <details><summary>Can I get the 2% non-resident surcharge back?</summary><p>Often, yes. If you spend at least 183 days in the UK in a continuous 365-day period that falls in the year before or after your purchase, you can claim it back from HMRC. Claims have time limits, so talk to us when you buy.</p></details>
+    <details><summary>I paid the 5% higher rates because my old home had not sold yet. Can I claim it back?</summary><p>Yes, if the new home replaces your main residence and you sell the old one within 36 months of buying the new one.</p></details>
+    <details><summary>Who pays it, and when?</summary><p>The return and payment are due within 14 days of completion. Your solicitor or conveyancer usually files it and adds the tax to their bill.</p></details>
+  </section>
+  <section aria-labelledby="s3" id="landlords">
+    <h2 id="s3">Letting it out from abroad</h2>
+    <p>If you live outside the UK and let out a UK property, the rent is still taxable here. Without approval from HMRC, your letting agent or tenant must take basic-rate tax off the rent. We register you for the Non-Resident Landlord Scheme so you can receive rent in full, keep the rental accounts, claim allowable expenses and losses, and file your return each year.</p>
+    <p><a class="more" href="#contact">Ask about your property</a></p>
+  </section>
+  <p class="src">Sources: GOV.UK, Stamp Duty Land Tax residential property rates; non-UK resident surcharge; higher rates for additional dwellings. Scotland and Wales have their own taxes.</p>
+</div>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="contact-text">
+      <h2 id="contact-h">Cotton Works, Ancoats</h2>
+      <p class="addr">Unit 5, Cotton Works, Ancoats, Manchester M4 0AA</p>
+      <ul class="walks"><li><b>9 min</b> Piccadilly Gardens</li><li><b>6 min</b> New Islington</li><li><b>13 min</b> Manchester Piccadilly</li></ul>
+      <p class="big-links"><a href="tel:+447700900248">+44 7700 900248</a><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <div class="map" data-map data-src="../assets/vendor/maplibre/maplibre-gl.js" data-css="../assets/vendor/maplibre/maplibre-gl.css" data-mapjs="../assets/map.js?v=18">
+      <div class="map-fallback" aria-hidden="true"><img class="chev pin-chev" src="../assets/img/mark.svg" width="400" height="238" alt="" aria-hidden="true"><span>Cotton Works</span></div>
+      <script type="application/json" id="map-data">{"home": [-2.22655, 53.48365], "routes": [], "label": "Ma & Chow", "mark": "../assets/img/mark.svg"}</script>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="ask" data-ask novalidate>
+      <h3>Send us your question</h3>
+      <div class="ask-grid">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone or email<input name="reach" autocomplete="tel" required></label>
+        <label>About<select name="topic"><option>Personal tax management</option><option>Self Assessment</option><option>Cross-border tax, UK and Hong Kong</option><option>UK business set-up</option><option>Bookkeeping and accounts</option><option>Corporation Tax</option><option>Payroll and PAYE</option><option>VAT</option><option>Outsourced accounting</option><option>E-commerce accounting</option><option>Stamp Duty analysis and refunds</option><option>Overseas landlords</option></select></label>
+        <label class="wide">Your question<textarea name="msg" rows="3" required>Hello, I have a tax question and would like you to contact me.</textarea></label>
+      </div>
+      <p class="ask-err" data-err hidden>Please fill in your name, how to reach you and your question.</p>
+      <div class="ask-btns">
+        <button type="submit" name="via" value="wa">Send on WhatsApp</button>
+        <button type="submit" name="via" value="mail" class="ghost">Send by email</button>
+      </div>
+      <p class="ask-note">This opens WhatsApp or your email app with your message filled in. Nothing is stored on this website.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="chev foot-chev" src="../assets/img/mark.svg" width="400" height="238" alt="" aria-hidden="true">
+      <p class="foot-name">Ma &amp; Chow Accountants Ltd<br><span lang="zh-Hant">曼城馬周會計師樓</span></p>
+      <p>Unit 5, Cotton Works, Ancoats, Manchester M4 0AA</p>
+    </div>
+    <div>
+      <p><a href="tel:+447700900248">+44 7700 900248</a> · phone and WhatsApp</p>
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <div>
+      <p><a href="services.html">Services</a> · <a href="stamp-duty.html">Stamp Duty</a> · <a href="about.html">About</a></p>
+      <p><a href="privacy.html">Privacy and accessibility</a> · <a href="../stamp-duty.html" lang="zh-Hant">中文</a></p>
+      <p class="foot-small">Tools on this site give estimates, not tax advice. Rates for England and Northern Ireland, checked against GOV.UK in November 2026.</p>
+      <p class="foot-small"><span class="concept-note">Fictional demo by <a href="https://ux-circles.com/professionals" target="_blank" rel="noopener">UX CIRCLES</a></span></p>
+    </div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+447700900248">Call</a>
+  <a href="https://wa.me/447700900248?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20Stamp%20Duty." data-wa-sdlt>WhatsApp</a>
+  <a href="#contact">Ask us</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>印花稅計算 · 曼城馬周會計師樓</title>
+<meta name="description" content="2025 年 4 月 1 日起的印花稅：首次置業、保留香港物業及非英國居民，並解釋如何退稅。">
+<link rel="alternate" hreflang="zh-Hant" href="https://ux-circles.com/demos/ma-chow-accountants/stamp-duty.html">
+<link rel="alternate" hreflang="en" href="https://ux-circles.com/demos/ma-chow-accountants/en/stamp-duty.html">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#360064">
+<link rel="preload" href="assets/fonts/redhat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/redhat-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=18">
+<script defer src="assets/site.js?v=18"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<div class="concept-bar" role="note">
+  <div class="wrap concept-inner">
+    <p><span class="concept-tag">示範</span><span class="concept-long">虛構事務所。設計示範：曼城馬周會計師樓、人物、號碼及地址均為虛構。</span></p>
+    <a href="https://ux-circles.com/professionals" target="_blank" rel="noopener"><span class="concept-by">設計：</span><strong>UX CIRCLES</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</div>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="曼城馬周會計師樓 首頁">
+      <img src="assets/img/logo.svg" width="1000" height="205" alt="Ma &amp; Chow Accountants Limited">
+      <span class="brand-zh" lang="zh-Hant">曼城馬周會計師樓</span>
+    </a>
+    <nav class="nav" aria-label="主選單"><a href="services.html">服務</a><a href="stamp-duty.html" aria-current=page>印花稅</a><a href="about.html">關於我們</a><a href="index.html#contact">聯絡</a></nav>
+    <a class="lang" href="en/stamp-duty.html" lang="en" hreflang="en">English</a>
+    <a class="head-call" href="tel:+447700900248">+44 7700 900248</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">選單</button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="選單">
+      <a href="services.html">服務</a><a href="stamp-duty.html" aria-current=page>印花稅</a><a href="about.html">關於我們</a><a href="index.html#contact">聯絡</a>
+      <a href="tel:+447700900248">致電 +44 7700 900248</a>
+      <a href="https://wa.me/447700900248">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sub hero-home" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <h1 id="hero-h">由香港來英買樓的印花稅</h1>
+    <figure class="hero-illo">
+      <img src="assets/img/stamp-duty-1000.webp" srcset="assets/img/stamp-duty-640.webp 640w, assets/img/stamp-duty-1000.webp 1000w, assets/img/stamp-duty-1600.webp 1600w" sizes="(min-width: 1021px) 560px, 100vw" width="1000" height="540" alt="剪紙插圖：一張印花稅（SDLT）收據和一條大鎖匙">
+    </figure>
+    <form class="tool" id="sdlt-full" data-sdlt novalidate>
+  <div class="tool-in">
+    <label class="price">
+      <span class="lbl">樓價</span>
+      <span class="price-box"><span aria-hidden="true">£</span><input name="price" inputmode="numeric" autocomplete="off" value="300,000" aria-describedby="sdlt-full-scope"></span>
+    </label>
+    <fieldset class="seg">
+      <legend class="lbl">買入後，你名下</legend>
+      <label><input type="radio" name="type" value="ftb"><span><span class="seg-l">首次置業<small>從未在任何地方擁有物業</small></span></span></label>
+      <label><input type="radio" name="type" value="home" checked><span><span class="seg-l">只有這一個物業<small>例如已賣出香港的樓</small></span></span></label>
+      <label><input type="radio" name="type" value="add"><span><span class="seg-l">多於一個物業<small>例如保留香港的樓</small></span></span></label>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="nonres"><span>購買前 12 個月內在英國少於 183 日（非英國居民，+2%）</span></label>
+  </div>
+  <output class="receipt" aria-live="polite" for="sdlt-full">
+    <span class="r-total"><span>應繳印花稅</span><b data-total>£0</b></span>
+    <span class="r-eff" data-eff></span>
+    <table><caption class="vh">各級稅款</caption><tbody data-rows></tbody></table>
+    <span class="r-notes" data-notes></span>
+    <a class="r-wa" data-wa-sdlt href="https://wa.me/447700900248?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E8%8A%B1%E7%A8%85%E3%80%82">把這個估算 WhatsApp 給我們</a>
+  </output>
+  <p class="tool-scope" id="sdlt-full-scope">2025 年 4 月 1 日起英格蘭及北愛爾蘭住宅稅率。只供估算，並非稅務意見。</p>
+</form>
+  </div>
+</section>
+<div class="wrap prose">
+  <section aria-labelledby="s1">
+    <h2 id="s1">2025 年 4 月 1 日的改變</h2>
+    <p>2022 年 9 月起的臨時門檻已經結束。印花稅起徵點由 £250,000 回落至 £125,000；首次置業免稅上限由 £425,000 降至 £300,000。以 £300,000 物業為例，舊稅率下印花稅為 £2,500，現在是 £5,000。</p>
+    <div class="tables"><table class="rates"><caption>一般住宅稅率</caption><thead><tr><th scope=col>樓價部分</th><th scope=col>稅率</th></tr></thead><tbody><tr><th scope=row>£0 – £125,000</th><td>0%</td></tr><tr><th scope=row>£125,001 – £250,000</th><td>2%</td></tr><tr><th scope=row>£250,001 – £925,000</th><td>5%</td></tr><tr><th scope=row>£925,001 – £1.5m</th><td>10%</td></tr><tr><th scope=row>£1.5m 以上</th><td>12%</td></tr></tbody></table><table class="rates"><caption>首次置業寬減</caption><thead><tr><th scope=col>樓價部分</th><th scope=col>稅率</th></tr></thead><tbody><tr><th scope=row>£0 – £300,000</th><td>0%</td></tr><tr><th scope=row>£300,001 – £500,000</th><td>5%</td></tr><tr><th scope=row>樓價超過 £500,000</th><td>不設寬減，按一般稅率</td></tr></tbody></table></div>
+    <p>如買入後擁有多於一個住宅，每一級加 5%；如你在印花稅方面屬非英國居民，再加 2%。樓價低於 £40,000 不須付額外物業附加。</p>
+  </section>
+  <section aria-labelledby="s2">
+    <h2 id="s2">最常被問的問題</h2>
+    <details><summary>移英前已賣出香港的樓，算是首次置業嗎？</summary><p>不算。首次置業寬減只適用於從未在世界任何地方擁有住宅的人。你要按一般稅率繳付，但因為這將是你唯一的物業，所以不用付 5% 額外物業附加。</p></details>
+    <details><summary>我保留了香港的樓，有影響嗎？</summary><p>有。在英國以外擁有的住宅也會計算在內，所以在英國再買樓，一般要額外付 5%。</p></details>
+    <details><summary>2% 非居民附加費可以退回嗎？</summary><p>很多時可以。如你在購買前後的一段 365 日期間內在英國逗留滿 183 日，便可向 HMRC 申請退回。申請有時限，建議買樓時便與我們商量。</p></details>
+    <details><summary>舊居未賣出，付了 5% 附加，可以退回嗎？</summary><p>可以，條件是新物業取代你的主要住所，並在購入新物業後 36 個月內賣出舊居。</p></details>
+    <details><summary>誰繳交？何時繳交？</summary><p>須在成交後 14 日內遞交申報表及繳稅，一般由你的律師或產權轉讓師代辦，稅款會加在他們的收費上。</p></details>
+  </section>
+  <section aria-labelledby="s3" id="landlords">
+    <h2 id="s3">身在海外出租物業</h2>
+    <p>即使你住在英國以外，英國物業的租金仍須在英國課稅。未經 HMRC 批准，代理或租客須先從租金中預扣基本稅率的稅款。我們為你登記非居民業主計劃（NRLS），讓你收取全額租金，並處理租金記賬、可扣除開支及虧損，每年代你申報。</p>
+    <p><a class="more" href="#contact">查詢你的物業</a></p>
+  </section>
+  <p class="src">資料來源：GOV.UK 印花稅住宅稅率、非英國居民附加費及額外住宅稅率。蘇格蘭及威爾斯另有不同稅項。</p>
+</div>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="contact-text">
+      <h2 id="contact-h">安科茨 Cotton Works</h2>
+      <p class="addr">Unit 5, Cotton Works, Ancoats, Manchester M4 0AA</p>
+      <ul class="walks"><li><b>9 分鐘</b> 畢架利花園電車站</li><li><b>6 分鐘</b> New Islington 電車站</li><li><b>13 分鐘</b> 曼徹斯特 Piccadilly 火車站</li></ul>
+      <p class="big-links"><a href="tel:+447700900248">+44 7700 900248</a><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <div class="map" data-map data-src="assets/vendor/maplibre/maplibre-gl.js" data-css="assets/vendor/maplibre/maplibre-gl.css" data-mapjs="assets/map.js?v=18">
+      <div class="map-fallback" aria-hidden="true"><img class="chev pin-chev" src="assets/img/mark.svg" width="400" height="238" alt="" aria-hidden="true"><span>Cotton Works</span></div>
+      <script type="application/json" id="map-data">{"home": [-2.22655, 53.48365], "routes": [], "label": "曼城馬周", "mark": "assets/img/mark.svg"}</script>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="ask" data-ask novalidate>
+      <h3>留下你的問題</h3>
+      <div class="ask-grid">
+        <label>你的名字<input name="name" autocomplete="name" required></label>
+        <label>電話或電郵<input name="reach" autocomplete="tel" required></label>
+        <label>查詢服務<select name="topic"><option>個人稅務管理</option><option>自我評估報稅</option><option>英港跨境稅務</option><option>英國業務設立</option><option>簿記與會計</option><option>公司所得稅</option><option>計糧及 PAYE</option><option>增值稅 VAT</option><option>外判會計</option><option>跨境電商會計</option><option>印花稅分析及退稅</option><option>海外業主稅</option></select></label>
+        <label class="wide">你的問題<textarea name="msg" rows="3" required>你好，我有稅務問題想查詢，請聯絡我。</textarea></label>
+      </div>
+      <p class="ask-err" data-err hidden>請填寫名字、聯絡方法及問題。</p>
+      <div class="ask-btns">
+        <button type="submit" name="via" value="wa">用 WhatsApp 發送</button>
+        <button type="submit" name="via" value="mail" class="ghost">用電郵發送</button>
+      </div>
+      <p class="ask-note">按下後會開啟 WhatsApp 或電郵程式，並已填好你的訊息。本網站不會儲存任何資料。</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="chev foot-chev" src="assets/img/mark.svg" width="400" height="238" alt="" aria-hidden="true">
+      <p class="foot-name">Ma &amp; Chow Accountants Ltd<br><span lang="zh-Hant">曼城馬周會計師樓</span></p>
+      <p>Unit 5, Cotton Works, Ancoats, Manchester M4 0AA</p>
+    </div>
+    <div>
+      <p><a href="tel:+447700900248">+44 7700 900248</a> · 電話及 WhatsApp</p>
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <div>
+      <p><a href="services.html">服務</a> · <a href="stamp-duty.html">印花稅</a> · <a href="about.html">關於我們</a></p>
+      <p><a href="privacy.html">私隱及無障礙</a> · <a href="en/stamp-duty.html" lang="en">English</a></p>
+      <p class="foot-small">本網站的計算工具只提供估算，並非稅務意見。稅率適用於英格蘭及北愛爾蘭，已於 2026 年 11 月按 GOV.UK 核對。</p>
+      <p class="foot-small"><span class="concept-note">虛構示範：<a href="https://ux-circles.com/professionals" target="_blank" rel="noopener">UX CIRCLES</a></span></p>
+    </div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="快捷操作">
+  <a href="tel:+447700900248">致電</a>
+  <a href="https://wa.me/447700900248?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%8D%B0%E8%8A%B1%E7%A8%85%E3%80%82" data-wa-sdlt>WhatsApp</a>
+  <a href="#contact">查詢</a>
+</nav>
+</body>
+</html>
