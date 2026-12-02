@@ -260,6 +260,11 @@ body.dock-on{padding-bottom:100px;}
 .yn.dest{flex-wrap:wrap;}
 .lang{position:relative;}
 .ob-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.ob-head-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.ob-x{width:36px;height:36px;border-radius:10px;border:1px solid var(--border-strong);background:transparent;color:var(--fg2);display:inline-flex;align-items:center;justify-content:center;}
+.ob-x:hover{color:var(--fg);}
+.ob-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.ob-isa-note{font-size:12.5px;color:var(--fg2);margin-top:-2px;}
 #ob-lang-slot .lang{margin-left:0;}
 #lang-btn{gap:4px;padding:0 10px 0 12px;}
 .lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:150px;padding:4px;background:var(--bg2);border:1px solid var(--border-strong);border-radius:var(--r-md);box-shadow:0 12px 32px var(--shadow);display:flex;flex-direction:column;}
@@ -456,7 +461,7 @@ body.dock-on{padding-bottom:100px;}
 
 <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="ob-title">
   <form class="ob-card" id="ob-form" novalidate>
-    <div class="ob-head"><h2 id="ob-title" data-i18n="ob-title">先回答幾個問題</h2><div id="ob-lang-slot"></div></div>
+    <div class="ob-head"><h2 id="ob-title" data-i18n="ob-title">先回答幾個問題</h2><div class="ob-head-r"><div id="ob-lang-slot"></div><button type="button" class="ob-x" id="ob-close" aria-label="關閉" data-i18n-aria="ob-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
     <p data-i18n="ob-intro">大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。</p>
     <div id="ob-body"></div>
     <p class="privacy" style="margin-top:12px"><span data-i18n="privacy">所有計算都在你的瀏覽器裡進行，輸入的數字不會上傳到任何伺服器，只會存在這台裝置上。</span></p>
@@ -608,7 +613,7 @@ const T={zh:{
  'note-resilience':'紅色：退休金能提領前就不夠用。橙色：90 歲前用完。綠色：撐到 99 歲。',
  'guide-link':'英國退休指南：國家退休金、NI、SIPP 用白話講清楚 →','disc-title':'免責聲明','disc':'本工具僅供教育與試算參考，不構成財務、稅務或投資建議。<br>・<b>不保證正確</b>：模型經過簡化，可能有錯誤或遺漏，我們不保證計算結果正確、完整或適用於你的情況，也不對依據本工具所做的決定負責。<br>・<b>法規會改變</b>：英國及其他國家的稅制、退休金、國家退休金和補繳 NI 規定經常調整；本工具依 2026 年 11 月的規定設計，之後可能過時。<br>・<b>匯率風險</b>：海外資產與海外生活費都以英鎊計算，沒有反映匯率波動；實際能用的錢可能因匯率而大幅增減。<br>・<b>假設只是假設</b>：未來報酬、通膨、房價、壽命都無法預測，結果完全取決於你輸入的數字。<br>做重大財務決定前，請諮詢受 FCA 監管的財務顧問；英國居民也可以使用免費的 MoneyHelper 服務。',
  'privacy-long':'本頁沒有後端、沒有帳號。你的數字只存在這台裝置的瀏覽器（localStorage），清除瀏覽資料就會刪除。如果你同意 Cookie，我們會用 Google Analytics 統計匿名的瀏覽和功能使用情況（例如多少人完成問卷），但不會傳送你輸入的任何數字。','cookie-settings':'Cookie 設定',
- 'ob-title':'先回答幾個問題','ob-intro':'大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。','ob-sample':'先看範例','ob-go':'看試算結果',
+ 'ob-title':'先回答幾個問題','ob-intro':'大約一分鐘。填完後可以再用滑桿微調所有細節。金額都用英鎊、今天的幣值。','ob-sample':'先看範例','ob-close':'關閉','ob-go':'看試算結果',
  'yes':'有','no':'沒有','yes2':'會','no2':'不會',
  'sec-profile':'基本資料','sec-timeline':'時間軸','sec-assets':'英國資產','sec-saving':'每月存錢（工作期間）','sec-abroad':'海外資產','sec-income':'工作收入與 NI','sec-property':'英國房產','sec-spending':'生活費','sec-spouse':'配偶／伴侶','sec-children':'子女','sec-parents':'長輩照護','sec-owncare':'自己老年照護','excluded':'不計入','none':'無','sec-returns':'報酬率與崩盤',
  'crash-label':'股市崩盤','crash-none':'無','crash-30pre':'−30% 停工前 5 年','crash-30ret':'−30% 停工當年','crash-40pre':'−40% 停工前 5 年',
@@ -644,7 +649,7 @@ const T={zh:{
  'dock-liq':a=>a?`流動資產 ${a} 歲用完`:'流動資產撐過 99 歲','dock-nw':a=>a?`淨資產 ${a} 歲歸零`:'淨資產全程為正',
  'axis-flow':'年收支','axis-assets':'資產','net-bal':'年結餘','funded':'由流動資產支應','unfunded':'無資產可支應（借貸）','acc-debt':'累計負債','total':'合計',
  // onboarding
- 'q-age':'你現在幾歲？','q-spouse':'有配偶或伴侶嗎？','q-spouse-sub':'他會有自己的一份國家退休金。他的存款如果已經算在下面的數字裡，就不用另外填。','f-spAge':'配偶幾歲','f-spNiNow':'配偶在英國繳 NI 幾年了','f-spSalMo':'配偶每月稅後收入（已含在你的收入裡就填 0）','q-pension':'你有多少錢？','f-sipp':'退休金（SIPP＋職場退休金）','f-cash':'現金存款（含 Cash ISA、定存）','f-isa':'ISA 與投資帳戶（股票、基金）','q-tw':'你有英國以外的資產嗎？','q-tw-sub':'例如在台灣的存款、股票、房子、勞退。以英鎊輸入。','q-tw-sub@hk':'例如在香港的存款、股票、物業、強積金。以英鎊輸入。','f-twCash':'存款','f-tw':'投資（股票、基金）','f-twProp':'房產市值','f-twRentMo':'房產每月租金（沒出租填 0）','f-osPen':'退休金帳戶（例如勞退）','f-osPen@hk':'退休金帳戶（例如強積金）',
+ 'q-age':'你現在幾歲？','q-spouse':'有配偶或伴侶嗎？','q-spouse-sub':'他會有自己的一份國家退休金。他的存款如果已經算在下面的數字裡，就不用另外填。','f-spAge':'配偶幾歲','f-spNiNow':'配偶在英國繳 NI 幾年了','f-spSalMo':'配偶每月稅後收入（已含在你的收入裡就填 0）','q-pension':'你有多少錢？','f-sipp':'退休金（SIPP＋職場退休金）','f-cash':'現金存款（含 Cash ISA、定存）','f-isa':'股票投資 ISA','q-tw':'你有英國以外的資產嗎？','q-tw-sub':'例如在台灣的存款、股票、房子、勞退。以英鎊輸入。','q-tw-sub@hk':'例如在香港的存款、股票、物業、強積金。以英鎊輸入。','f-twCash':'存款','f-tw':'投資（股票、基金）','f-twProp':'房產市值','f-twRentMo':'房產每月租金（沒出租填 0）','f-osPen':'退休金帳戶（例如勞退）','f-osPen@hk':'退休金帳戶（例如強積金）',
  'q-prop':'你有英國房產嗎？','f-propVal':'市值','f-mortBal':'房貸餘額','f-mortPayMo':'每月房貸還款','f-mortYears':'還剩幾年還清',
  'q-work':'你的工作','f-salMo':'每月稅後收入','f-stopAge':'打算幾歲完全停止工作','f-niNow':'在英國工作、繳 NI 幾年了',
  'q-move':'退休後住在哪裡？','f-retireAge':'幾歲搬','f-expTW':'當地每月生活費（不含房租，已帶入參考值）','f-rentTW':'當地每月房租（住自己或家人的房子填 0）',
@@ -684,7 +689,7 @@ const T={zh:{
  'note-resilience':'Red: runs short before the pension can be drawn. Orange: runs out before 90. Green: lasts to 99.',
  'guide-link':'UK retirement guide (in Chinese): State Pension, NI and SIPP explained →','disc-title':'Disclaimer','disc':'This tool is for education and illustration only and is not financial, tax or investment advice.<br>・<b>No guarantee of accuracy</b>: the model is simplified and may contain errors or omissions. We do not guarantee that results are correct, complete or right for your situation, and accept no responsibility for decisions based on them.<br>・<b>Rules change</b>: tax, pensions, the State Pension and voluntary NI rules in the UK and elsewhere change often. The tool reflects rules as of November 2026 and may go out of date.<br>・<b>Exchange-rate risk</b>: assets and living costs abroad are worked out in pounds and ignore currency movements; what you can actually spend may rise or fall sharply with exchange rates.<br>・<b>Assumptions are assumptions</b>: future returns, inflation, house prices and lifespan cannot be predicted; results depend entirely on the numbers you enter.<br>Before making major financial decisions, speak to an FCA-regulated financial adviser; UK residents can also use the free MoneyHelper service.',
  'privacy-long':'No back end, no accounts. Your numbers live only in this browser (localStorage) and are deleted when you clear site data. If you accept cookies, Google Analytics counts anonymous visits and feature use (for example, how many people finish the questions); none of the numbers you enter are ever sent.','cookie-settings':'Cookie settings',
- 'ob-title':'A few quick questions','ob-intro':"About a minute. You can fine-tune everything with the sliders afterwards. Use pounds in today's money.",'ob-sample':'Show an example','ob-go':'See my results',
+ 'ob-title':'A few quick questions','ob-intro':"About a minute. You can fine-tune everything with the sliders afterwards. Use pounds in today's money.",'ob-sample':'Show an example','ob-close':'Close','ob-go':'See my results',
  'yes':'Yes','no':'No','yes2':'Yes','no2':'No',
  'sec-profile':'About you','sec-timeline':'Timeline','sec-assets':'UK assets','sec-saving':'Monthly saving (while working)','sec-abroad':'Assets abroad','sec-income':'Work & NI','sec-property':'UK property','sec-spending':'Living costs','sec-spouse':'Partner','sec-children':'Children','sec-parents':"Parents' care",'sec-owncare':'Own care in old age','excluded':'Not included','none':'None','sec-returns':'Returns & crashes',
  'crash-label':'Market crash','crash-none':'None','crash-30pre':'−30% 5 yrs before stopping','crash-30ret':'−30% the year you stop','crash-40pre':'−40% 5 yrs before stopping',
@@ -719,7 +724,7 @@ const T={zh:{
  'dock-settings':(p)=>`Full-time to ${p.semiAge} · Stop ${p.stopAge}${p.move?` · Move ${p.retireAge}`:''} · Pension ${p.sippAge}`,
  'dock-liq':a=>a?`Liquid gone at ${a}`:'Liquid lasts past 99','dock-nw':a=>a?`net worth zero at ${a}`:'net worth stays positive',
  'axis-flow':'Annual','axis-assets':'Assets','net-bal':'Net balance','funded':'Funded from liquid assets','unfunded':'Unfunded (borrowed)','acc-debt':'Accumulated debt','total':'Total',
- 'q-age':'How old are you?','q-spouse':'Do you have a partner or spouse?','q-spouse-sub':'They get their own State Pension. If their savings are already in the numbers below, there is nothing else to add.','f-spAge':'Partner age','f-spNiNow':'Partner NI years in the UK so far','f-spSalMo':'Partner take-home pay per month (0 if already in yours)','q-pension':'What do you have saved?','f-sipp':'Pensions (SIPP + workplace)','f-cash':'Cash savings (incl. Cash ISA)','f-isa':'Stocks & Shares ISA and investments','q-tw':'Do you have assets outside the UK?','q-tw-sub':'For example savings, shares, a home or an MPF in Taiwan or Hong Kong. Enter in pounds.','f-twCash':'Savings','f-tw':'Investments (shares, funds)','f-twProp':'Property value','f-twRentMo':'Monthly rent from it (0 if not let)','f-osPen':'Pension pot (MPF, Taiwan labour pension)',
+ 'q-age':'How old are you?','q-spouse':'Do you have a partner or spouse?','q-spouse-sub':'They get their own State Pension. If their savings are already in the numbers below, there is nothing else to add.','f-spAge':'Partner age','f-spNiNow':'Partner NI years in the UK so far','f-spSalMo':'Partner take-home pay per month (0 if already in yours)','q-pension':'What do you have saved?','f-sipp':'Pensions (SIPP + workplace)','f-cash':'Cash savings (incl. Cash ISA)','f-isa':'Stocks & Shares ISA','q-tw':'Do you have assets outside the UK?','q-tw-sub':'For example savings, shares, a home or an MPF in Taiwan or Hong Kong. Enter in pounds.','f-twCash':'Savings','f-tw':'Investments (shares, funds)','f-twProp':'Property value','f-twRentMo':'Monthly rent from it (0 if not let)','f-osPen':'Pension pot (MPF, Taiwan labour pension)',
  'q-prop':'Do you own UK property?','f-propVal':'Market value','f-mortBal':'Mortgage left','f-mortPayMo':'Monthly mortgage payment','f-mortYears':'Years left to pay',
  'q-work':'Your work','f-salMo':'Monthly take-home pay','f-stopAge':'Age you plan to stop working completely','f-niNow':'Years worked in the UK (paying NI) so far',
  'q-move':'Where will you live in retirement?','f-retireAge':'At what age','f-expTW':'Monthly living costs there (excl. rent; a reference is filled in)','f-rentTW':'Monthly rent there (0 if you will live in your own or family home)',
@@ -1297,6 +1302,7 @@ function rebuild(d,p){
 function applyStatic(){
   document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
   document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[LANG][el.dataset.i18n];if(typeof v==='string')el.innerHTML=sub(v);});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const v=T[LANG][el.dataset.i18nAria];if(typeof v==='string')el.setAttribute('aria-label',v);});
   const lc=LANG==='en'?'en':P.terms;
   document.getElementById('lang-cur').textContent=lc==='en'?'EN':lc==='hk'?'港':'台';
   document.querySelectorAll('#lang-menu [data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===lc));
@@ -1431,9 +1437,11 @@ function solveRate(B,Pm,n){
   for(let k=0;k<60;k++){const m=(lo+hi)/2; if(f(m)>0) hi=m; else lo=m;}
   return Math.round(lo*12*100*100)/100;
 }
+let OB0={};
 function openOnboarding(init){
   applyStatic();
   OBV=init||{...P,mortPayMo:Math.round(mortPay(P)),mortYears:Math.max(0,P.mortEnd-P.age),...(IS_SAMPLE?{hasSpouse:null,hasTw:null,hasProp:null}:{})};
+  OB0={...OBV,fromSample:IS_SAMPLE};
   const body=document.getElementById('ob-body');
   body.innerHTML=OB.map((s,i)=>`<div class="ob-q"><div class="q"><b>${i+1}</b>${t(s.q)}</div>`+(s.sub?`<div class="hint">${t(s.sub)}</div>`:'')
     +(s.dest?`<div class="yn dest">${DEST_KEYS.map(k=>`<button type="button" data-dest="${k}">${DESTS[k][LANG]}</button>`).join('')}</div>`:'')
@@ -1447,6 +1455,7 @@ function openOnboarding(init){
     body.querySelectorAll('[data-dest]').forEach(b=>b.classList.toggle('on',b.dataset.dest===OBV.dest));
     body.querySelector('[data-dep-dest]').hidden=OBV.dest==='uk';
   };
+  { const gi=P.gia||0, isaIn=body.querySelector('[data-ob="isa"]'); if(gi>0&&isaIn&&!IS_SAMPLE){ const nt=document.createElement('div'); nt.className='ob-isa-note'; nt.textContent=LANG==='zh'?`其他投資帳戶（非 ISA）£${gi.toLocaleString()} 另外計算，可在「英國資產」修改`:`Other investments (outside an ISA) of £${gi.toLocaleString()} are counted separately; edit them under UK assets`; isaIn.closest('.ob-f').after(nt);} }
   syncYN();
   body.onchange=e=>{const i=e.target.closest('[data-ob]');if(i){const v=parseNum(i.value);if(v!=='')i.value=fmtNum(v);}};
   body.onclick=e=>{const db=e.target.closest('[data-dest]');if(db){OBV.dest=db.dataset.dest;const ex=body.querySelector('[data-ob="expTW"]');if(DESTS[OBV.dest].cost)ex.value=DESTS[OBV.dest].cost;syncYN();return;}
@@ -1466,21 +1475,23 @@ document.getElementById('ob-form').addEventListener('submit',e=>{
   n.semiAge=Math.min(n.semiAge,n.stopAge); if(n.semiAge<n.age) n.semiAge=n.stopAge;
   if(n.retireAge<n.age) n.retireAge=Math.max(n.age,n.stopAge);
   // mortgage: derive the rate and payoff age from balance, monthly payment and years left
-  if(n.hasProp&&n.mortBal>0&&n.mortPayMo>0){
+  const chg=(...ks)=>OB0.fromSample||ks.some(k=>n[k]!==OB0[k]);
+  if(n.hasProp&&n.mortBal>0&&n.mortPayMo>0&&chg('hasProp','mortBal','mortPayMo','mortYears','age')){
     let yrs=n.mortYears>0?n.mortYears:25, r=solveRate(n.mortBal,n.mortPayMo,yrs*12);
     if(r===0&&n.mortPayMo*yrs*12<n.mortBal) yrs=Math.ceil(n.mortBal/n.mortPayMo/12); // payment can't clear it in time: stretch the term
     n.mortRate=Math.min(10,r??n.mortRate); n.mortEnd=Math.min(95,n.age+yrs);
   }
   delete n.mortPayMo; delete n.mortYears;
   if(n.mortEnd<=n.age) n.mortEnd=Math.min(95,n.age+25);
-  if(n.terms==='hk'&&n.osPen>0&&n.osPenAge===60) n.osPenAge=65;
-  if(n.hasSpouse) n.spStopAge=Math.max(n.spAge,n.stopAge+(n.spAge-n.age));
-  n.parentsN=0; n.useParents=false; // not asked up front; switch it on in the section header
-  n.useKids=n.kids>0; n.useOwnCare=true;
+  if(n.terms==='hk'&&n.osPen>0&&n.osPenAge===60&&chg('osPen')) n.osPenAge=65;
+  if(n.hasSpouse&&chg('hasSpouse','spAge','age','stopAge')) n.spStopAge=Math.max(n.spAge,n.stopAge+(n.spAge-n.age));
+  if(OB0.fromSample){ n.parentsN=0; n.useParents=false; n.useOwnCare=true; } // not asked up front; switch it on in the section header
+  if(chg('kids')) n.useKids=n.kids>0;
   P=n; IS_SAMPLE=false; normalize(); closeOnboarding(); renderControls(); update();
 });
 document.getElementById('ob-sample').addEventListener('click',()=>{track('calc_view_example');const tm=P.terms;P={...SAMPLE,terms:tm,dest:destFor(tm),move:destFor(tm)!=='uk',expTW:SAMPLE.expTW};IS_SAMPLE=true;closeOnboarding();renderControls();update();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ob').hidden&&!IS_SAMPLE)closeOnboarding();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('ob').hidden)closeOnboarding();});
+document.getElementById('ob-close').addEventListener('click',()=>closeOnboarding());
 
 // ───────────────────────── Header actions ─────────────────────────
 document.getElementById('btn-setup').addEventListener('click',()=>openOnboarding());
