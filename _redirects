@@ -10,3 +10,16 @@
 # /zh only holds the Chinese blog for now; point it at the blog index until there is a Chinese homepage.
 /zh    /zh/insights  302
 /zh/   /zh/insights  302
+
+# Other URLs people guess or type, so they land somewhere useful instead of the 404 page.
+/blog                /insights              301
+/blog/               /insights              301
+/services            /#services             302
+/services/           /#services             302
+/en                  /                      302
+/en/                 /                      302
+/demos               /professionals#demos   302
+/demos/              /professionals#demos   302
+# Until there is a Chinese professionals page
+/zh/professionals    /professionals         302
+/zh/professionals/   /professionals         302
