@@ -512,6 +512,9 @@ const PROP_RATE_UP=0.04, PROP_RATE_FROM=2027;
 // Salary is entered after tax, so it never enters the sums below. Rent earned alongside it is taxed at the salary's
 // top rate instead (the Personal Allowance is already used): take-home at the higher-rate and additional-rate thresholds, 2026/27.
 const SAL_NET_HIGHER_FROM=39700, SAL_NET_ADD_FROM=78100;
+// Investments outside an ISA (GIA): dividend tax as a small yearly drag; capital gains tax when sold
+const ISA_ALLOWANCE=20000;   // per person per tax year (not indexed)
+const CGT_ALLOWANCE=3000, CGT_BASIC=0.18, CGT_HIGHER=0.24, GIA_TAX_DRAG=0.005;
 const DEBT_REPAY_YRS=5;      // borrowing is paid back from the pension within this many years …
 // … drawing each year up to the £100k taper point (no 45% band, no lost Personal Allowance) rather than in one taxable lump
 const paFor=(x,f)=>{let pa=PA*f; if(x>PA_TAPER_FROM*f) pa=Math.max(0,pa-(x-PA_TAPER_FROM*f)/2); return pa;};
@@ -547,7 +550,7 @@ const destFor=t=>t==='hk'?'uk':'tw';
 const SAMPLE={
   niExtra:0,
   age:40, semiAge:50, stopAge:60, dest:destFor(TERMS_DEFAULT), move:destFor(TERMS_DEFAULT)!=='uk', retireAge:50, sippAge:57,
-  sipp:80000, cash:20000, isa:25000, contrib:0,   // example household ≈ ONS median wealth for ages 35–44 (£210k), a little above
+  sipp:80000, cash:20000, isa:25000, gia:0, contrib:0,   // example household ≈ ONS median wealth for ages 35–44 (£210k), a little above
   spUprated:false,
   terms:TERMS_DEFAULT,
   osPen:0, osPenAge:60, osPenGr:4, osAnnMo:0, osAnnAge:65,
@@ -585,7 +588,7 @@ const T={zh:{
  'more-mc-s':'了解模擬方式',
  'more-foot-s':'免責聲明、隱私與資料來源',
  'privacy-title':'隱私',
- 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ ISA／投資 → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。停止工作、退休金可以領之後，預設每年先從退休金提領到 20% 稅級用完（應稅收入約 £50,270，配偶各自計算），再用其他的錢；多提的轉進 ISA／投資。這樣能用掉每年的低稅率，避免晚年大筆提領被課 40% 以上。可在「報酬率與崩盤」裡關掉。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，算進淨資產、不會賣掉；有出租的話，租金算進收入並以英國房產稅率計稅，搬進去自住後就停止。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
+ 'note-nw-more':'<ul><li><b>提領順序</b>現金存款（英國、海外）→ 其他投資（非 ISA，賣出獲利要繳資本利得稅）→ ISA → 海外投資 → 海外退休金帳戶（可提領後）→ 英國退休金（到可提領年齡才能動用，並扣所得稅）。停止工作、退休金可以領之後，預設每年先從退休金提領到 20% 稅級用完（應稅收入約 £50,270，配偶各自計算），再用其他的錢；多提的轉進 ISA／投資。這樣能用掉每年的低稅率，避免晚年大筆提領被課 40% 以上。可在「報酬率與崩盤」裡關掉。</li><li><b>借貸</b>資產全部用完仍不足的部分記為負債，年息 6%。退休金能提領後，最多分 5 年從退休金還清；每年提領盡量讓應稅收入不超過 £100,000，避免 45% 稅率和失去個人免稅額，而不是一次提一大筆。</li><li><b>房產</b>英國房產每年增值 3%，賣房時扣 2% 費用。海外房產依你設定的漲幅計算，算進淨資產、不會賣掉；有出租的話，租金算進收入並以英國房產稅率計稅，搬進去自住後就停止。</li><li><b>所得稅</b>英國稅率 20%／40%／45%，含個人免稅額遞減；稅級門檻凍結到 2031 年，之後隨通膨調整。退休金每次提領 25% 免稅，一生上限 £268,275；分租收入每年 £7,500 以內免稅。2027 年 4 月起，租金收入改用房產稅率 24%／44%／49%（2025、2026 年預算案），房貸利息抵減也跟著變成 24%。稅率近兩年已調整兩次，未來仍可能再變（政策風險），模型只反映目前公布的稅率。薪資和半退休收入請輸入稅後金額。</li><li><b>移居後的稅</b>仍以英國稅計算，比較保守；依租稅協定，實際上可能改由居住地課稅。</li><li><b>配偶</b>配偶有自己的國家退休金（依他的 NI 年資和年齡）、自己的個人免稅額；配偶的退休金到他的可提領年齡才動用，排在你的英國退休金之後。老年照護依兩人的年齡各自開始。</li><li><b>國家退休金</b>需滿 10 年 NI，依年資比例計算，隨通膨調整。但住在台灣、香港、馬來西亞、日本等不在 GOV.UK 調漲名單上的國家，金額會凍結在開始領取或移居那年，之後不再調漲；住在西班牙、葡萄牙等歐洲經濟區國家則照常調漲。</li><li><b>海外退休金</b>強積金、勞退等帳戶到可提領年齡才動用；勞保等年金按月計入收入、隨通膨調整。這兩項都不計稅。</li><li><b>匯率</b>海外資產以英鎊輸入，匯率變動的風險沒有算進去。</li><li><b>海外生活費</b>以英鎊計算，隨英國通膨成長：長期來看，匯率會抵銷兩地的通膨差（購買力平價）。父母照護費也一樣。</li></ul>',
  'note-mc-more':'<ul><li><b>波動幅度</b>股票每年約 ±14%，債券約 ±5%；停止工作後依你設定的股債比例混合；海外資產和英國市場部分連動；現金不受影響。</li><li><b>報酬率</b>你設定的報酬率視為長期平均，所以中位數會接近固定報酬的結果。</li><li><b>怎麼看圖</b>陰影是第 10 到第 90 百分位，實線是中位數，虛線是固定報酬。</li><li><b>機率</b>「到 X 歲」是 400 種走勢中，一路不需要借貸、全靠流動資產付生活費的比例。</li></ul><p><a href="/retirement/monte-carlo">完整說明：成功機率怎麼看、要多少才夠 →</a></p>',
  'disc-short':'僅供教育與試算參考，不保證計算正確，也不構成財務建議。所有計算都在你的瀏覽器裡進行，數字不會上傳。',
  'pa-title':'假設摘要','src-title':'資料來源','credit-by':'設計：',
@@ -612,8 +615,8 @@ const T={zh:{
  'crash-note':d=>`衝擊情境：退休金、ISA／投資與{D}資產在指定年份同時下跌 ${Math.round(d*100)}%。`,
  'leg-income':'經常性收入','leg-expense':'支出','leg-liq':'流動資產','leg-nw':'淨資產（含房產）',
  'leg-uk':'英國生活費','leg-tw':'{D}生活費','leg-house':'房貸＋管理費','leg-edu':'子女教育','leg-par':'父母照護','leg-self':'自己／配偶照護','leg-capex':'房屋維修','leg-tax':'所得稅',
- 'leg-sal':'薪資／兼職','leg-rent':'租金收入','leg-osrent':'海外房產租金','leg-sipp':'退休金提領','leg-isa':'ISA／投資提領','leg-twd':'海外投資提領','leg-sp':'國家退休金',
- 'leg-sippA':'退休金（SIPP）','leg-isaA':'ISA／投資','leg-cashA':'現金存款','leg-cash':'動用現金存款','leg-prop':'房產淨值','leg-twA':'海外投資','leg-twCashA':'海外存款','leg-twPropA':'海外房產','leg-twcd':'動用海外存款','leg-osd':'海外退休金帳戶提領','leg-osann':'海外退休年金','leg-osPenA':'海外退休金帳戶','leg-spsal':'配偶收入','leg-spsp':'配偶國家退休金','leg-spsipp':'配偶退休金提領','leg-spsippA':'配偶退休金','leg-debt':'負債（借貸補缺口）',
+ 'leg-sal':'薪資／兼職','leg-rent':'租金收入','leg-osrent':'海外房產租金','leg-sipp':'退休金提領','leg-isa':'ISA 提領','leg-gia':'其他投資提領','leg-twd':'海外投資提領','leg-sp':'國家退休金',
+ 'leg-sippA':'退休金（SIPP）','leg-isaA':'ISA','leg-giaA':'其他投資（非 ISA）','leg-cashA':'現金存款','leg-cash':'動用現金存款','leg-prop':'房產淨值','leg-twA':'海外投資','leg-twCashA':'海外存款','leg-twPropA':'海外房產','leg-twcd':'動用海外存款','leg-osd':'海外退休金帳戶提領','leg-osann':'海外退休年金','leg-osPenA':'海外退休金帳戶','leg-spsal':'配偶收入','leg-spsp':'配偶國家退休金','leg-spsipp':'配偶退休金提領','leg-spsippA':'配偶退休金','leg-debt':'負債（借貸補缺口）',
  'stat-now':'現在','stat-stop':'停止工作時','stat-move':'移居{D}時','stat-sipp':'退休金可提領時','stat-spa':'國家退休金開始',
  'liquid':'流動資產','incl-locked':(v)=>`其中退休金 ${v} 尚未能提領`,'networth':'淨資產',
  'work-full':'全職','work-consult':m=>`半退休 £${m}/月`,'work-none':'不工作','loc-uk':'英國','loc-tw':'{D}','loc-mixed':'英國→{D}','phase-key':'圖表頂部色條：藍＝住英國，金＝住{D}',
@@ -661,7 +664,7 @@ const T={zh:{
  'more-mc-s':'How the simulation works',
  'more-foot-s':'Disclaimer, privacy and sources',
  'privacy-title':'Privacy',
- 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off). Once you have stopped work and can draw your pension, by default the pension is drawn first each year up to the top of the 20% band (taxable income about £50,270, each partner separately); anything not needed moves into ISA / investments. This uses each year’s low tax rates instead of large higher-rate withdrawals later. You can turn it off under Returns and crashes.</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list (Taiwan, Hong Kong, Malaysia, Japan and others), it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
+ 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → other investments (outside an ISA, capital gains tax on profits) → ISA → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off). Once you have stopped work and can draw your pension, by default the pension is drawn first each year up to the top of the 20% band (taxable income about £50,270, each partner separately); anything not needed moves into ISA / investments. This uses each year’s low tax rates instead of large higher-rate withdrawals later. You can turn it off under Returns and crashes.</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list (Taiwan, Hong Kong, Malaysia, Japan and others), it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
  'note-mc-more':'<ul><li><b>How much it moves</b>Shares about ±14% a year, bonds about ±5%; after you stop work they mix in the share you set; overseas assets partly move with the UK market; cash does not move.</li><li><b>Returns</b>The rates you set are treated as long-run averages, so the median lands close to the fixed-return result.</li><li><b>Reading the chart</b>Shading is the 10th–90th percentile, the solid line the median, the dashed line fixed returns.</li><li><b>The percentages</b>“To age X” is the share of 400 paths where living costs are paid from liquid assets all the way, without borrowing.</li></ul><p><a href="/retirement/monte-carlo">Full explanation (in Chinese): reading the success rate →</a></p>',
  'disc-short':'For education and illustration only. No guarantee of accuracy, and not financial advice. Everything runs in your browser; your numbers are never uploaded.',
  'pa-title':'Assumptions','src-title':'Sources','credit-by':'Designed by ',
@@ -688,8 +691,8 @@ const T={zh:{
  'crash-note':d=>`Crash scenario: pension, ISA/investments and assets {inD} all drop ${Math.round(d*100)}% in that year.`,
  'leg-income':'Recurring income','leg-expense':'Spending','leg-liq':'Liquid assets','leg-nw':'Net worth (incl. property)',
  'leg-uk':'UK living','leg-tw':'Living {inD}','leg-house':'Mortgage + service charge','leg-edu':'Children','leg-par':"Parents' care",'leg-self':'Own / spouse care','leg-capex':'Repairs','leg-tax':'Income tax',
- 'leg-sal':'Salary / part-time','leg-rent':'Rent received','leg-osrent':'Rent from abroad','leg-sipp':'Pension drawdown','leg-isa':'ISA / investments drawn','leg-twd':'Investments abroad drawn','leg-sp':'State Pension',
- 'leg-sippA':'Pension (SIPP)','leg-isaA':'ISA / investments','leg-cashA':'Cash savings','leg-cash':'Cash savings drawn','leg-prop':'Property equity','leg-twA':'Investments abroad','leg-twCashA':'Savings abroad','leg-twPropA':'Property abroad','leg-twcd':'Savings abroad drawn','leg-osd':'Pension pot abroad drawn','leg-osann':'Pension income abroad','leg-osPenA':'Pension pot abroad','leg-spsal':"Partner's pay",'leg-spsp':"Partner's State Pension",'leg-spsipp':"Partner's pension drawn",'leg-spsippA':"Partner's pension",'leg-debt':'Debt (unfunded gap)',
+ 'leg-sal':'Salary / part-time','leg-rent':'Rent received','leg-osrent':'Rent from abroad','leg-sipp':'Pension drawdown','leg-isa':'ISA drawn','leg-gia':'Other investments drawn','leg-twd':'Investments abroad drawn','leg-sp':'State Pension',
+ 'leg-sippA':'Pension (SIPP)','leg-isaA':'ISA','leg-giaA':'Other investments','leg-cashA':'Cash savings','leg-cash':'Cash savings drawn','leg-prop':'Property equity','leg-twA':'Investments abroad','leg-twCashA':'Savings abroad','leg-twPropA':'Property abroad','leg-twcd':'Savings abroad drawn','leg-osd':'Pension pot abroad drawn','leg-osann':'Pension income abroad','leg-osPenA':'Pension pot abroad','leg-spsal':"Partner's pay",'leg-spsp':"Partner's State Pension",'leg-spsipp':"Partner's pension drawn",'leg-spsippA':"Partner's pension",'leg-debt':'Debt (unfunded gap)',
  'stat-now':'Today','stat-stop':'When you stop work','stat-move':'When you move','stat-sipp':'Pension access','stat-spa':'State Pension starts',
  'liquid':'liquid','incl-locked':(v)=>`incl. ${v} pension not yet accessible`,'networth':'Net worth',
  'work-full':'Full-time','work-consult':m=>`Semi-retired £${m}/mo`,'work-none':'Not working','loc-uk':'UK','loc-tw':'{D}','loc-mixed':'UK→{D}','phase-key':'Top strip: blue = living in UK, gold = living {inD}',
@@ -730,7 +733,7 @@ const SECS=[
  {id:'profile',open:true,sum:()=>`${P.age}${t('age-u')}`},
  {id:'spouse',sw:'hasSpouse',sum:()=>P.hasSpouse?(LANG==='zh'?`${P.spAge} 歲・NI ${spNiProj(P)} 年`:`${P.spAge} · NI ${spNiProj(P)} yrs`):t('excluded')},
  {id:'timeline',open:true,sum:()=>LANG==='zh'?`${P.stopAge} 歲退休${P.move?`・${P.retireAge} 歲移居`:''}`:`Stop ${P.stopAge}${P.move?` · move ${P.retireAge}`:''}`},
- {id:'assets',open:true,sum:()=>fmt(P.sipp+P.cash+P.isa)},
+ {id:'assets',open:true,sum:()=>fmt(P.sipp+P.cash+P.isa+(P.gia||0))},
  {id:'saving',sum:()=>{const m=monthlySave();return (m>=0?'+':'−')+'£'+Math.abs(m).toLocaleString()+t('mo');}},
  {id:'abroad',sw:'hasTw',sum:()=>P.hasTw?fmt(P.twCash+P.tw+P.twProp+P.osPen):t('excluded')},
  {id:'income',sum:()=>`£${P.salMo.toLocaleString()}${t('mo')}・NI ${niProj(P)}${LANG==='zh'?' 年':' yrs'}`},
@@ -754,7 +757,8 @@ const DEF=[
  {k:'sippAge',sec:'timeline',min:55,max:68,step:1,u:'age',l:L('退休金可提領年齡','Pension access age'),hint:()=>LANG==='zh'?'2028 年 4 月起最低 57 歲':'Minimum 57 from April 2028',help:L('SIPP 和職場退休金最早能提領的年齡。目前是 55 歲，2028 年 4 月起提高到 57 歲。國家退休金是另一筆錢，見 NI 年資。','The earliest age you can draw a SIPP or workplace pension: 55 now, rising to 57 in April 2028. The State Pension is separate (see NI years).')},
  {k:'sipp',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('退休金（SIPP＋職場退休金）','Pensions (SIPP + workplace)'),help:L('SIPP、公司的 DC 退休金帳戶等，可以自己投資、到一定年齡才能提領的錢。每次提領的 25% 免稅（一生上限 £268,275），其餘算所得。確定給付（DB）退休金不在此列。','Money in a SIPP or workplace defined-contribution pension: invested, and locked until pension age. 25% of each withdrawal is tax-free (lifetime cap £268,275); the rest is taxed as income. Defined-benefit pensions are not covered here.')},
  {k:'cash',sec:'assets',min:0,max:1000000,step:1000,u:'£',l:L('現金存款（含 Cash ISA、定存）','Cash savings (incl. Cash ISA, fixed-term)'),help:L('銀行存款、Cash ISA、定存、Premium Bonds 等不會跟著股市漲跌的錢。缺錢時最先動用，用存款利率計算，不受崩盤影響。','Bank accounts, Cash ISAs, fixed-term deposits, Premium Bonds: money that does not move with the stock market. Used first when there is a shortfall; grows at the savings rate and is not hit by crashes.')},
- {k:'isa',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('ISA 與投資帳戶（股票、基金）','Stocks & Shares ISA and investments'),help:L('Stocks & Shares ISA、一般投資帳戶裡的股票和基金，隨時可以賣出。會跟著股市漲跌。現金用完後才動用；工作期間每年的結餘也會投入這裡。','Shares and funds in a Stocks & Shares ISA or general investment account. Sellable any time, but they move with the market. Drawn after cash runs out; any yearly surplus while working is invested here.')},
+ {k:'isa',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('股票投資 ISA','Stocks & Shares ISA'),help:L('Stocks & Shares ISA 裡的股票和基金，隨時可以賣出，獲利和提領都免稅，但會跟著股市漲跌。工作期間每年的結餘會先存進這裡（每人每年上限 £20,000），超過的放進「其他投資帳戶」。','Shares and funds in a Stocks & Shares ISA: sellable any time, tax-free on gains and withdrawals, but they move with the market. Yearly surplus while working goes here first (up to £20,000 per person a year); anything above that goes into other investments.')},
+ {k:'gia',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('其他投資帳戶（非 ISA）','Other investments (outside an ISA)'),help:L('例如 GIA、券商的一般帳戶。和 ISA 一樣跟著股市漲跌，但股息和賣出獲利超過免稅額要繳稅：模型每年扣約 0.5% 當作股息稅，賣出時對獲利課資本利得稅（18%／24%，每年 £3,000 免稅）。缺錢時比 ISA 先動用，讓 ISA 免稅最久。','For example a General Investment Account (GIA). Moves with the market like an ISA, but dividends and gains above the allowances are taxed: the model takes about 0.5% a year for dividend tax and charges capital gains tax when sold (18% / 24%, £3,000 a year tax-free). Used before the ISA, so the ISA stays tax-free longest.')},
  {k:'contrib',sec:'saving',min:0,max:5000,step:50,u:'£',l:L('每月退休金提撥（從薪資扣除，含雇主）','Monthly pension contributions (from pay, incl. employer)'),help:L('每月放進退休金的總額，包括你自己、雇主和稅務減免。只在全職期間計算。','Everything paid into your pension each month by you, your employer and tax relief. Counted only while full-time.')},
  {k:'saveCash',sec:'saving',min:0,max:100,step:10,u:'%',l:L('結餘放現金的比例','Share of the surplus kept in cash'),
   hint:()=>{const m=monthlySave();return LANG==='zh'?(m>0?`收入扣掉生活費、房貸和稅後，每月約 £${m.toLocaleString()} 會自動存起來：${100-P.saveCash}% 投資（ISA）、${P.saveCash}% 現金`:`目前每月入不敷出（約 £${Math.abs(m).toLocaleString()}），沒有結餘可以存`):(m>0?`After living costs, mortgage and tax, about £${m.toLocaleString()} a month is saved automatically: ${100-P.saveCash}% invested (ISA), ${P.saveCash}% cash`:`Spending is above income by about £${Math.abs(m).toLocaleString()} a month, so nothing is left to save`);},
@@ -845,7 +849,7 @@ function mortPay(p){
   return i===0?p.mortBal/n:p.mortBal*i/(1-Math.pow(1+i,-n));
 }
 function simulate(p,crash,z){
-  let sipp=p.sipp, cs=p.cash, ns=p.isa, tw=p.hasTw?p.tw:0, tc=p.hasTw?p.twCash:0, tp=p.hasTw?p.twProp:0, op=p.hasTw?p.osPen:0, debt=0, repStart=null;
+  let sipp=p.sipp, cs=p.cash, ns=p.isa, tw=p.hasTw?p.tw:0, tc=p.hasTw?p.twCash:0, tp=p.hasTw?p.twProp:0, op=p.hasTw?p.osPen:0, debt=0, repStart=null, ga=p.gia||0, gaBase=p.gia||0;
   let owned=p.hasProp, propVal=owned?p.propVal:0, mortBal=owned?p.mortBal:0;
   const pay=mortPay(p), iMo=p.mortRate/100/12;
   const moveAge=p.move?p.retireAge:Infinity, spa=spaFor(p.age), spYr=spToday(niTotal(p));
@@ -855,15 +859,19 @@ function simulate(p,crash,z){
   let iUK=1,iTW=1, crashAge=null;
   if(crash&&crash.when==='pre5') crashAge=p.stopAge-5;
   if(crash&&crash.when==='retire') crashAge=p.stopAge;
-  const keys=['income','incReg','expTotal','expBase','expHouse','expChild','expParents','expSelf','capex','tax','unmet','debt','liqA','nw','sippA','nsA','propA','twA','twCashA','twPropA','incSal','incRent','incOsRent','incSipp','incNsDraw','incTwDraw','incSP','expNI','cashA','incCashDraw','incTwCashDraw','osPenA','incOsPenDraw','incOsAnn','spSippA','incSpSipp','incSpSal','incSpSP'];
+  const keys=['income','incReg','expTotal','expBase','expHouse','expChild','expParents','expSelf','capex','tax','unmet','debt','liqA','nw','sippA','nsA','propA','twA','twCashA','twPropA','incSal','incRent','incOsRent','incSipp','incNsDraw','incTwDraw','incSP','expNI','cashA','incCashDraw','incTwCashDraw','osPenA','incOsPenDraw','incOsAnn','spSippA','incSpSipp','incSpSal','incSpSP','giaA','incGaDraw'];
   const o={}; keys.forEach(k=>o[k]=[]);
   for(let age=p.age;age<=END_AGE;age++){
     const i=age-p.age;
+    // New money goes into the ISA up to the yearly allowance (each partner has one); the rest into other investments.
+    // No new ISA money once living abroad.
+    let isaRoom=(p.move&&age>=moveAge)?0:ISA_ALLOWANCE*(p.hasSpouse?2:1);
+    const invest=v=>{ if(v<=0) return; const a=Math.min(v,isaRoom); isaRoom-=a; ns+=a; ga+=v-a; gaBase+=v-a; };
     if(i>0){tp*=1+p.twPropGr/100;iUK*=1+INFL_UK;iTW*=1+INFL_UK;propVal*=1+PROP_GROWTH;}
     // Sell the home in the year of the move (main residence → no CGT)
     if(owned&&p.move&&p.afterMove==='sell'&&age===moveAge){
       const net=propVal*(1-SELL_COST)-mortBal;
-      if(net>=0) ns+=net; else debt+=-net;
+      if(net>=0) invest(net); else debt+=-net;
       owned=false;propVal=0;mortBal=0;
     }
     // Mortgage: 12 monthly payments
@@ -874,7 +882,7 @@ function simulate(p,crash,z){
         mortBal-=prin; mortPaid+=int+prin; mortInt+=int;
       }
     }
-    if(crash&&crash.depth>0&&age===crashAge){const cd=crash.depth*(age<p.stopAge?1:p.retEq/100);ss*=1-cd;op*=1-cd;sipp*=1-cd;ns*=1-cd;tw*=1-cd;}
+    if(crash&&crash.depth>0&&age===crashAge){const cd=crash.depth*(age<p.stopAge?1:p.retEq/100);ss*=1-cd;op*=1-cd;sipp*=1-cd;ns*=1-cd;ga*=1-cd;tw*=1-cd;}
     const inTW=age>=moveAge, working=age<p.stopAge, fullTime=working&&age<p.semiAge;
     const payF=Math.pow(1+(p.payGr??0)/100,i); // pay and contributions rise by the pay-rise rate (nominal)
     const iSal=(fullTime?p.salMo*12:working?p.consultMo*12:0)*payF;
@@ -921,9 +929,12 @@ function simulate(p,crash,z){
     const tfPartS=sd=>Math.min(sd*SIPP_TAX_FREE,Math.max(0,LSA-lsaUsedS));
     const salBand=iSal<=0?0:iSal<SAL_NET_HIGHER_FROM*fT?INC_TAX_BASIC:iSal<SAL_NET_ADD_FROM*fT?0.40:0.45;
     const taxFor=(sd,sds=0)=>Math.max(0,(salBand?incomeTax(sd-tfPart(sd)+iSP,fT)+propInc*(salBand+propUp):taxP(sd-tfPart(sd)+propInc+iSP))-mortCredit)+(p.hasSpouse?incomeTax(sds-tfPartS(sds)+iSpSP,fT):0);
+    // capital gains tax on investments sold outside an ISA (higher rate once other taxable income passes the basic-rate band)
+    const gainFrac=ga>0?Math.max(0,1-gaBase/ga):0;
+    const cgtFor=(dg,sd)=>{const g=Math.max(0,dg*gainFrac-CGT_ALLOWANCE*fT); if(!g) return 0; const hi=salBand>=0.4||(sd-tfPart(sd)+propInc+iSP)>(PA+BASIC_BAND)*fT; return g*(hi?CGT_HIGHER:CGT_BASIC);};
     const sippOpen=age>=p.sippAge, incReg=inc;
     const osOpen=age>=p.osPenAge, spOpen=p.hasSpouse&&sAge>=p.sippAge;
-    let dSS=0, tax=taxFor(0),dOP=0,dC=0,dTC=0,dNS=0,dTW=0,dS=0,unmet=0;
+    let dSS=0, tax=taxFor(0),dOP=0,dC=0,dTC=0,dGA=0,dNS=0,dTW=0,dS=0,unmet=0;
     // Low-tax pension draw: once working income has stopped, take the pension each year up to the top of the
     // basic-rate band (each person on their own allowance), before cash and ISA. Extra cash is saved.
     const fillTo=(PA+BASIC_BAND)*fT;
@@ -931,7 +942,7 @@ function simulate(p,crash,z){
     const vSS=(p.sippFill!==false&&spOpen&&iSpSal<=0&&ss>0)?Math.min(ss,Math.max(0,fillTo-iSpSP)/(lsaUsedS<LSA?1-SIPP_TAX_FREE:1)):0;
     const lowTax=vS>0||vSS>0;
     let surplus=inc-expTotal-tax;
-    if(surplus>=0&&!lowTax){const r=Math.min(debt,surplus);debt-=r;surplus-=r;const sc=surplus*p.saveCash/100;cs+=sc;ns+=surplus-sc;}
+    if(surplus>=0&&!lowTax){const r=Math.min(debt,surplus);debt-=r;surplus-=r;const sc=surplus*p.saveCash/100;cs+=sc;invest(surplus-sc);}
     const anyPen=sippOpen||spOpen;
     if(anyPen&&debt>0&&repStart===null) repStart=age;
     const repMin=anyPen&&debt>0?debt/Math.max(1,repStart+DEBT_REPAY_YRS-age):0;
@@ -939,25 +950,25 @@ function simulate(p,crash,z){
     if(surplus<0||repay>0||lowTax){
       let need0=0;
       for(let k=0;k<10;k++){ // gross up pension withdrawals for the tax they trigger
-        tax=taxFor(dS,dSS); need0=Math.max(0,expTotal+tax-inc);
+        tax=taxFor(dS,dSS)+cgtFor(dGA,dS); need0=Math.max(0,expTotal+tax-inc);
         if(repMin>0&&sippOpen){ // room left below the taper point, as cash after 25% tax-free and 40% tax
           const x=dS-tfPart(dS)+propInc+iSP, room=Math.max(0,PA_TAPER_FROM*fT-x)/(1-SIPP_TAX_FREE);
-          repay=Math.min(debt,Math.max(repMin,(dS-Math.max(0,need0-dC-dTC-dNS-dTW-dOP))+room*(1-(1-SIPP_TAX_FREE)*0.4)));
+          repay=Math.min(debt,Math.max(repMin,(dS-Math.max(0,need0-dC-dTC-dGA-dNS-dTW-dOP))+room*(1-(1-SIPP_TAX_FREE)*0.4)));
         }
         let need=need0+repay;
         const v1=Math.min(sipp,vS), v2=Math.min(ss,vSS); need-=v1+v2; const pos=()=>Math.max(0,need); // low-tax pension draw comes first
-        dC=Math.min(cs,pos());need-=dC; dTC=Math.min(tc,pos());need-=dTC; dNS=Math.min(ns,pos());need-=dNS; dTW=Math.min(tw,pos());need-=dTW; dOP=osOpen?Math.min(op,pos()):0;need-=dOP;
+        dC=Math.min(cs,pos());need-=dC; dTC=Math.min(tc,pos());need-=dTC; dGA=Math.min(ga,pos());need-=dGA; dNS=Math.min(ns,pos());need-=dNS; dTW=Math.min(tw,pos());need-=dTW; dOP=osOpen?Math.min(op,pos()):0;need-=dOP;
         const s2=sippOpen?Math.min(sipp-v1,pos()):0; need-=s2; dS=v1+s2; dSS=v2+(spOpen?Math.min(ss-v2,pos()):0);
       }
-      const paid=dC+dTC+dNS+dTW+dOP+dS+dSS;
+      const paid=dC+dTC+dGA+dNS+dTW+dOP+dS+dSS;
       if(lowTax){ // everything drawn, less spending and tax: repay debt, save the rest
         const net=inc+paid-expTotal-tax;
-        if(net>=0){ const rd=Math.min(debt,net); debt-=rd; const sv=net-rd, sc=sv*p.saveCash/100; cs+=sc; ns+=sv-sc; } else unmet=-net;
+        if(net>=0){ const rd=Math.min(debt,net); debt-=rd; const sv=net-rd, sc=sv*p.saveCash/100; cs+=sc; invest(sv-sc); } else unmet=-net;
       } else {
         unmet=Math.max(0,need0-paid);
         if(anyPen) debt-=Math.max(0,paid-need0);
       }
-      op-=dOP;cs-=dC;tc-=dTC;ns-=dNS;tw-=dTW;sipp-=dS; lsaUsed+=tfPart(dS); ss-=dSS; lsaUsedS+=tfPartS(dSS);
+      op-=dOP;cs-=dC;tc-=dTC;ns-=dNS; if(dGA>0){gaBase-=gaBase*dGA/ga; ga-=dGA;}tw-=dTW;sipp-=dS; lsaUsed+=tfPart(dS); ss-=dSS; lsaUsedS+=tfPartS(dSS);
       inc+=Math.min(paid,need0);
     }
     debt=debt*(1+DEBT_RATE)+unmet*(1+DEBT_RATE/2); // shortfall builds up during the year → half a year's interest
@@ -970,12 +981,12 @@ function simulate(p,crash,z){
     op=Math.max(0,op*(1+Math.max(-0.9,rO)));
     if(z){ const dr=vol*vol/2; rS+=vol*z.zs[i]+dr; rI+=vol*z.zs[i]+dr; rT+=vol*(0.6*z.zs[i]+0.8*z.zt[i])+dr; }
     cs=Math.max(0,cs*(1+p.cashGr/100)); tc=Math.max(0,tc*(1+p.twCashGr/100)); // cash: no market risk
-    sipp=Math.max(0,sipp*(1+Math.max(-0.9,rS))); ss=Math.max(0,ss*(1+Math.max(-0.9,rS))); tw=Math.max(0,tw*(1+Math.max(-0.9,rT))); ns=Math.max(0,ns*(1+Math.max(-0.9,rI)));
+    sipp=Math.max(0,sipp*(1+Math.max(-0.9,rS))); ss=Math.max(0,ss*(1+Math.max(-0.9,rS))); tw=Math.max(0,tw*(1+Math.max(-0.9,rT))); ns=Math.max(0,ns*(1+Math.max(-0.9,rI))); ga=Math.max(0,ga*(1+Math.max(-0.9,rI-GIA_TAX_DRAG)));
     const prop=owned?Math.max(0,propVal-mortBal):0;
     const push=(k,v)=>o[k].push(Math.round(v));
     push('income',inc);push('incReg',incReg);push('expTotal',expTotal);push('expBase',expBase);push('expHouse',expHouse);push('expChild',expChild);
     push('expParents',expParents);push('expSelf',expSelf);push('capex',capex);push('tax',tax);push('unmet',unmet);push('debt',debt);
-    push('liqA',sipp+ss+cs+tc+ns+tw+op);push('nw',Math.max(0,sipp+ss+cs+tc+ns+prop+tw+tp+op-debt));push('spSippA',ss);push('incSpSipp',dSS);push('incSpSal',iSpSal);push('incSpSP',iSpSP);push('osPenA',op);push('incOsPenDraw',dOP);push('incOsAnn',iOsAnn);push('twCashA',tc);push('twPropA',tp);push('incTwCashDraw',dTC);push('cashA',cs);push('incCashDraw',dC);push('sippA',sipp);push('nsA',ns);push('propA',prop);push('twA',tw);
+    push('liqA',sipp+ss+cs+tc+ns+ga+tw+op);push('nw',Math.max(0,sipp+ss+cs+tc+ns+ga+prop+tw+tp+op-debt));push('giaA',ga);push('incGaDraw',dGA);push('spSippA',ss);push('incSpSipp',dSS);push('incSpSal',iSpSal);push('incSpSP',iSpSP);push('osPenA',op);push('incOsPenDraw',dOP);push('incOsAnn',iOsAnn);push('twCashA',tc);push('twPropA',tp);push('incTwCashDraw',dTC);push('cashA',cs);push('incCashDraw',dC);push('sippA',sipp);push('nsA',ns);push('propA',prop);push('twA',tw);
     push('incSal',iSal);push('incRent',iRent+iRoom);push('incOsRent',iOsRent);push('incSipp',dS);push('incNsDraw',dNS);push('incTwDraw',dTW);push('incSP',iSP);push('expNI',expNI);
   }
   return o;
@@ -1257,9 +1268,9 @@ function rebuild(d,p){
   // income
   const inc=[
     ['rgba(52,211,153,.85)',t('leg-sal'),d.incSal],['rgba(110,200,160,.7)',t('leg-spsal'),d.incSpSal],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent],['rgba(98,106,190,.85)',t('leg-osrent'),d.incOsRent],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP],['rgba(160,160,156,.9)',t('leg-spsp'),d.incSpSP],
-    ['rgba(110,140,155,.9)',t('leg-cash'),d.incCashDraw],['rgba(150,170,180,.85)',t('leg-twcd'),d.incTwCashDraw],['rgba(167,139,250,.85)',t('leg-isa'),d.incNsDraw],['rgba(176,154,92,.85)',t('leg-twd'),d.incTwDraw],['rgba(196,160,120,.85)',t('leg-osd'),d.incOsPenDraw],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(216,196,142,.85)',t('leg-sipp'),d.incSipp],['rgba(190,170,120,.85)',t('leg-spsipp'),d.incSpSipp],
+    ['rgba(110,140,155,.9)',t('leg-cash'),d.incCashDraw],['rgba(150,170,180,.85)',t('leg-twcd'),d.incTwCashDraw],['rgba(52,211,153,.45)',t('leg-gia'),d.incGaDraw],['rgba(167,139,250,.85)',t('leg-isa'),d.incNsDraw],['rgba(176,154,92,.85)',t('leg-twd'),d.incTwDraw],['rgba(196,160,120,.85)',t('leg-osd'),d.incOsPenDraw],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(216,196,142,.85)',t('leg-sipp'),d.incSipp],['rgba(190,170,120,.85)',t('leg-spsipp'),d.incSpSipp],
   ];
-  const drawn=AGES.map((_,i)=>d.incSpSipp[i]+d.incCashDraw[i]+d.incTwCashDraw[i]+d.incNsDraw[i]+d.incTwDraw[i]+d.incOsPenDraw[i]+d.incSipp[i]);
+  const drawn=AGES.map((_,i)=>d.incSpSipp[i]+d.incCashDraw[i]+d.incTwCashDraw[i]+d.incGaDraw[i]+d.incNsDraw[i]+d.incTwDraw[i]+d.incOsPenDraw[i]+d.incSipp[i]);
   const incG=[['rgba(52,211,153,.85)',t('leg-sal'),d.incSal.map((v,i)=>v+d.incSpSal[i])],['rgba(139,147,240,.85)',t('leg-rent'),d.incRent.map((v,i)=>v+d.incOsRent[i])],['rgba(200,200,196,.9)',t('leg-sp'),d.incSP.map((v,i)=>v+d.incSpSP[i])],['rgba(225,215,170,.9)',t('leg-osann'),d.incOsAnn],['rgba(120,120,120,.75)',t('leg-drawn'),drawn]];
   const incS=(VIEW.inc==='group'?incG:inc).filter(x=>x[2].some(v=>v>0));
   legend('lg-inc',incS);
@@ -1269,11 +1280,11 @@ function rebuild(d,p){
 
   // assets
   const nw=[
-    ['rgba(216,196,142,.8)',t('leg-sippA'),d.sippA],['rgba(190,170,120,.8)',t('leg-spsippA'),d.spSippA],['rgba(110,140,155,.85)',t('leg-cashA'),d.cashA],['rgba(52,211,153,.8)',t('leg-isaA'),d.nsA],['rgba(139,147,240,.6)',t('leg-prop'),d.propA],
+    ['rgba(216,196,142,.8)',t('leg-sippA'),d.sippA],['rgba(190,170,120,.8)',t('leg-spsippA'),d.spSippA],['rgba(110,140,155,.85)',t('leg-cashA'),d.cashA],['rgba(52,211,153,.8)',t('leg-isaA'),d.nsA],['rgba(52,211,153,.4)',t('leg-giaA'),d.giaA],['rgba(139,147,240,.6)',t('leg-prop'),d.propA],
     ['rgba(150,170,180,.8)',t('leg-twCashA'),d.twCashA],['rgba(176,154,92,.8)',t('leg-twA'),d.twA],['rgba(140,110,90,.8)',t('leg-twPropA'),d.twPropA],['rgba(196,160,120,.8)',t('leg-osPenA'),d.osPenA],['rgba(248,113,113,.75)',t('leg-debt'),d.debt.map(v=>-v)],
   ].filter(x=>x[2].some(v=>v!==0));
   legend('lg-nw',nw);
-  const maxPos=Math.max(1,...AGES.map((_,i)=>d.spSippA[i]+d.osPenA[i]+d.sippA[i]+d.cashA[i]+d.twCashA[i]+d.nsA[i]+d.twA[i]+d.propA[i]+d.twPropA[i])),maxDebt=Math.max(0,...d.debt);
+  const maxPos=Math.max(1,...AGES.map((_,i)=>d.spSippA[i]+d.osPenA[i]+d.sippA[i]+d.cashA[i]+d.twCashA[i]+d.nsA[i]+d.giaA[i]+d.twA[i]+d.propA[i]+d.twPropA[i])),maxDebt=Math.max(0,...d.debt);
   if(NC)NC.destroy();
   const nwOpts=stackOpts(items=>{const k=items[0].dataIndex;return[`${t('leg-liq')}: ${fmt(d.liqA[k])}`,`${t('networth')}: ${fmt(d.nw[k])}`];});
   nwOpts.plugins.tooltip.callbacks.label=i=>i.raw!==0?` ${i.dataset.label}: ${fmt(i.raw)}`:null;
@@ -1539,7 +1550,7 @@ document.getElementById('btn-csv').addEventListener('click',()=>{
   track('calc_csv');
   const raw=simulate(P,CRASH), d=REAL?deflate(raw):raw;
   const cols=[['Age',i=>AGES[i]],[t('leg-income'),i=>d.incReg[i]],[t('leg-expense'),i=>d.expTotal[i]+d.tax[i]],[t('leg-tax'),i=>d.tax[i]],[t('leg-rent'),i=>d.incRent[i]],[t('leg-osrent'),i=>d.incOsRent[i]],[t('net-bal'),i=>d.incReg[i]-d.expTotal[i]-d.tax[i]],
-    [t('leg-sippA'),i=>d.sippA[i]],[t('leg-cashA'),i=>d.cashA[i]],[t('leg-isaA'),i=>d.nsA[i]],[t('leg-twCashA'),i=>d.twCashA[i]],[t('leg-twA'),i=>d.twA[i]],[t('leg-twPropA'),i=>d.twPropA[i]],[t('leg-osPenA'),i=>d.osPenA[i]],[t('leg-spsippA'),i=>d.spSippA[i]],[t('leg-prop'),i=>d.propA[i]],[t('leg-debt'),i=>d.debt[i]],[t('leg-liq'),i=>d.liqA[i]],[t('networth'),i=>d.nw[i]]];
+    [t('leg-sippA'),i=>d.sippA[i]],[t('leg-cashA'),i=>d.cashA[i]],[t('leg-isaA'),i=>d.nsA[i]],[t('leg-giaA'),i=>d.giaA[i]],[t('leg-twCashA'),i=>d.twCashA[i]],[t('leg-twA'),i=>d.twA[i]],[t('leg-twPropA'),i=>d.twPropA[i]],[t('leg-osPenA'),i=>d.osPenA[i]],[t('leg-spsippA'),i=>d.spSippA[i]],[t('leg-prop'),i=>d.propA[i]],[t('leg-debt'),i=>d.debt[i]],[t('leg-liq'),i=>d.liqA[i]],[t('networth'),i=>d.nw[i]]];
   const q=v=>`"${String(v).replace(/"/g,'""')}"`;
   const rows=[q(t(REAL?'sub-real':'sub-nom')),cols.map(c=>q(c[0])).join(','),...AGES.map((_,i)=>cols.map(c=>Math.round(c[1](i))).join(','))];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));
