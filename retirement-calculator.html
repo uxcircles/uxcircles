@@ -330,10 +330,10 @@ body.dock-on{padding-bottom:100px;}
 
 
   <div class="stats-row">
-    <div class="stat"><div class="lbl" id="s-now-lbl"></div><div class="val" id="s-now">—</div><div class="sub" id="s-now-label"></div></div>
-    <div class="stat"><div class="lbl" id="s-m1-lbl"></div><div class="val" id="s-m1">—</div><div class="sub" id="s-m1-label"></div></div>
-    <div class="stat"><div class="lbl" id="s-m2-lbl"></div><div class="val" id="s-m2">—</div><div class="sub" id="s-m2-label"></div></div>
-    <div class="stat"><div class="lbl" id="s-m3-lbl"></div><div class="val" id="s-m3">—</div><div class="sub" id="s-m3-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-now-lbl"></div><div class="val" id="s-now"></div><div class="sub" id="s-now-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-m1-lbl"></div><div class="val" id="s-m1"></div><div class="sub" id="s-m1-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-m2-lbl"></div><div class="val" id="s-m2"></div><div class="sub" id="s-m2-label"></div></div>
+    <div class="stat"><div class="lbl" id="s-m3-lbl"></div><div class="val" id="s-m3"></div><div class="sub" id="s-m3-label"></div></div>
   </div>
 
   <div class="card">
@@ -342,9 +342,9 @@ body.dock-on{padding-bottom:100px;}
     <div id="nw-warning" class="warn-box" hidden></div>
     <div id="liq-warning" class="warn-box" hidden></div>
     <div class="scenario-row" style="margin-top:12px">
-      <div class="sc-card"><div class="sc-label" id="sc-semi-lbl"></div><div class="sc-val" id="sc-semi-flow">—</div><div class="sc-sub" id="sc-semi-dur"></div></div>
-      <div class="sc-card"><div class="sc-label" id="sc-tw-lbl"></div><div class="sc-val" id="sc-tw-flow">—</div><div class="sc-sub" id="sc-tw-dur"></div><div class="sc-sub" id="sc-tw-bridge" style="margin-top:4px"></div></div>
-      <div class="sc-card"><div class="sc-label" data-i18n="sc-sipp-lbl">退休金可提領時・可持續月收入</div><div class="sc-val" id="sc-sipp-inc">—</div><div class="sc-sub" id="sc-sipp-sub"></div></div>
+      <div class="sc-card"><div class="sc-label" id="sc-semi-lbl"></div><div class="sc-val" id="sc-semi-flow"></div><div class="sc-sub" id="sc-semi-dur"></div></div>
+      <div class="sc-card"><div class="sc-label" id="sc-tw-lbl"></div><div class="sc-val" id="sc-tw-flow"></div><div class="sc-sub" id="sc-tw-dur"></div><div class="sc-sub" id="sc-tw-bridge" style="margin-top:4px"></div></div>
+      <div class="sc-card"><div class="sc-label" data-i18n="sc-sipp-lbl">退休金可提領時・可持續月收入</div><div class="sc-val" id="sc-sipp-inc"></div><div class="sc-sub" id="sc-sipp-sub"></div></div>
     </div>
   </div>
 
@@ -362,7 +362,7 @@ body.dock-on{padding-bottom:100px;}
   <div class="card" id="print-assump"></div>
 
   <div id="ctrl-home"><div class="controls">
-    <div class="controls-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span data-i18n="ctrl-title">調整假設 — 拖動或直接輸入</span></div>
+    <div class="controls-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span data-i18n="ctrl-title">調整假設：拖動或直接輸入</span></div>
     <div class="ctrl-grid" id="ctrl-grid"></div>
   </div></div>
 
@@ -572,7 +572,7 @@ let START_AGE=P.age, AGES=[];
 // ───────────────────────── i18n ─────────────────────────
 const T={zh:{
  'title':'退休現金流 &amp; 淨資產試算','m-real':'今日幣值','m-nom':'名目金額','btn-setup':'重新輸入','btn-mine':'輸入我的數字',
- 'sample-banner':'目前顯示的是範例數字，不是你的情況。','ctrl-title':'調整假設 — 拖動或直接輸入','dock-cta':'調整','sheet-close':'收起',
+ 'sample-banner':'目前顯示的是範例數字，不是你的情況。','ctrl-title':'調整假設：拖動或直接輸入','dock-cta':'調整','sheet-close':'收起',
  'privacy':'所有計算都在你的瀏覽器裡進行，輸入的數字不會上傳到任何伺服器，只會存在這台裝置上。',
  'sub-real':'金額以今日幣值顯示（已扣除 3% 英國通膨），方便和現在的生活費比較。',
  'sub-nom':'金額以名目英鎊顯示（未來實際看到的數字，含通膨）。',
@@ -622,14 +622,14 @@ const T={zh:{
  'sc-sipp-sub':(v,debt)=>`（退休金 ${v}${debt?` − 負債 ${debt}`:''}）× 4% ＋ 淨租金 ＋ 國家退休金`,
  'nw-ok':e=>`淨資產全程為正，計畫可持續到 Age ${e}。`,
  'nw-bad':a=>`淨資產（含房產）在 Age ${a} 歸零：累計借貸超過你擁有的一切，賣房也還不清。`,
- 'nw-warn':a=>`淨資產（含房產）在 Age ${a} 歸零。活得比這更久的話，賣房也不夠——有長壽風險。`,
+ 'nw-warn':a=>`淨資產（含房產）在 Age ${a} 歸零。活得比這更久的話，賣房也不夠，有長壽風險。`,
  'liq-ok':e=>`流動資產（退休金＋ISA／投資＋{D}）全程夠用，可撐到 Age ${e}。`,
  'liq-noprop':a=>`流動資產在 Age ${a} 用完，之後沒有其他資產可以支應，只能借貸。可以考慮降低支出、晚點停止工作或多存退休金。`,
  'nw-noprop':a=>`淨資產從 Age ${a} 起變成負數（累計借貸）。`,
  'liq-85':a=>`流動資產在 Age ${a} 用完，之後只剩房產。不能或不想賣房的話，會面臨現金流危機。`,
  'liq-90':a=>`流動資產在 Age ${a} 用完，之後只剩房產可變現。可以考慮降低支出、晚點停止工作或多存退休金。`,
  'liq-91':a=>`流動資產可撐到 Age ${a}（90 歲後才見底），長壽風險中等。`,
- 'liq-bridge':(a,y,debt)=>`流動資產在 Age ${a} 用完，但退休金還要 ${y} 年才能提領——這段期間需要借貸約 ${debt} 才能維持生活。`,
+ 'liq-bridge':(a,y,debt)=>`流動資產在 Age ${a} 用完，但退休金還要 ${y} 年才能提領，這段期間需要借貸約 ${debt} 才能維持生活。`,
  'liq-again':a=>` 退休金能提領後，流動資產會在 Age ${a} 再次用完。`,
  'res-safe':'全程足夠','res-safe-sub':'流動資產撐到 Age 99',
  'res-danger':a=>`Age ${a} 出現缺口`,'res-danger-sub':(y,z)=>`退休金能提領前 ${y} 年就付不出來`+(z?` · 淨資產 Age ${z} 歸零`:''),
@@ -648,22 +648,22 @@ const T={zh:{
  'q-spend':'每月生活費（英國）','f-expUK':'不含房貸（房產那題已另外計算）；如果租屋，請把房租算進來','q-kids':'有幾個孩子需要你負擔教育費？','f-kids':'人數',
 },en:{
  'title':'Retirement Cash Flow &amp; Net Worth','m-real':"Today's £",'m-nom':'Nominal £','btn-setup':'Edit','btn-mine':'Enter my numbers',
- 'sample-banner':'You are looking at example numbers, not your situation.','ctrl-title':'Assumptions — drag or type','dock-cta':'Adjust','sheet-close':'Done',
- 'privacy':'Everything is calculated in your browser. Your numbers are never uploaded — they stay on this device.',
+ 'sample-banner':'You are looking at example numbers, not your situation.','ctrl-title':'Assumptions: drag or type','dock-cta':'Adjust','sheet-close':'Done',
+ 'privacy':'Everything is calculated in your browser. Your numbers are never uploaded. They stay on this device.',
  'sub-real':"Amounts in today's money (3% UK inflation removed), so you can compare them with what things cost now.",
  'sub-nom':'Amounts in nominal pounds (the future figures you will actually see, inflation included).',
  'card-mc':'Chance of Success (random simulation)','card-mc-sub':'Across 400 market paths, the chance living costs are covered without borrowing',
  'note-mc':'Each year’s return moves up or down at random, to show how much market luck matters. It is not a forecast.',
  'mc-to':a=>`To age ${a}`,'leg-mc-band':'Liquid assets (10th–90th pct)','leg-mc-med':'Median','leg-mc-fixed':'Fixed returns','leg-ni':'Voluntary NI',
- 'btn-share':'Copy share link','btn-csv':'Download CSV','btn-print':'Print / save PDF','share-note':'The share link contains your numbers — only send it to people you trust.',
- 'shared-banner':'You are viewing a scenario someone shared with you.','btn-restore':'Back to my own numbers','copied':'Share link copied','copy-fail':"Couldn't copy automatically — copy this link:",
+ 'btn-share':'Copy share link','btn-csv':'Download CSV','btn-print':'Print / save PDF','share-note':'The share link contains your numbers. Only send it to people you trust.',
+ 'shared-banner':'You are viewing a scenario someone shared with you.','btn-restore':'Back to my own numbers','copied':'Share link copied','copy-fail':"Couldn't copy automatically. Copy this link:",
  'more-nw-s':'How it works',
  'more-mc-s':'How the simulation works',
  'more-foot-s':'Disclaimer, privacy and sources',
  'privacy-title':'Privacy',
- 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off). Once you have stopped work and can draw your pension, by default the pension is drawn first each year up to the top of the 20% band (taxable income about £50,270, each partner separately); anything not needed moves into ISA / investments. This uses each year’s low tax rates instead of large higher-rate withdrawals later. You can turn it off under Returns and crashes.</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list — Taiwan, Hong Kong, Malaysia, Japan and others — it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
+ 'note-nw-more':'<ul><li><b>Drawdown order</b>Cash savings (UK, then abroad) → ISA/investments → investments abroad → pension pot abroad (once accessible) → UK pension (only from pension access age, with income tax taken off). Once you have stopped work and can draw your pension, by default the pension is drawn first each year up to the top of the 20% band (taxable income about £50,270, each partner separately); anything not needed moves into ISA / investments. This uses each year’s low tax rates instead of large higher-rate withdrawals later. You can turn it off under Returns and crashes.</li><li><b>Borrowing</b>Anything still unfunded becomes debt at 6% a year. Once the pension can be drawn, it is paid back from the pension within 5 years, keeping each year\u2019s taxable income under £100,000 where possible (avoiding the 45% rate and the lost Personal Allowance) rather than in one large withdrawal.</li><li><b>Property</b>UK property grows 3% a year; selling costs 2%. Property abroad grows at the rate you set, counts in net worth and is never sold; any rent counts as income, taxed at UK property rates, until you move into it.</li><li><b>Income tax</b>UK rates of 20%/40%/45% with the Personal Allowance taper; thresholds frozen until 2031, then rising with inflation. 25% of each pension withdrawal is tax-free up to £268,275 over your lifetime; lodger income is tax-free up to £7,500 a year. From April 2027 rental income is taxed at the property rates of 24%/44%/49% (Budgets 2025 and 2026), and the mortgage-interest credit rises to 24%. These rates have changed twice in two years and may change again (policy risk); the model uses only what has been announced. Enter salary and semi-retirement income after tax.</li><li><b>Tax after moving</b>Still worked out with UK tax, which is cautious; a tax treaty may move it to your country of residence.</li><li><b>Partner</b>Your partner has their own State Pension (from their NI years and age) and their own Personal Allowance; their pension is used from their access age, after yours. Care in old age starts for each of you at your own age.</li><li><b>State Pension</b>Needs 10+ NI years, is pro-rated and rises with inflation. If you live somewhere not on GOV.UK\u2019s uprating list (Taiwan, Hong Kong, Malaysia, Japan and others), it is frozen at the rate when you first get it or move, whichever is later; in the EEA, including Spain and Portugal, it keeps rising.</li><li><b>Pensions abroad</b>Pots such as the MPF or Taiwan labour pension are used only from their access age; monthly pensions such as Labour Insurance count as income and rise with inflation. Neither is taxed in the model.</li><li><b>Exchange rates</b>Assets abroad are entered in pounds; currency risk is not modelled.</li><li><b>Costs abroad</b>Entered in pounds and grown with UK inflation: over the long run, exchange rates tend to offset inflation differences (purchasing power parity). Parents’ care works the same way.</li></ul>',
  'note-mc-more':'<ul><li><b>How much it moves</b>Shares about ±14% a year, bonds about ±5%; after you stop work they mix in the share you set; overseas assets partly move with the UK market; cash does not move.</li><li><b>Returns</b>The rates you set are treated as long-run averages, so the median lands close to the fixed-return result.</li><li><b>Reading the chart</b>Shading is the 10th–90th percentile, the solid line the median, the dashed line fixed returns.</li><li><b>The percentages</b>“To age X” is the share of 400 paths where living costs are paid from liquid assets all the way, without borrowing.</li></ul><p><a href="/retirement/monte-carlo">Full explanation (in Chinese): reading the success rate →</a></p>',
- 'disc-short':'For education and illustration only — no guarantee of accuracy, and not financial advice. Everything runs in your browser; your numbers are never uploaded.',
+ 'disc-short':'For education and illustration only. No guarantee of accuracy, and not financial advice. Everything runs in your browser; your numbers are never uploaded.',
  'pa-title':'Assumptions','src-title':'Sources','credit-by':'Designed by ',
  'src':'Income tax thresholds frozen to 2031: <a href="https://www.gov.uk/government/publications/maintaining-income-tax-and-equivalent-national-insurance-contributions-thresholds-until-5-april-2031" target="_blank" rel="noopener">GOV.UK</a>; full new State Pension 2026/27 £241.30/week: <a href="https://www.gov.uk/new-state-pension/what-youll-get" target="_blank" rel="noopener">GOV.UK</a>; voluntary NI from abroad: <a href="https://www.gov.uk/government/publications/voluntary-national-insurance-contributions-for-periods-abroad-from-6-april-2026" target="_blank" rel="noopener">GOV.UK</a>; living-cost references: family-of-four figures excluding rent from <a href="https://wise.com/gb/cost-of-living/taiwan/taipei" target="_blank" rel="noopener">Wise</a>, Numbeo and Pacific Prime, scaled to about 60% for a couple. Checked November 2026.','on':'Yes','off':'No',
  'view-net':'Balance','view-io':'In & out','view-detail':'Detailed','view-group':'Summary',
@@ -672,7 +672,7 @@ const T={zh:{
  'card-liq':'Assets over time','card-liq-sub':'Liquid assets can pay living costs; net worth adds property and subtracts debt.',
  'leg-surplus':'Surplus','leg-deficit':'Shortfall','leg-living':'Living costs','leg-housing':'Mortgage, service charge, repairs','leg-care':'Care (parents + own)','leg-taxni':'Income tax & NI','leg-drawn':'Drawn from savings & investments',
  'card-summary':'Summary','summary-real':"Figures below are in today's money",'summary-nom':'Figures below are nominal',
- 'sc-semi-lbl-base':'Semi-retirement','sc-tw-lbl-base':'Stop work → pension access','sc-semi-lbl-pos':'Semi-retirement — monthly surplus','sc-semi-lbl-neg':'Semi-retirement — monthly deficit','sc-tw-lbl-pos':'Stop work → pension access — monthly surplus','sc-tw-lbl-neg':'Stop work → pension access — monthly deficit','sc-sipp-lbl':'Sustainable monthly income at pension access',
+ 'sc-semi-lbl-base':'Semi-retirement','sc-tw-lbl-base':'Stop work → pension access','sc-semi-lbl-pos':'Semi-retirement: monthly surplus','sc-semi-lbl-neg':'Semi-retirement: monthly deficit','sc-tw-lbl-pos':'Stop work → pension access: monthly surplus','sc-tw-lbl-neg':'Stop work → pension access: monthly deficit','sc-sipp-lbl':'Sustainable monthly income at pension access',
  'card-main':'Yearly cash flow','card-main-sub':'Green = recurring income (salary, rent, State Pension) · Red = spending + tax · the gap comes from liquid assets · Solid = liquid assets · Dashed = net worth (right axis)',
  'card-exp':'Spending Breakdown','card-exp-sub':'Adds up to the red bars on the main chart','exp-sub-real':"Adds up to the red bars on the main chart. Mortgage payments are fixed in pounds, so in today's money inflation shrinks them each year until they stop.",
  'card-inc':'Income Sources','card-inc-sub':'Recurring income, plus what is drawn from assets to cover the gap',
@@ -696,16 +696,16 @@ const T={zh:{
  'sc-dur':(a,b,loc)=>`Age ${a}–${b} average · ${loc}`,'sc-none-consult':'No semi-retirement phase','sc-none-bridge':'No gap','sc-no-bridge-sub':'Pension is already accessible when work stops',
  'sc-bridge':(pool,gap)=>`Cash + investments available ${pool} vs total gap ${gap}`,
  'sc-sipp-sub':(v,debt)=>`(Pension ${v}${debt?` − debt ${debt}`:''}) × 4% + net rent + State Pension`,
- 'nw-ok':e=>`Net worth stays positive — the plan holds to Age ${e}.`,
+ 'nw-ok':e=>`Net worth stays positive. The plan holds to Age ${e}.`,
  'nw-bad':a=>`Net worth (incl. property) hits zero at Age ${a}: borrowing exceeds everything you own, even after selling the home.`,
- 'nw-warn':a=>`Net worth (incl. property) hits zero at Age ${a}. Live longer than that and even selling the home won't cover it — longevity risk.`,
+ 'nw-warn':a=>`Net worth (incl. property) hits zero at Age ${a}. Live longer than that and even selling the home won't cover it: longevity risk.`,
  'liq-ok':e=>`Liquid assets (pension + ISA/investments + assets {inD}) last to Age ${e}.`,
- 'liq-noprop':a=>`Liquid assets run out at Age ${a} and there is nothing else to draw on — only borrowing. Consider spending less, working longer or saving more into your pension.`,
+ 'liq-noprop':a=>`Liquid assets run out at Age ${a} and there is nothing else to draw on except borrowing. Consider spending less, working longer or saving more into your pension.`,
  'nw-noprop':a=>`Net worth turns negative (accumulated borrowing) from Age ${a}.`,
  'liq-85':a=>`Liquid assets run out at Age ${a}; only property is left. Cash-flow crisis if you can't or won't sell.`,
  'liq-90':a=>`Liquid assets run out at Age ${a}; only property is left after that. Consider spending less, working longer or saving more into your pension.`,
  'liq-91':a=>`Liquid assets last to Age ${a} (after 90). Moderate longevity risk.`,
- 'liq-bridge':(a,y,debt)=>`Liquid assets run out at Age ${a}, but the pension can only be drawn ${y} years later — about ${debt} must be borrowed in between.`,
+ 'liq-bridge':(a,y,debt)=>`Liquid assets run out at Age ${a}, but the pension can only be drawn ${y} years later, so about ${debt} must be borrowed in between.`,
  'liq-again':a=>` After pension access, liquid assets run out again at Age ${a}.`,
  'res-safe':'Covered throughout','res-safe-sub':'Liquid assets last to Age 99',
  'res-danger':a=>`Gap from Age ${a}`,'res-danger-sub':(y,z)=>`${y} yrs before pension access`+(z?` · net worth zero at ${z}`:''),
@@ -751,14 +751,14 @@ const DEF=[
  {k:'dest',sec:'timeline',type:'select',opts:DEST_KEYS.map(k=>[k,L(DESTS[k].zh,DESTS[k].en)]),l:L('退休後住在哪裡','Where you retire')},
  {k:'spUprated',sec:'timeline',type:'toggle',l:L('當地的英國國家退休金每年會調漲','UK State Pension is uprated there'),show:()=>P.dest==='other',help:L('只有住在歐洲經濟區、瑞士，或美國、菲律賓、以色列、土耳其等與英國有協定的國家，國家退休金才會每年調漲；其他國家會凍結。請查 GOV.UK 的「State Pensions: annual increases if you live abroad」。','The UK State Pension rises each year only if you live in the EEA, Switzerland or an agreement country such as the USA, the Philippines, Israel or Turkey; elsewhere it is frozen. See GOV.UK, "State Pensions: annual increases if you live abroad".')},
  {k:'retireAge',sec:'timeline',min:ageMin,max:90,step:1,u:'age',l:L('移居年齡','Age you move'),show:()=>P.move},
- {k:'sippAge',sec:'timeline',min:55,max:68,step:1,u:'age',l:L('退休金可提領年齡','Pension access age'),hint:()=>LANG==='zh'?'2028 年 4 月起最低 57 歲':'Minimum 57 from April 2028',help:L('SIPP 和職場退休金最早能提領的年齡。目前是 55 歲，2028 年 4 月起提高到 57 歲。國家退休金是另一筆錢，見 NI 年資。','The earliest age you can draw a SIPP or workplace pension: 55 now, rising to 57 in April 2028. The State Pension is separate — see NI years.')},
+ {k:'sippAge',sec:'timeline',min:55,max:68,step:1,u:'age',l:L('退休金可提領年齡','Pension access age'),hint:()=>LANG==='zh'?'2028 年 4 月起最低 57 歲':'Minimum 57 from April 2028',help:L('SIPP 和職場退休金最早能提領的年齡。目前是 55 歲，2028 年 4 月起提高到 57 歲。國家退休金是另一筆錢，見 NI 年資。','The earliest age you can draw a SIPP or workplace pension: 55 now, rising to 57 in April 2028. The State Pension is separate (see NI years).')},
  {k:'sipp',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('退休金（SIPP＋職場退休金）','Pensions (SIPP + workplace)'),help:L('SIPP、公司的 DC 退休金帳戶等，可以自己投資、到一定年齡才能提領的錢。每次提領的 25% 免稅（一生上限 £268,275），其餘算所得。確定給付（DB）退休金不在此列。','Money in a SIPP or workplace defined-contribution pension: invested, and locked until pension age. 25% of each withdrawal is tax-free (lifetime cap £268,275); the rest is taxed as income. Defined-benefit pensions are not covered here.')},
- {k:'cash',sec:'assets',min:0,max:1000000,step:1000,u:'£',l:L('現金存款（含 Cash ISA、定存）','Cash savings (incl. Cash ISA, fixed-term)'),help:L('銀行存款、Cash ISA、定存、Premium Bonds 等不會跟著股市漲跌的錢。缺錢時最先動用，用存款利率計算，不受崩盤影響。','Bank accounts, Cash ISAs, fixed-term deposits, Premium Bonds — money that does not move with the stock market. Used first when there is a shortfall; grows at the savings rate and is not hit by crashes.')},
- {k:'isa',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('ISA 與投資帳戶（股票、基金）','Stocks & Shares ISA and investments'),help:L('Stocks & Shares ISA、一般投資帳戶裡的股票和基金，隨時可以賣出。會跟著股市漲跌。現金用完後才動用；工作期間每年的結餘也會投入這裡。','Shares and funds in a Stocks & Shares ISA or general investment account — sellable any time, but they move with the market. Drawn after cash runs out; any yearly surplus while working is invested here.')},
- {k:'contrib',sec:'saving',min:0,max:5000,step:50,u:'£',l:L('每月退休金提撥（從薪資扣除，含雇主）','Monthly pension contributions (from pay, incl. employer)'),help:L('每月放進退休金的總額，包括你自己、雇主和稅務減免。只在全職期間計算。','Everything paid into your pension each month — you, your employer and tax relief. Counted only while full-time.')},
+ {k:'cash',sec:'assets',min:0,max:1000000,step:1000,u:'£',l:L('現金存款（含 Cash ISA、定存）','Cash savings (incl. Cash ISA, fixed-term)'),help:L('銀行存款、Cash ISA、定存、Premium Bonds 等不會跟著股市漲跌的錢。缺錢時最先動用，用存款利率計算，不受崩盤影響。','Bank accounts, Cash ISAs, fixed-term deposits, Premium Bonds: money that does not move with the stock market. Used first when there is a shortfall; grows at the savings rate and is not hit by crashes.')},
+ {k:'isa',sec:'assets',min:0,max:2000000,step:5000,u:'£',l:L('ISA 與投資帳戶（股票、基金）','Stocks & Shares ISA and investments'),help:L('Stocks & Shares ISA、一般投資帳戶裡的股票和基金，隨時可以賣出。會跟著股市漲跌。現金用完後才動用；工作期間每年的結餘也會投入這裡。','Shares and funds in a Stocks & Shares ISA or general investment account. Sellable any time, but they move with the market. Drawn after cash runs out; any yearly surplus while working is invested here.')},
+ {k:'contrib',sec:'saving',min:0,max:5000,step:50,u:'£',l:L('每月退休金提撥（從薪資扣除，含雇主）','Monthly pension contributions (from pay, incl. employer)'),help:L('每月放進退休金的總額，包括你自己、雇主和稅務減免。只在全職期間計算。','Everything paid into your pension each month by you, your employer and tax relief. Counted only while full-time.')},
  {k:'saveCash',sec:'saving',min:0,max:100,step:10,u:'%',l:L('結餘放現金的比例','Share of the surplus kept in cash'),
-  hint:()=>{const m=monthlySave();return LANG==='zh'?(m>0?`收入扣掉生活費、房貸和稅後，每月約 £${m.toLocaleString()} 會自動存起來：${100-P.saveCash}% 投資（ISA）、${P.saveCash}% 現金`:`目前每月入不敷出（約 £${Math.abs(m).toLocaleString()}），沒有結餘可以存`):(m>0?`After living costs, mortgage and tax, about £${m.toLocaleString()} a month is saved automatically: ${100-P.saveCash}% invested (ISA), ${P.saveCash}% cash`:`Spending is above income by about £${Math.abs(m).toLocaleString()} a month — nothing left to save`);},
-  help:L('工作期間每年的結餘會自動存起來，不需要另外填「每月存款」。這裡決定結餘放進哪裡：投資（ISA，依投資報酬率）或現金（依存款利率，不受股市影響）。','While you work, each year\u2019s surplus is saved automatically — no separate monthly-saving figure is needed. This sets where it goes: investments (ISA, at the investment return) or cash (at the savings rate, unaffected by markets).')},
+  hint:()=>{const m=monthlySave();return LANG==='zh'?(m>0?`收入扣掉生活費、房貸和稅後，每月約 £${m.toLocaleString()} 會自動存起來：${100-P.saveCash}% 投資（ISA）、${P.saveCash}% 現金`:`目前每月入不敷出（約 £${Math.abs(m).toLocaleString()}），沒有結餘可以存`):(m>0?`After living costs, mortgage and tax, about £${m.toLocaleString()} a month is saved automatically: ${100-P.saveCash}% invested (ISA), ${P.saveCash}% cash`:`Spending is above income by about £${Math.abs(m).toLocaleString()} a month, so nothing is left to save`);},
+  help:L('工作期間每年的結餘會自動存起來，不需要另外填「每月存款」。這裡決定結餘放進哪裡：投資（ISA，依投資報酬率）或現金（依存款利率，不受股市影響）。','While you work, each year\u2019s surplus is saved automatically, so no separate monthly-saving figure is needed. This sets where it goes: investments (ISA, at the investment return) or cash (at the savings rate, unaffected by markets).')},
  {k:'hasTw',hdr:true,sec:'abroad',type:'toggle',l:L('有海外資產（例如在台灣）','Assets outside the UK (e.g. in Taiwan or Hong Kong)','有海外資產（例如在香港）')},
  {k:'twCash',sec:'abroad',min:0,max:2000000,step:1000,u:'£',l:L('海外存款','Savings abroad'),show:()=>P.hasTw,help:L('在台灣或其他國家的銀行存款、定存。不受股市影響；缺錢時跟英國現金一起最先動用。以英鎊輸入。','Bank deposits outside the UK. Not affected by markets; used first alongside your UK cash. Enter in pounds.','在香港或其他地方的銀行存款、定期。不受股市影響；缺錢時跟英國現金一起最先動用。以英鎊輸入。')},
  {k:'tw',sec:'abroad',min:0,max:2000000,step:5000,u:'£',l:L('海外投資（股票、基金）','Investments abroad (shares, funds)'),show:()=>P.hasTw,help:L('在台灣或其他國家的股票、基金。會跟著市場漲跌；ISA 用完後才動用。以英鎊輸入。','Shares and funds outside the UK. They move with markets; drawn after your ISA. Enter in pounds.','在香港或其他地方的股票、基金。會跟著市場漲跌；ISA 用完後才動用。以英鎊輸入。')},
@@ -773,26 +773,26 @@ const DEF=[
  {k:'twPropLive',sec:'abroad',type:'toggle',l:L('移居後住在這間房子','Live in it after moving'),show:()=>P.hasTw&&P.twProp>0&&P.move},
  {k:'salMo',sec:'income',min:0,max:20000,step:100,u:'£',l:L('全職月收入（稅後）','Full-time income per month (after tax)'),help:L('扣掉所得稅、NI 和退休金提撥之後，實際入帳的金額。','What actually lands in your account after income tax, NI and pension contributions.')},
  {k:'payGr',sec:'income',min:0,max:6,step:0.5,u:'%',l:L('每年加薪（名目）','Pay rise per year (nominal)'),help:L('薪水、半退休收入、配偶薪水和每月退休金提撥，每年調漲的幅度。通膨假設 3%：填 3% 代表購買力不變；預設 2% 比較保守，等於購買力每年少約 1%。有些年沒加薪、換工作降薪的話，可以填更低。','How much salary, part-time income, your partner’s pay and monthly pension contributions rise each year. Inflation is assumed at 3%: 3% keeps buying power flat; the default 2% is cautious, about 1% less buying power a year. Use less if raises are rare.')},
- {k:'consultMo',sec:'income',min:0,max:10000,step:100,u:'£',l:L('半退休月收入（稅後）','Semi-retired income per month (after tax)'),hint:()=>LANG==='zh'?'兼職、接案、顧問都算；在英國或從海外遠端都可以':'Part-time, freelance or consulting — in the UK or remotely from abroad'},
+ {k:'consultMo',sec:'income',min:0,max:10000,step:100,u:'£',l:L('半退休月收入（稅後）','Semi-retired income per month (after tax)'),hint:()=>LANG==='zh'?'兼職、接案、顧問都算；在英國或從海外遠端都可以':'Part-time, freelance or consulting, in the UK or remotely from abroad'},
  {k:'hasSpouse',hdr:true,sec:'spouse',type:'toggle',l:L('有配偶或伴侶','Partner or spouse')},
  {k:'spAge',sec:'spouse',min:20,max:90,step:1,u:'age',l:L('配偶現在幾歲','Partner age now'),show:()=>P.hasSpouse},
  {k:'spNiNow',sec:'spouse',min:0,max:35,step:1,u:'yrs',l:L('配偶目前的 NI 年資','Partner NI years so far'),show:()=>P.hasSpouse,
   hint:()=>{const v=spNiProj(P),a=Math.round(spToday(v)),sa=spaFor(P.spAge),zh=LANG==='zh';return (zh?`約 ${v} 年`:`About ${v} years`)+(v<10?(zh?'，未滿 10 年 → 沒有國家退休金':', under 10 → no State Pension'):(zh?`，國家退休金 £${a.toLocaleString()}/年，他 ${sa} 歲起`:`, State Pension £${a.toLocaleString()}/yr from their ${sa}`))+(spFrozen(P)?(zh?'（住在{D}會凍結）':' (frozen {inD})'):'');},
-  help:L('配偶自己的英國國民保險年資。每個人都有自己的一份國家退休金，全額每年 £12,548。模型會加上他之後在英國工作的年數。','Your partner\u2019s own UK National Insurance years. Each person gets their own State Pension — £12,548 a year in full. The model adds the years they will still work in the UK.')},
+  help:L('配偶自己的英國國民保險年資。每個人都有自己的一份國家退休金，全額每年 £12,548。模型會加上他之後在英國工作的年數。','Your partner\u2019s own UK National Insurance years. Each person gets their own State Pension: £12,548 a year in full. The model adds the years they will still work in the UK.')},
  {k:'spNiAccrue',sec:'spouse',type:'toggle',l:L('配偶之後會繼續累積 NI 年資','Partner keeps building NI years'),show:()=>P.hasSpouse,help:L('在英國工作繳 NI，或領取育兒、照顧家人等 NI 抵免（例如領 Child Benefit 時的抵免）才會增加年資。沒有工作也沒有抵免的話，請關掉。','NI years build up only through paid work or NI credits (for example while claiming Child Benefit for a young child, or caring). Turn this off if neither applies.')},
  {k:'spStopAge',sec:'spouse',min:20,max:85,step:1,u:'age',l:L('配偶幾歲停止工作','Partner stops work at'),show:()=>P.hasSpouse},
  {k:'spSalMo',sec:'spouse',min:0,max:20000,step:100,u:'£',l:L('配偶月收入（稅後）','Partner take-home pay per month'),show:()=>P.hasSpouse,hint:()=>LANG==='zh'?'如果已經算在你的收入裡，填 0':'Leave at 0 if already included in your income'},
  {k:'spSipp',sec:'spouse',min:0,max:2000000,step:5000,u:'£',l:L('配偶的退休金（SIPP＋職場）','Partner pensions (SIPP + workplace)'),show:()=>P.hasSpouse,hint:()=>LANG==='zh'?'如果已經算在你的退休金裡，填 0；到配偶的可提領年齡才動用':'Leave at 0 if already included in yours; used from your partner\u2019s access age'},
  {k:'niExtra',sec:'income',min:0,max:35,step:1,u:'yrs',l:L('停止工作後自願補繳 NI','Voluntary NI after you stop work'),hint:()=>{const n=P.niExtra,base=niProj(P),add=Math.min(35,base+n)-base,zh=LANG==='zh';
-    if(!niVolOK(P)) return zh?`你移居前在英國約 ${base} 年，未滿 10 年，人在海外不能自願補繳`:`About ${base} UK years before you move — under 10, so you cannot pay voluntary NI from abroad`;
-    if(base>=35) return zh?'到停止工作時已滿 35 年，不需要補繳':'Already 35 years by the time you stop — no need to top up';
+    if(!niVolOK(P)) return zh?`你移居前在英國約 ${base} 年，未滿 10 年，人在海外不能自願補繳`:`About ${base} UK years before you move. That is under 10, so you cannot pay voluntary NI from abroad`;
+    if(base>=35) return zh?'到停止工作時已滿 35 年，不需要補繳':'Already 35 years by the time you stop, so no need to top up';
     const eff=niExtraEff(P); if(n>eff) return zh?`只有 ${eff} 年能算進年資（最多 35 年、須在國家退休金開始前）：共約 £${(eff*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(eff*STATE_PENSION_FULL/35).toLocaleString()}`:`Only ${eff} years can count (35 max, before State Pension age): ≈ £${(eff*NI_CLASS3_YR).toLocaleString()}, adds £${Math.round(eff*STATE_PENSION_FULL/35).toLocaleString()}/yr`;
-    return n===0?(zh?`每補 1 年約 £${NI_CLASS3_YR}，國家退休金每年多 £${Math.round(STATE_PENSION_FULL/35)}`:`Each year ≈ £${NI_CLASS3_YR}, adds £${Math.round(STATE_PENSION_FULL/35)}/yr to State Pension`):(zh?`共約 £${(n*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}`:`≈ £${(n*NI_CLASS3_YR).toLocaleString()} total, adds £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}/yr`);},help:L('停止工作或搬到海外後，自願補繳國民保險（Class 3，2026/27 每週 £18.40，每年約 £957）可以補滿年資、提高國家退休金，通常 3 年左右回本。2026 年 4 月起，人在海外只能繳 Class 3，而且必須曾在英國連續居住 10 年或已繳滿 10 年 NI；補繳前請先向 HMRC 確認資格。','After you stop work or move abroad, voluntary Class 3 NI (£18.40 a week in 2026/27, about £957 a year) can fill gaps and raise your State Pension, usually paying for itself in about 3 years. Since April 2026, people abroad can only pay Class 3 and need 10 continuous years of UK residence or 10 years of paid NI — check your eligibility with HMRC first.')},
+    return n===0?(zh?`每補 1 年約 £${NI_CLASS3_YR}，國家退休金每年多 £${Math.round(STATE_PENSION_FULL/35)}`:`Each year ≈ £${NI_CLASS3_YR}, adds £${Math.round(STATE_PENSION_FULL/35)}/yr to State Pension`):(zh?`共約 £${(n*NI_CLASS3_YR).toLocaleString()}，國家退休金每年多 £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}`:`≈ £${(n*NI_CLASS3_YR).toLocaleString()} total, adds £${Math.round(add*STATE_PENSION_FULL/35).toLocaleString()}/yr`);},help:L('停止工作或搬到海外後，自願補繳國民保險（Class 3，2026/27 每週 £18.40，每年約 £957）可以補滿年資、提高國家退休金，通常 3 年左右回本。2026 年 4 月起，人在海外只能繳 Class 3，而且必須曾在英國連續居住 10 年或已繳滿 10 年 NI；補繳前請先向 HMRC 確認資格。','After you stop work or move abroad, voluntary Class 3 NI (£18.40 a week in 2026/27, about £957 a year) can fill gaps and raise your State Pension, usually paying for itself in about 3 years. Since April 2026, people abroad can only pay Class 3 and need 10 continuous years of UK residence or 10 years of paid NI. Check your eligibility with HMRC first.')},
  {k:'niNow',sec:'income',min:0,max:35,step:1,u:'yrs',l:L('目前已有的 NI 年資','NI years so far'),help:L('至少 10 年才領得到國家退休金，35 年領全額。可以在 GOV.UK 查自己的 NI 紀錄。<a href="/retirement/state-pension-ni">NI 年資怎麼算、不夠怎麼補 →</a>','You need at least 10 years for any State Pension and 35 for the full amount; check your record on GOV.UK. <a href="/retirement/state-pension-ni">How NI years work and how to fill gaps (in Chinese) →</a>'),hint:()=>{const zh=LANG==='zh',v=niProj(P),tot=niTotal(P),a=Math.round(spToday(tot)),s=spaFor(P.age);
     const fz=spFrozen(P)?(zh?'。住在{D}會凍結：不再隨通膨調漲':'. Frozen while you live {inD}: no yearly increases'):'';
     const head=zh?`停止在英國工作時約 ${v} 年`:`About ${v} years when UK work ends`;
     return head+(tot<10?(zh?'，未滿 10 年 → 沒有國家退休金':', under 10 → no State Pension'):(zh?`，國家退休金 £${a.toLocaleString()}/年（今日幣值），${s} 歲起`:`, State Pension £${a.toLocaleString()}/yr (today's £) from ${s}`))+fz;},
-  help:L('到目前為止在英國繳 NI（或領取 NI 抵免）的年數。不確定的話，填在英國工作的年數。模型會自動加上之後在英國工作的年數。滿 35 年領全額，未滿 10 年領不到。可以在 gov.uk 的「Check your State Pension forecast」查到準確數字。','Qualifying UK National Insurance years so far — if unsure, the years you have worked in the UK. The model adds the years you will still work in the UK. 35 years gives the full State Pension; fewer than 10 gives none. Check yours with “Check your State Pension forecast” on gov.uk.')},
+  help:L('到目前為止在英國繳 NI（或領取 NI 抵免）的年數。不確定的話，填在英國工作的年數。模型會自動加上之後在英國工作的年數。滿 35 年領全額，未滿 10 年領不到。可以在 gov.uk 的「Check your State Pension forecast」查到準確數字。','Qualifying UK National Insurance years so far. If unsure, use the years you have worked in the UK. The model adds the years you will still work in the UK. 35 years gives the full State Pension; fewer than 10 gives none. Check yours with “Check your State Pension forecast” on gov.uk.')},
  {k:'hasProp',hdr:true,sec:'property',type:'toggle',l:L('有英國房產（自住）','Own a UK home')},
  {k:'propVal',sec:'property',min:50000,max:3000000,step:5000,u:'£',l:L('市值','Market value'),show:()=>P.hasProp},
  {k:'mortBal',sec:'property',min:0,max:2000000,step:5000,u:'£',l:L('房貸餘額','Mortgage balance'),show:()=>P.hasProp},
@@ -803,7 +803,7 @@ const DEF=[
  {k:'afterMove',sec:'property',type:'seg',opts:[['let',L('出租','Let it')],['sell',L('賣掉','Sell it')]],l:L('移居後房子','After moving, the home is'),show:()=>P.hasProp&&P.move},
  {k:'rentMo',sec:'property',min:300,max:8000,step:50,u:'£',l:L('整間出租月租（今日幣值）','Monthly rent, whole home (today\'s £)'),show:()=>P.hasProp&&P.move&&P.afterMove==='let'},
  {k:'rentEff',sec:'property',min:50,max:100,step:5,u:'%',l:L('租金實收率（扣空租、仲介費）','Rent actually received (after voids, agent)'),show:()=>P.hasProp&&P.move&&P.afterMove==='let',help:L('扣掉空租期、仲介管理費之後實際收到的比例。全包式管理通常收 10–15%。','The share of rent you actually keep after empty months and agent fees. Full management is typically 10–15%.')},
- {k:'expUK',sec:'spending',min:300,max:15000,step:100,u:'£',l:L('英國每月生活費','UK monthly living costs'),hint:()=>{const m=P.hasProp&&P.mortBal>0?Math.round(mortPay(P)):0;return LANG==='zh'?(m?`不含房貸和管理費——房貸另外計算（目前 £${m.toLocaleString()}／月）`:'不含房貸和管理費')+'；如果租屋，請把房租算進來':(m?`Excluding mortgage and service charge — the mortgage is counted separately (now £${m.toLocaleString()}/mo)`:'Excluding mortgage and service charge')+'; include rent if you rent';}},
+ {k:'expUK',sec:'spending',min:300,max:15000,step:100,u:'£',l:L('英國每月生活費','UK monthly living costs'),hint:()=>{const m=P.hasProp&&P.mortBal>0?Math.round(mortPay(P)):0;return LANG==='zh'?(m?`不含房貸和管理費，房貸另外計算（目前 £${m.toLocaleString()}／月）`:'不含房貸和管理費')+'；如果租屋，請把房租算進來':(m?`Excluding mortgage and service charge. The mortgage is counted separately (now £${m.toLocaleString()}/mo)`:'Excluding mortgage and service charge')+'; include rent if you rent';}},
  {k:'rentTW',sec:'spending',min:0,max:6000,step:50,u:'£',l:L('{D}每月房租','Monthly rent {inD}'),show:()=>P.move&&!(P.hasTw&&P.twProp>0&&P.twPropLive),hint:()=>LANG==='zh'?'住自己的房子或跟家人住，填 0':'Enter 0 if you will live in your own home or with family'},
  {k:'expTW',sec:'spending',min:300,max:10000,step:100,u:'£',l:L('{D}每月生活費','Monthly living costs {inD}'),show:()=>P.move,hint:()=>{const own=P.hasTw&&P.twProp>0&&P.twPropLive;return LANG==='zh'?`不含房租；參考值 £${dest().cost.toLocaleString()}（兩人）`+(own?'。你會住自己的房子':''):`Excluding rent; reference £${dest().cost.toLocaleString()} (couple)`+(own?'. You will live in your own home':'');}},
  {k:'useKids',sec:'children',type:'toggle',hdr:true,l:L('計入子女教育費','Include children\u2019s education')},
@@ -1291,7 +1291,7 @@ function applyStatic(){
   document.querySelectorAll('#lang-menu [data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===lc));
   document.documentElement.lang=LANG==='en'?'en':(P.terms==='hk'?'zh-Hant-HK':'zh-Hant-TW');
   document.getElementById('note-nw').textContent=t('note-nw');
-  document.title=LANG==='zh'?'退休現金流試算｜英國退休、移居台灣香港亞洲 · UX CIRCLES':'Retirement Cash Flow Simulator — UK & moving to Asia · UX CIRCLES';
+  document.title=LANG==='zh'?'退休現金流試算｜英國退休、移居台灣香港亞洲 · UX CIRCLES':'Retirement Cash Flow Simulator: UK & moving to Asia · UX CIRCLES';
 }
 function update(){
   applyStatic();
