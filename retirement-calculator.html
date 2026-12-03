@@ -187,7 +187,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var
 /* ── Footer ── */
 .footer .guide-link{display:inline-block;margin:4px 0 10px;font-weight:600;color:var(--accent);text-decoration:none;}
 .footer .guide-link:hover{text-decoration:underline;}
-.help a,.more-body a{color:var(--accent);}
+.help a,.more-body a,.card-sub a{color:var(--accent);}
 .footer .cookie-link{color:var(--fg2);font-size:12px;align-self:flex-start;}
 .footer{font-size:12.5px;color:var(--fg2);line-height:1.75;border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:8px;}
 .more{margin-top:10px;}
@@ -607,7 +607,7 @@ const T={zh:{
  'sc-semi-lbl-base':'半退休期間','sc-tw-lbl-base':'停止工作到退休金可提領','sc-semi-lbl-pos':'半退休期間・月結餘','sc-semi-lbl-neg':'半退休期間・月赤字','sc-tw-lbl-pos':'停工到退休金可提領・月結餘','sc-tw-lbl-neg':'停工到退休金可提領・月赤字','sc-sipp-lbl':'退休金可提領時・可持續月收入',
  'card-main':'年度收支','card-main-sub':'綠柱＝經常性收入（薪資、租金、國家退休金）· 紅柱＝支出＋稅 · 差額由流動資產支應 · 實線＝流動資產 · 虛線＝淨資產（右軸）',
  'card-exp':'支出細項','card-exp-sub':'加總等於主圖的紅柱','exp-sub-real':'加總等於主圖的紅柱。房貸月付是固定金額，以今日幣值看會被通膨稀釋，所以逐年變小，還清後歸零。',
- 'card-inc':'收入來源','card-inc-sub':'經常性收入，加上動用資產補足的部分',
+ 'card-inc':'收入來源','card-inc-sub':'經常性收入，加上動用資產補足的部分。預設停止工作後，每年先從退休金領出個人免稅額內的金額（約 £16,800，不用繳稅）。<a href="/retirement/sipp-isa#drawdown">為什麼這樣領 →</a>',
  'card-nw':'資產負債組成','card-nw-sub':'各項資產加總，扣掉負債就是淨資產。',
  'card-resilience':'崩盤韌性','card-resilience-sub':'不同崩盤情境下，流動資產第一次不夠用的年齡',
  'note-resilience':'紅色：退休金能提領前就不夠用。橙色：90 歲前用完。綠色：撐到 99 歲。',
@@ -683,7 +683,7 @@ const T={zh:{
  'sc-semi-lbl-base':'Semi-retirement','sc-tw-lbl-base':'Stop work → pension access','sc-semi-lbl-pos':'Semi-retirement: monthly surplus','sc-semi-lbl-neg':'Semi-retirement: monthly deficit','sc-tw-lbl-pos':'Stop work → pension access: monthly surplus','sc-tw-lbl-neg':'Stop work → pension access: monthly deficit','sc-sipp-lbl':'Sustainable monthly income at pension access',
  'card-main':'Yearly cash flow','card-main-sub':'Green = recurring income (salary, rent, State Pension) · Red = spending + tax · the gap comes from liquid assets · Solid = liquid assets · Dashed = net worth (right axis)',
  'card-exp':'Spending Breakdown','card-exp-sub':'Adds up to the red bars on the main chart','exp-sub-real':"Adds up to the red bars on the main chart. Mortgage payments are fixed in pounds, so in today's money inflation shrinks them each year until they stop.",
- 'card-inc':'Income Sources','card-inc-sub':'Recurring income, plus what is drawn from assets to cover the gap',
+ 'card-inc':'Income Sources','card-inc-sub':'Recurring income, plus what is drawn from assets to cover the gap. By default, once you stop work, the pension is drawn each year up to the tax-free Personal Allowance (about £16,800). <a href="/retirement/sipp-isa#drawdown">Why (in Chinese) →</a>',
  'card-nw':'Assets & Liabilities','card-nw-sub':'Everything you own, minus debt, is your net worth.',
  'card-resilience':'Crash Resilience','card-resilience-sub':'Age at which liquid assets first fall short, for each crash',
  'note-resilience':'Red: runs short before the pension can be drawn. Orange: runs out before 90. Green: lasts to 99.',
