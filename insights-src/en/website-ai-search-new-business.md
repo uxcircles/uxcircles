@@ -11,6 +11,8 @@ You've registered the company, found your first suppliers and set up an Instagra
 
 But before someone pays, books or calls a business they don't know, they look it up. More and more, they don't only search on Google. They ask an AI assistant such as ChatGPT, Perplexity or the AI answer at the top of Google. Both kinds of search end up looking for the same thing: a clear website that says who you are and what you do.
 
+![With only a social page, AI search has nothing to quote. A clear website gives it the facts.](/insights/img/website-ai-search-new-business-en-1.webp)
+
 ## Social media isn't enough on its own
 
 - <b>Posts disappear.</b> Your prices, opening hours or delivery areas sink down the feed within days. A customer looking for them later can't find them.
