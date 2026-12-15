@@ -127,6 +127,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ux-circles.com/retirement/mpf-uk</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ux-circles.com/work/retirement-simulator</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
