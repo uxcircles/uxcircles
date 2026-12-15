@@ -241,6 +241,12 @@ body.dock-on{padding-bottom:100px;}
   .dock,.sheet{display:none!important;}
 }
 
+/* ── Share image ── */
+.sc{align-items:center;}
+.sc-card-m{max-width:460px;}
+.sc-img{display:block;width:100%;aspect-ratio:1080/1350;max-height:62vh;object-fit:contain;border-radius:14px;background:#0b0b0d;border:1px solid var(--border);}
+.sc-img.loading{opacity:.4;}
+.sc .ob-actions{justify-content:stretch;}.sc .ob-actions .pill{flex:1 1 0;}
 /* ── Onboarding ── */
 .ob{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px;}
 .ob-card{width:100%;max-width:580px;background:var(--bg2);border:1px solid var(--border-strong);border-radius:24px;padding:26px 24px 20px;box-shadow:0 24px 60px var(--shadow);}
@@ -359,6 +365,7 @@ body.dock-on{padding-bottom:100px;}
   </div>
 
   <div class="toolbar">
+    <button class="pill primary" type="button" id="btn-card" data-i18n="btn-card">分享我的結果</button>
     <button class="pill" type="button" id="btn-share" data-i18n="btn-share">複製分享連結</button>
     <button class="pill" type="button" id="btn-csv" data-i18n="btn-csv">下載 CSV</button>
     <button class="pill" type="button" id="btn-print" data-i18n="btn-print">列印／存成 PDF</button>
@@ -459,6 +466,18 @@ body.dock-on{padding-bottom:100px;}
   <div class="sheet-body" id="sheet-body"></div>
 </div>
 
+<div class="ob sc" id="sc" hidden role="dialog" aria-modal="true" aria-labelledby="sc-title">
+  <div class="ob-card sc-card-m">
+    <div class="ob-head"><h2 id="sc-title" data-i18n="sc-title">分享我的結果</h2><button type="button" class="ob-x" id="sc-close" aria-label="關閉" data-i18n-aria="ob-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <p data-i18n="sc-sub">圖片只有年齡和機率，不含任何金額。</p>
+    <img id="sc-img" class="sc-img" alt="">
+    <div class="ob-actions">
+      <button class="pill" type="button" id="sc-copy" data-i18n="sc-copy">複製文字和連結</button>
+      <button class="pill" type="button" id="sc-dl" data-i18n="sc-dl">下載圖片</button>
+      <button class="pill primary" type="button" id="sc-share" data-i18n="sc-share" hidden>分享</button>
+    </div>
+  </div>
+</div>
 <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="ob-title">
   <form class="ob-card" id="ob-form" novalidate>
     <div class="ob-head"><h2 id="ob-title" data-i18n="ob-title">先回答幾個問題</h2><div class="ob-head-r"><div id="ob-lang-slot"></div><button type="button" class="ob-x" id="ob-close" aria-label="關閉" data-i18n-aria="ob-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
@@ -587,6 +606,9 @@ const T={zh:{
  'card-mc':'成功機率（隨機模擬）','card-mc-sub':'在 400 種市場走勢下，不需要借貸就能付完生活費的機率',
  'note-mc':'每年的報酬會隨機上下波動，讓你看到「市場運氣」的影響。這不是預測。',
  'mc-to':a=>`到 ${a} 歲`,'leg-mc-band':'流動資產（10–90 百分位）','leg-mc-med':'中位數','leg-mc-fixed':'固定報酬','leg-ni':'自願補繳 NI',
+ 'btn-card':'分享我的結果','sc-title':'分享我的結果','sc-sub':'圖片只有年齡和機率，不含任何金額。','sc-copy':'複製文字和連結','sc-dl':'下載圖片','sc-share':'分享','sc-copied':'已複製',
+ 'sc-alt':c=>`我的錢能撐到${c.liqAge?c.liqAge+' 歲':' 99 歲以後'}，活到 ${c.probAge} 歲都不用借錢的機率 ${Math.round(c.prob*100)}%`,
+ 'sc-text':c=>`算了一下，我的錢能撐到${c.liqAge?c.liqAge+' 歲':' 99 歲以後'}。你的呢？在英國的台灣人、香港人可以免費試算：`,
  'btn-share':'複製分享連結','btn-csv':'下載 CSV','btn-print':'列印／存成 PDF','share-note':'分享連結裡含有你輸入的數字，只傳給你信任的人。',
  'shared-banner':'你正在看別人分享的情境。','btn-restore':'回到我自己的數字','copied':'已複製分享連結','copy-fail':'無法自動複製，請複製這個網址：',
  'more-nw-s':'了解計算方式',
@@ -663,6 +685,9 @@ const T={zh:{
  'card-mc':'Chance of Success (random simulation)','card-mc-sub':'Across 400 market paths, the chance living costs are covered without borrowing',
  'note-mc':'Each year’s return moves up or down at random, to show how much market luck matters. It is not a forecast.',
  'mc-to':a=>`To age ${a}`,'leg-mc-band':'Liquid assets (10th–90th pct)','leg-mc-med':'Median','leg-mc-fixed':'Fixed returns','leg-ni':'Voluntary NI',
+ 'btn-card':'Share my result','sc-title':'Share my result','sc-sub':'The image shows only ages and percentages, never amounts.','sc-copy':'Copy text and link','sc-dl':'Download image','sc-share':'Share','sc-copied':'Copied',
+ 'sc-alt':c=>`My money lasts ${c.liqAge?'to '+c.liqAge:'past 99'}; ${Math.round(c.prob*100)}% chance of never borrowing up to age ${c.probAge}`,
+ 'sc-text':c=>`I ran the numbers: my money lasts ${c.liqAge?'to age '+c.liqAge:'past 99'}. How about yours? Free UK retirement calculator:`,
  'btn-share':'Copy share link','btn-csv':'Download CSV','btn-print':'Print / save PDF','share-note':'The share link contains your numbers. Only send it to people you trust.',
  'shared-banner':'You are viewing a scenario someone shared with you.','btn-restore':'Back to my own numbers','copied':'Share link copied','copy-fail':"Couldn't copy automatically. Copy this link:",
  'more-nw-s':'How it works',
@@ -1578,6 +1603,108 @@ function assumptionsText(){
 function fillPrint(){document.getElementById('print-assump').innerHTML=`<div class="card-title">${t('pa-title')}</div><div>${assumptionsText()}</div><div style="margin-top:6px">${t(REAL?'sub-real':'sub-nom')}</div>`;}
 window.addEventListener('beforeprint',fillPrint); // also covers the browser's own Print menu
 document.getElementById('btn-print').addEventListener('click',()=>{track('calc_print');fillPrint();window.print();});
+
+// ───────────────────────── Share result image (no amounts) ─────────────────────────
+// Only ages and percentages go on the image; the liquid-asset curve is drawn as a shape with no £ scale.
+const CARD_URL='ux-circles.com/retirement-calculator';
+function cardData(){
+  const p=P, raw=simulate(p,CRASH), d=deflate(raw);
+  const k=raw.unmet.findIndex(v=>v>0), liqAge=k<0?null:AGES[k];
+  const probAge=p.age<90?90:99, prob=monteCarlo(p).prob(probAge);
+  return {liqAge,probAge,prob,liq:d.liqA.map(v=>Math.max(0,v)),stop:p.stopAge,age:p.age};
+}
+async function drawCard(){
+  const c=cardData(), W=1080, H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const x=cv.getContext('2d'), zh=LANG==='zh';
+  const F='Inter,"Noto Sans TC",system-ui,sans-serif';
+  const tx={
+    kick:zh?'英國退休試算':'UK retirement calculator',
+    lead:zh?'我的錢能撐到':'My money lasts',
+    age:c.liqAge?(zh?`${c.liqAge} 歲`:`to ${c.liqAge}`):(zh?'99 歲以後':'past 99'),
+    probL:zh?`活到 ${c.probAge} 歲都不用借錢的機率`:`Chance of never borrowing up to age ${c.probAge}`,
+    probS:zh?'在 400 種市場走勢下模擬':'Across 400 simulated market paths',
+    chart:zh?'流動資產的走勢（不含金額）':'Liquid assets over time (no amounts shown)',
+    now:zh?`現在 ${c.age} 歲`:`Now ${c.age}`, stop:zh?`${c.stop} 歲停止工作`:`Stop work at ${c.stop}`,
+    q:zh?'你的錢能撐到幾歲？免費試算':'How long will your money last? Free calculator',
+    by:zh?'設計 UX CIRCLES':'Design UX CIRCLES'};
+  try{ await Promise.all(['500','700','800'].map(w=>document.fonts.load(`${w} 40px "Noto Sans TC"`,Object.values(tx).join('')+'0123456789%'))); await document.fonts.ready; }catch(e){}
+  const pos='#34d399', warn='#f2b25c', bad='#f87171', acc='#8b93f0';
+  const ageCol=acc, prCol=c.prob>=.85?pos:c.prob>=.6?warn:bad;
+  // background
+  x.fillStyle='#0b0b0d'; x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W-60,60,0,W-60,60,760); g.addColorStop(0,'rgba(139,147,240,.24)'); g.addColorStop(1,'rgba(139,147,240,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  const L=88;
+  // brand mark
+  const sq=(a,b,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(a,b,26,26,6);x.fill();};
+  sq(L,118,'#3f4a7a'); sq(L+30,118,'#5b63d6'); sq(L+30,88,'#8b93f0');
+  x.fillStyle='#9aa1ff'; x.font=`700 34px ${F}`; x.textBaseline='alphabetic'; x.fillText(tx.kick,L+76,138);
+  // headline
+  x.fillStyle='#d6d6db'; x.font=`700 54px ${F}`; x.fillText(tx.lead,L,282);
+  x.fillStyle=ageCol; x.font=`800 ${tx.age.length>6?150:180}px ${F}`; x.fillText(tx.age,L-6,460);
+  // probability block
+  x.strokeStyle='#2c2c33'; x.lineWidth=2; x.beginPath(); x.moveTo(L,530); x.lineTo(W-L,530); x.stroke();
+  x.fillStyle=prCol; x.font=`800 132px ${F}`; const pr=Math.round(c.prob*100)+'%'; x.fillText(pr,L-4,680);
+  const pw=x.measureText(pr).width;
+  x.fillStyle='#f5f5f4'; x.font=`700 36px ${F}`; const py=wrap(tx.probL,L+pw+36,616,W-L-(L+pw+36),46);
+  x.fillStyle='#8a8a90'; x.font=`500 28px ${F}`; x.fillText(tx.probS,L+pw+36,py+48);
+  // curve
+  const cx0=L, cx1=W-L, cy0=800, cy1=1060, n=c.liq.length, mx=Math.max(1,...c.liq);
+  x.fillStyle='#8a8a90'; x.font=`500 26px ${F}`; x.fillText(tx.chart,L,cy0-28);
+  const gx=i=>cx0+(cx1-cx0)*i/(n-1), gy=v=>cy1-(cy1-cy0-52)*v/mx;
+  const ag=x.createLinearGradient(0,cy0,0,cy1); ag.addColorStop(0,'rgba(139,147,240,.45)'); ag.addColorStop(1,'rgba(139,147,240,.04)');
+  x.beginPath(); x.moveTo(gx(0),cy1); c.liq.forEach((v,i)=>x.lineTo(gx(i),gy(v))); x.lineTo(gx(n-1),cy1); x.closePath(); x.fillStyle=ag; x.fill();
+  x.beginPath(); c.liq.forEach((v,i)=>i?x.lineTo(gx(i),gy(v)):x.moveTo(gx(i),gy(v))); x.strokeStyle=acc; x.lineWidth=5; x.lineJoin='round'; x.stroke();
+  x.strokeStyle='#2c2c33'; x.lineWidth=2; x.beginPath(); x.moveTo(cx0,cy1); x.lineTo(cx1,cy1); x.stroke();
+  const mark=(age,label,col,align)=>{const i=age-c.age; if(i<0||i>=n)return; const px=gx(i);
+    x.setLineDash([6,8]); x.strokeStyle=col; x.lineWidth=2; x.beginPath(); x.moveTo(px,cy0); x.lineTo(px,cy1); x.stroke(); x.setLineDash([]);
+    x.fillStyle=col; x.font=`600 26px ${F}`; x.textAlign=align; x.fillText(label,align==='right'?px-12:px+12,cy0+28); x.textAlign='left';};
+  if(c.stop>c.age) mark(c.stop,tx.stop,'#b8b8bd',c.stop-c.age>(n*.6)?'right':'left');
+  if(c.liqAge) mark(c.liqAge,zh?`${c.liqAge} 歲用完`:`Runs out at ${c.liqAge}`,ageCol,'right');
+  x.fillStyle='#8a8a90'; x.font=`500 26px ${F}`; x.fillText(tx.now,cx0,cy1+42); x.textAlign='right'; x.fillText(zh?'99 歲':'99',cx1,cy1+42); x.textAlign='left';
+  // footer
+  x.fillStyle='rgba(139,147,240,.10)'; x.beginPath(); x.roundRect(L,1150,W-2*L,128,24); x.fill();
+  x.fillStyle='#f5f5f4'; x.font=`700 34px ${F}`; x.fillText(tx.q,L+36,1204);
+  x.fillStyle='#9aa1ff'; x.font=`600 30px ${F}`; x.fillText(CARD_URL,L+36,1250);
+  x.fillStyle='#8a8a90'; x.font=`500 24px ${F}`; x.textAlign='right'; x.fillText(tx.by,W-L,1316); x.textAlign='left';
+  function wrap(s,x0,y0,w,lh){ // CJK-friendly: break between any characters, keep English words whole
+    const parts=zh?[...s]:s.split(/(\s+)/); let line='',y=y0;
+    for(const ch of parts){const tst=line+ch; if(x.measureText(tst).width>w&&line.trim()){x.fillText(line.trim(),x0,y);line=ch.trimStart();y+=lh;}else line=tst;}
+    if(line.trim())x.fillText(line.trim(),x0,y);
+    return y;
+  }
+  return {cv,c};
+}
+let CARD_BLOB=null, CARD_INFO=null;
+async function openCard(){
+  track('calc_share_image_open');
+  const m=document.getElementById('sc'); m.hidden=false; document.body.style.overflow='hidden';
+  const img=document.getElementById('sc-img'); img.removeAttribute('src'); img.classList.add('loading');
+  const {cv,c}=await drawCard(); CARD_INFO=c;
+  CARD_BLOB=await new Promise(r=>cv.toBlob(r,'image/png'));
+  img.src=URL.createObjectURL(CARD_BLOB); img.classList.remove('loading');
+  img.alt=t('sc-alt',c);
+  const f=new File([CARD_BLOB],'my-retirement.png',{type:'image/png'});
+  document.getElementById('sc-share').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
+}
+function closeCard(){document.getElementById('sc').hidden=true;document.body.style.overflow='';}
+const cardLink=()=>'https://'+CARD_URL+'?utm_source=share_card&utm_medium=social';
+document.getElementById('btn-card').addEventListener('click',openCard);
+document.getElementById('sc-close').addEventListener('click',closeCard);
+document.getElementById('sc').addEventListener('click',e=>{if(e.target.id==='sc')closeCard();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('sc').hidden)closeCard();});
+document.getElementById('sc-dl').addEventListener('click',()=>{
+  if(!CARD_BLOB)return; track('calc_share_image',{method:'download'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(CARD_BLOB);a.download='my-retirement.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+});
+document.getElementById('sc-share').addEventListener('click',async()=>{
+  if(!CARD_BLOB)return;
+  const f=new File([CARD_BLOB],'my-retirement.png',{type:'image/png'});
+  try{await navigator.share({files:[f],text:t('sc-text',CARD_INFO)+' '+cardLink()});track('calc_share_image',{method:'native'});}catch(e){}
+});
+document.getElementById('sc-copy').addEventListener('click',()=>{
+  const s=t('sc-text',CARD_INFO)+' '+cardLink(); track('calc_share_image',{method:'copy_text'});
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(s).then(()=>toast(t('sc-copied')),()=>window.prompt('',s)); else window.prompt('',s);
+});
 
 // ───────────────────────── Boot ─────────────────────────
 // Moved from the old workers.dev address: it hands over what was saved there as #m=… — keep it as this visitor's own scenario
