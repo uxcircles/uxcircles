@@ -23,3 +23,6 @@
 # Until there is a Chinese professionals page
 /zh/professionals    /professionals         302
 /zh/professionals/   /professionals         302
+
+# Merged into the SIPP/ISA guide (Dec 2026).
+/retirement/pension-or-isa    /retirement/sipp-isa    301
