@@ -22,6 +22,26 @@
 - [Selected work](https://ux-circles.com/work): multi-role platform redesign for UHNW wealth management; financial data app for iOS and Android; second-hand film camera marketplace; sports event management MVP; brand and packaging for consumer food brands.
 - [Call Me Taiwan case study](https://ux-circles.com/callmetaiwan): editorial website for a Taiwan identity advocacy NGO, with data visualisation.
 
+## Retirement calculator and guides (Traditional Chinese)
+
+A free retirement cash-flow simulator and plain-language guides for Taiwanese and Hong Kong people in the UK, whether they retire in the UK or move back to Asia. Built and maintained by UX CIRCLES. General information, not financial advice.
+
+- [退休現金流試算 / Retirement cash-flow calculator](https://ux-circles.com/retirement-calculator): free, no sign-up, runs in the browser (data is not uploaded). Projects pensions, ISAs and property to age 99 for retiring in the UK, Taiwan, Hong Kong, Malaysia, Spain or Portugal, with UK income tax, State Pension, voluntary NI and 400 simulated market paths.
+- [Retirement simulator case study (English)](https://ux-circles.com/work/retirement-simulator): how the calculator was designed.
+- [英國退休指南 / UK retirement guides](https://ux-circles.com/retirement/): index of all guides.
+- [SIPP、職場退休金、ISA 差在哪？錢該放哪裡，依收入決定存錢順序](https://ux-circles.com/retirement/sipp-isa): SIPP 和職場退休金可以抵所得稅，還能降低「計算收入」，保住 Child Benefit 和免費托育；ISA 隨時能領、全部免稅。各種 ISA 介紹、每 £1 放進退休金能換回多少、依收入的存錢順序，以及打算回台灣退休要注意什麼。
+- [為什麼要儘早投資？報酬率為什麼抓 7%？退休後為什麼要加債券？](https://ux-circles.com/retirement/investing-early): 早十年開始，每月存一半就夠。試算器為什麼預設 7% 報酬率、什麼是名目和實質報酬，以及退休後為什麼要提高債券比例：同樣的平均報酬，崩盤發生的時間點可以讓錢早用完 30 年。
+- [在英國投資要買什麼、用哪個平台？全球指數基金、累積型與平台費用比較](https://ux-circles.com/retirement/index-funds-platforms): 在英國用 ISA 和 SIPP 投資，為什麼選全球指數基金、累積型（Acc）和配息型差在哪、為什麼不要碰 CFD，以及 Trading 212、Vanguard、AJ Bell、interactive investor、HL 的平台費用比較。
+- [英國國家退休金怎麼算？NI 要繳幾年、可以補繳嗎？](https://ux-circles.com/retirement/state-pension-ni): 英國國家退休金（State Pension）2026/27 全額每週 £241.30。至少要 10 年 NI 才領得到、35 年領全額。給在英國的台灣人、香港人：怎麼算、幾歲能領、年資不夠怎麼補繳，住海外時補繳的新規定。
+- [退休金怎麼領最省稅？英國私人退休金提領方式與注意事項](https://ux-circles.com/retirement/pension-drawdown): SIPP 和職場退休金 55 歲（2028 年起 57 歲）可以開始領。一次領還是分次領、25% 免稅怎麼用、每年領多少不用繳稅，以及緊急稅碼、£10,000 提撥上限、遺產稅、搬回台灣等 10 個要注意的地方。
+- [照顧爸媽要花多少？在英國的台灣人、香港人怎麼放進退休計畫](https://ux-circles.com/retirement/parents-care): 爸媽在台灣或香港，需要照顧時一個月要花多少？外籍看護、安養機構的費用，長照補助，以及兩位長輩照顧十年大約 £19 萬，對你的退休會造成多大影響。
+- [回台灣退休，英國國家退休金會「凍結」？影響有多大](https://ux-circles.com/retirement/frozen-state-pension): 住在台灣、香港領英國國家退休金，金額不會每年調漲。以全額 £12,548 計算，20 年後的購買力只剩約 £6,900，累積少領約 £64,000（今日幣值）。凍結怎麼算、搬回英國會怎樣、怎麼把它放進退休計畫。
+- [移英港人的強積金：能否提取？在英國要交稅嗎？如何納入退休規劃](https://ux-circles.com/retirement/mpf-uk): BN(O) 港人以「永久離港」提取強積金的最新情況、65 歲前可以怎樣部署、英港稅務協定下強積金在英國是否要交稅，以及如何把強積金和英國退休金、國家退休金一起規劃。
+- [在英國哪裡退休最好？12 個城市完整比較（房價、華人社群、直飛航班、醫療）](https://ux-circles.com/retirement/uk-cities): 給留在英國退休的台灣人、香港人：比較各城市平均租金、市政稅、退休生活費標準和治安，以及倫敦、曼徹斯特、伯明罕／伯明翰、里茲／列斯、雪菲爾／錫菲、諾丁漢／諾定咸、格拉斯哥、愛丁堡、伯恩茅斯／般尼茅夫等城市，比較房價、華人社群與亞洲超市、直飛台北和香港的航班、醫療、氣候，以及蘇格蘭免費個人照護等差異。
+- [「400 種市場走勢」是什麼？看懂退休試算的成功機率](https://ux-circles.com/retirement/monte-carlo): 退休試算裡的隨機模擬（Monte Carlo）是什麼？為什麼要跑 400 種市場走勢、成功機率 50% 代表什麼、要多少才算安全，以及怎麼提高成功機率。
+- [「今日幣值」和「名目金額」差在哪？看退休試算前一定要懂](https://ux-circles.com/retirement/todays-money): 30 年後的 £100,000，只等於今天的 £41,000 左右。用白話解釋今日幣值和名目金額、為什麼退休試算要用今日幣值、為什麼房貸看起來會越來越少，以及名目報酬和實質報酬的差別。
+- [退休試算名詞解釋：流動資產、淨資產、今日幣值、股債比…](https://ux-circles.com/retirement/glossary): 退休試算器裡每個名詞的白話解釋：流動資產和淨資產、今日幣值和名目金額、SIPP、ISA、NI 年資、國家退休金凍結、股債比、隨機模擬、崩盤情境。
+
 ## Optional
 
 - [Contact](https://ux-circles.com/contact): enquiry form (choose app/product, brand & website, professional firm, restaurant or free redesign), free 25-minute call booking, WhatsApp +44 7343 132461 and hello@ux-circles.com.
