@@ -51,6 +51,8 @@ A free retirement cash-flow simulator and plain-language guides for Taiwanese an
 <!-- insights:start -->
 ## Insights
 
+- [Google 商家檔案：客人常常最先看到的是它](https://ux-circles.com/zh/insights/google-business-profile): 很多客人還沒點進網站，就先看到你的 Google 商家檔案。怎麼填好，以及事務所最常漏掉的地方。
+- [Your Google Business Profile is often the first thing clients see](https://ux-circles.com/insights/google-business-profile): Before they reach your website, many clients see your Google Business Profile. How to fill it in properly, and the details firms most often miss.
 - [在英國創業：網站在 AI 搜尋時代為什麼更重要](https://ux-circles.com/zh/insights/website-ai-search-new-business): 在英國創業，客人下單前會先查你的網站，AI 搜尋也會讀它。新事業的網站需要哪些內容，五分鐘就能檢查。
 - [Starting a business in the UK? Why your website matters more in the age of AI search](https://ux-circles.com/insights/website-ai-search-new-business): Starting a business in the UK? Customers check your website before they buy, and AI search tools read it too. What a new business website needs.
 - [英國事務所網站的 5 個常見錯誤（服務華語客人篇）](https://ux-circles.com/zh/insights/five-website-mistakes): 服務華語客人的英國律師、會計師和地產代理，網站上最常見的五個問題，以及各自的修法。
