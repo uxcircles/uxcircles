@@ -26,7 +26,7 @@
 
   var a = document.createElement('a');
   a.className = 'wa-float';
-  a.href = 'https://wa.me/447799943843?text=' + encodeURIComponent(text);
+  a.href = 'https://wa.me/447343132461?text=' + encodeURIComponent(text);
   a.target = '_blank';
   a.rel = 'noopener';
   a.setAttribute('aria-label', zh ? 'WhatsApp 聯絡我們' : 'WhatsApp us');
