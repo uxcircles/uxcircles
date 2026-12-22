@@ -145,9 +145,15 @@
   <!-- insights:start -->
   <url>
     <loc>https://ux-circles.com/insights</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ux-circles.com/insights/about-page</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ux-circles.com/insights/fee-table-image</loc>
@@ -199,9 +205,15 @@
   </url>
   <url>
     <loc>https://ux-circles.com/zh/insights</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ux-circles.com/zh/insights/about-page</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ux-circles.com/zh/insights/fee-table-image</loc>
