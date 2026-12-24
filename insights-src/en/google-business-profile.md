@@ -49,5 +49,3 @@ Your name, address and phone number should match exactly on your profile, your w
 - [ ] Is the map pin on your actual entrance?
 - [ ] Have you set your Christmas and New Year hours?
 - [ ] Have you replied to your last five reviews?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

@@ -43,5 +43,3 @@ Ask a friend who hasn't seen your website to open it on their phone. Give them o
 - [ ] How would I contact them right now?
 
 Any question they can't answer is something to move higher up the page.
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

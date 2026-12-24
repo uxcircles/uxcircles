@@ -37,5 +37,3 @@ notion: https://app.notion.com/p/412b5cffdfd981afa3e1ce6de99ee66f
 - [ ] 有沒有露出程式碼或英文的預設文字？
 - [ ] 用中文搜尋你的主要服務，網站會出現嗎？
 - [ ] 中文版有清楚的聯絡方式嗎？
-
-<i>林俊全（Chun-Chuan Lin）是有 14 年經驗的產品設計師，也是倫敦網頁設計工作室 UX CIRCLES 的創辦人。</i>

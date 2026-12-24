@@ -43,5 +43,3 @@ notion: https://app.notion.com/p/412b5cffdfd98118a26ffd1d8e9bc8b4
 - [ ] 如果現在要聯絡，怎麼做？
 
 他答不出來的問題，就是你該往頁面上方移的內容。
-
-<i>林俊全（Chun-Chuan Lin）是有 14 年經驗的產品設計師，也是倫敦網頁設計工作室 UX CIRCLES 的創辦人。</i>

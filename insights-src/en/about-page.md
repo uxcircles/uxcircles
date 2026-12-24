@@ -52,5 +52,3 @@ Hong Kong and Taiwanese clients often look for the same things, but in different
 - [ ] Does the first sentence say who you help, in plain words?
 - [ ] Are there any phrases that could describe any firm? Replace them with facts.
 - [ ] Is there a clear way to contact you at the end of the page?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

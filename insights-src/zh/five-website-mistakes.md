@@ -44,5 +44,3 @@ notion: https://app.notion.com/p/412b5cffdfd981c2b3e8effb6442fcb5
 ## 這些都不難修
 
 每一項都能在一個下午內改好，而每一項，都可能決定客人打給你，還是打給名單上的下一家。
-
-<i>林俊全（Chun-Chuan Lin）是有 14 年經驗的產品設計師，也是倫敦網頁設計工作室 UX CIRCLES 的創辦人。</i>

@@ -49,5 +49,3 @@ notion: https://app.notion.com/p/430b5cffdfd98179a229f3bea583b81a
 - [ ] 地圖定位是在你真正的門口嗎？
 - [ ] 聖誕和新年的營業時間設好了嗎？
 - [ ] 最近五則評價都回覆了嗎？
-
-<i>林俊全（Chun-Chuan Lin）是有 14 年經驗的產品設計師，也是倫敦網頁設計工作室 UX CIRCLES 的創辦人。</i>
