@@ -51,6 +51,8 @@ A free retirement cash-flow simulator and plain-language guides for Taiwanese an
 <!-- insights:start -->
 ## Insights
 
+- [讓客人放心聯絡的「關於我們」頁](https://ux-circles.com/zh/insights/about-page): 「關於我們」是小型事務所網站上最常被打開的頁面之一。客人在那裡找什麼，怎麼寫才能建立信任。
+- [What to put on your About page so clients feel safe to call](https://ux-circles.com/insights/about-page): The About page is one of the most visited pages on a small firm's website. What clients look for there, and how to write one that builds trust.
 - [Google 商家檔案：客人常常最先看到的是它](https://ux-circles.com/zh/insights/google-business-profile): 很多客人還沒點進網站，就先看到你的 Google 商家檔案。怎麼填好，以及事務所最常漏掉的地方。
 - [Your Google Business Profile is often the first thing clients see](https://ux-circles.com/insights/google-business-profile): Before they reach your website, many clients see your Google Business Profile. How to fill it in properly, and the details firms most often miss.
 - [在英國創業：網站在 AI 搜尋時代為什麼更重要](https://ux-circles.com/zh/insights/website-ai-search-new-business): 在英國創業，客人下單前會先查你的網站，AI 搜尋也會讀它。新事業的網站需要哪些內容，五分鐘就能檢查。
