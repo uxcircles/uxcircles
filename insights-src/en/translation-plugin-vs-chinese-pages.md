@@ -37,5 +37,3 @@ Write these in Chinese, not just translate them. Use the words your clients use.
 - [ ] Is any code or English placeholder text visible?
 - [ ] Search for your main service in Chinese. Does your website appear?
 - [ ] Does the Chinese version have a clear way to contact you?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

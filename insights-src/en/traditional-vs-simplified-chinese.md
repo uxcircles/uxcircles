@@ -48,5 +48,3 @@ The most common sign of this is a page that mixes both scripts: a Traditional Ch
 - [ ] Scan the Chinese pages for any characters in the other script, especially in menus and footers.
 - [ ] Do key terms like mortgage, property and law firm use your clients' words?
 - [ ] Is the language switcher easy to find on a phone?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

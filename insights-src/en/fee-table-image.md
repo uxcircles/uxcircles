@@ -44,5 +44,3 @@ Two small changes make a big difference:
 - [ ] Does any pop-up cover the fees? Can you close it easily?
 - [ ] Is your free consultation visible without scrolling?
 - [ ] Are the prices the same as the ones you quote today?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

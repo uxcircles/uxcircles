@@ -37,5 +37,3 @@ notion: https://app.notion.com/p/412b5cffdfd98197b18cc5640f04b3eb
 - [ ] 從頁尾複製信箱地址，寄一封測試信給自己。
 - [ ] 客人能一按就用 WhatsApp 聯絡你嗎？
 - [ ] 首頁、頁尾和聯絡頁的地址都一樣嗎？
-
-<i>林俊全（Chun-Chuan Lin）是有 14 年經驗的產品設計師，也是倫敦網頁設計工作室 UX CIRCLES 的創辦人。</i>

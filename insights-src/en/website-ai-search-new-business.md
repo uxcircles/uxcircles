@@ -64,5 +64,3 @@ You don't need twenty pages. Five is a good start:
 - [ ] Are your prices and opening hours written as text, not only in images?
 - [ ] Are your name, address and phone number the same on your website and your Google profile?
 - [ ] Can a customer find you in both English and Chinese?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

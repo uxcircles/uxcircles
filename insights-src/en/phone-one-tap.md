@@ -37,5 +37,3 @@ Contact details sound like the easiest part of a website, but they break more of
 - [ ] Copy the email address from the footer and send yourself a test message.
 - [ ] Can a client reach you on WhatsApp in one tap?
 - [ ] Is your address the same on the homepage, footer and contact page?
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

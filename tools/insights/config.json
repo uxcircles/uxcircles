@@ -19,7 +19,9 @@
     "cta_primary_label": "Get a free homepage redesign",
     "cta_primary_href": "/free?utm_source=insights&utm_medium=article",
     "cta_whatsapp_label": "WhatsApp us",
-    "cta_whatsapp_text": "Hi UX CIRCLES, I read your article and I'd like to ask about "
+    "cta_whatsapp_text": "Hi UX CIRCLES, I read your article and I'd like to ask about ",
+    "author_name": "Chun-Chuan Lin",
+    "author_bio": "Product designer with 14 years of experience and founder of UX CIRCLES, a web design studio in London. Previously founding designer at a fintech platform, and earlier at Synology and Acer."
   },
   "zh": {
     "base": "/zh/insights",
@@ -40,6 +42,8 @@
     "cta_primary_is_whatsapp": true,
     "cta_whatsapp_text": "你好，我看了你們的文章，想詢問",
     "cta_secondary_label": "免費首頁改版",
-    "cta_secondary_href": "/free?utm_source=insights&utm_medium=article&utm_content=zh"
+    "cta_secondary_href": "/free?utm_source=insights&utm_medium=article&utm_content=zh",
+    "author_name": "林俊全 Chun-Chuan Lin",
+    "author_bio": "有 14 年經驗的產品設計師，倫敦網頁設計工作室 UX CIRCLES 的創辦人。曾任金融科技平台的創始設計師，更早在 Synology 和 Acer 工作。"
   }
 }

@@ -44,5 +44,3 @@ The firm says it serves Chinese-speaking clients, but the Chinese pages are miss
 ## None of these take long
 
 Each of these can be fixed in an afternoon, and each one can be the difference between a client calling you or the next firm on their list.
-
-<i>Chun-Chuan Lin is a product designer with 14 years of experience and the founder of UX CIRCLES, a web design studio in London.</i>

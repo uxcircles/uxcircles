@@ -125,7 +125,7 @@ def head(lang, title, description, canonical, og_image, alternates, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family={fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/insights.css?v=1">
+<link rel="stylesheet" href="/insights.css?v=2">
 <link rel="stylesheet" href="/smb.css?v=6">
 <script src="/consent.js?v=9" defer></script>
 <script src="/wa-float.js?v=1" defer{' data-text="' + esc(c['cta_whatsapp_text']) + '"' if lang == 'zh' else ''}></script>
@@ -193,6 +193,13 @@ def wa_link(text):
     return f"https://wa.me/{CFG['whatsapp']}?text={quote(text)}"
 
 
+AUTHOR_LINKEDIN = "https://www.linkedin.com/in/chun-chuan-lin/"
+AUTHOR = {"@type": "Person", "@id": "https://ux-circles.com/#chun-chuan-lin", "name": "Chun-Chuan Lin",
+          "url": AUTHOR_LINKEDIN, "image": "https://ux-circles.com/photo-chunchuan.webp",
+          "jobTitle": "Founder · Product Design Lead", "worksFor": {"@id": "https://ux-circles.com/#organization"},
+          "sameAs": [AUTHOR_LINKEDIN]}
+
+
 def render_post(p):
     c = CFG[p["lang"]]
     # Notion checklists ("- [ ] item") become a styled tick box
@@ -206,7 +213,7 @@ def render_post(p):
         "inLanguage": c["html_lang"], "datePublished": p["date"].isoformat(),
         "dateModified": str(p.get("updated") or p["date"].isoformat()),
         "mainEntityOfPage": SITE + canonical, "image": SITE + og_path(p),
-        "author": {"@id": f"{SITE}/#organization"}, "publisher": {"@id": f"{SITE}/#organization"},
+        "author": AUTHOR, "publisher": {"@id": f"{SITE}/#organization"},
         "keywords": [TAG_EN.get(t, t) if p["lang"] == "en" else t for t in (p.get("tags") or [])],
     }
     extra = f'<script type="application/ld+json">\n{json.dumps(schema, ensure_ascii=False, indent=2)}\n</script>\n'
@@ -226,11 +233,16 @@ def render_post(p):
   <header class="post-head">
     <div class="ins-meta">{tags_html(p)}</div>
     <h1>{esc(p['title'])}</h1>
-    <div class="ins-meta"><time datetime="{p['date'].isoformat()}">{fmt_date(p['lang'], p['date'])}</time><span aria-hidden="true">·</span><span>UX CIRCLES</span></div>
+    <div class="ins-meta"><time datetime="{p['date'].isoformat()}">{fmt_date(p['lang'], p['date'])}</time><span aria-hidden="true">·</span><a class="post-byline" href="{AUTHOR_LINKEDIN}" target="_blank" rel="author noopener"><img src="/photo-chunchuan-96.webp" alt="" width="24" height="24">{esc(c['author_name'])}</a></div>
   </header>
   <div class="post-body">
 {body}
   </div>
+  <aside class="post-author">
+    <img src="/photo-chunchuan-96.webp" alt="{esc(c['author_name'])}" width="64" height="64" loading="lazy">
+    <div><p class="post-author-name"><a href="{AUTHOR_LINKEDIN}" target="_blank" rel="author noopener">{esc(c['author_name'])}</a></p>
+    <p>{esc(c['author_bio'])}</p></div>
+  </aside>
   <aside class="post-cta">
     <h2>{esc(c['cta_title'])}</h2>
     <p>{esc(c['cta_text'])}</p>
