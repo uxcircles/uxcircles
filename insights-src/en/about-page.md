@@ -1,7 +1,7 @@
 ---
 title: "What to put on your About page so clients feel safe to call"
 description: "The About page is one of the most visited pages on a small firm's website. What clients look for there, and how to write one that builds trust."
-date: 2026-12-22
+date: 2026-12-24
 tags: [信任感]
 topic: 9
 notion: https://app.notion.com/p/430b5cffdfd981169e50e269b1778064

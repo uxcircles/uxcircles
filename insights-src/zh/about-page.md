@@ -1,7 +1,7 @@
 ---
 title: "讓客人放心聯絡的「關於我們」頁"
 description: "「關於我們」是小型事務所網站上最常被打開的頁面之一。客人在那裡找什麼，怎麼寫才能建立信任。"
-date: 2026-12-22
+date: 2026-12-24
 tags: [信任感]
 topic: 9
 notion: https://app.notion.com/p/430b5cffdfd98105a6b4c2426d15e84b
