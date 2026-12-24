@@ -21,7 +21,7 @@
     "cta_whatsapp_label": "WhatsApp us",
     "cta_whatsapp_text": "Hi UX CIRCLES, I read your article and I'd like to ask about ",
     "author_name": "Chun-Chuan Lin",
-    "author_bio": "Product designer with 14 years of experience and founder of UX CIRCLES, a web design studio in London. Previously founding designer at a fintech platform, and earlier at Synology and Acer."
+    "author_bio": "Product designer with 14 years of experience at Synology, Acer and a fintech platform. Founder of UX CIRCLES, a web design studio in London."
   },
   "zh": {
     "base": "/zh/insights",
@@ -44,6 +44,6 @@
     "cta_secondary_label": "免費首頁改版",
     "cta_secondary_href": "/free?utm_source=insights&utm_medium=article&utm_content=zh",
     "author_name": "林俊全 Chun-Chuan Lin",
-    "author_bio": "有 14 年經驗的產品設計師，倫敦網頁設計工作室 UX CIRCLES 的創辦人。曾任金融科技平台的創始設計師，更早在 Synology 和 Acer 工作。"
+    "author_bio": "有 14 年經驗的產品設計師，曾在 Synology、Acer 和金融科技平台負責產品設計，現在是倫敦網頁設計工作室 UX CIRCLES 的創辦人。"
   }
 }
