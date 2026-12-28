@@ -15,7 +15,7 @@ Much of this information is not optional. UK rules say what regulated firms must
 
 ## What every UK business website needs
 
-- <b>Full company name, registered number and registered office</b> if you are a limited company or LLP. This is a Companies Act requirement.
+- <b>Company name, registered number, registered office and where you are registered</b> (for example "Registered in England and Wales") if you are a limited company or LLP. This comes from the Trading Disclosures Regulations 2015.
 - <b>Your professional body or regulator,</b> and any registration number, under the Provision of Services Regulations.
 - <b>A privacy notice</b> that explains what you do with personal data.
 
@@ -23,14 +23,19 @@ Much of this information is not optional. UK rules say what regulated firms must
 
 - <b>The SRA digital badge.</b> It must be on your homepage or every page, and it links to the SRA's own record of your firm.
 - <b>Your complaints procedure,</b> including how to complain to the Legal Ombudsman and when.
-- <b>Prices for certain services.</b> If you offer residential conveyancing, probate, immigration (except asylum), employment tribunal claims for unfair or wrongful dismissal, debt recovery up to £100,000, motoring offences or business licensing, you must publish price and service information.
+- <b>Prices for certain services.</b> If you offer any of these, you must publish price and service information:
+  - For individuals: residential conveyancing, uncontested probate, immigration applications and appeals (except asylum), summary-only motoring offences, and unfair or wrongful dismissal claims for employees.
+  - For businesses: defending unfair or wrongful dismissal claims, debt recovery up to £100,000, and licensing applications for business premises.
+- <b>Who does the work.</b> For those services, also show the experience and qualifications of the people who do the work and supervise it.
 
 The price page doesn't need a single fixed number. A range, what is included, what costs extra and how long it usually takes are all acceptable.
+
+The SRA is also consulting on new complaints rules in 2026, so check its website for changes.
 
 ## Accountants, immigration advisers and estate agents
 
 - <b>Accountants:</b> the name of your professional body, such as ICAEW, ACCA or AAT, and your firm's registration details where they apply.
-- <b>Immigration advisers:</b> your registration with the Immigration Advice Authority (formerly OISC) and the level you are authorised for.
+- <b>Immigration advisers:</b> your registration with the Immigration Advice Authority (called OISC until January 2025) and the level you are authorised for.
 - <b>Estate agents:</b> your redress scheme, such as The Property Ombudsman, and your client money protection scheme if you hold client money.
 
 ## Make it easy to find
@@ -41,7 +46,7 @@ The price page doesn't need a single fixed number. A range, what is included, wh
 
 ## A five-minute check
 
-- [ ] Is your company number and registered office in the footer?
+- [ ] Are your company number, registered office and place of registration in the footer?
 - [ ] Is your regulator and registration number visible without searching?
 - [ ] Solicitors: does the SRA badge show on your homepage?
 - [ ] Is there a complaints page that names the ombudsman?

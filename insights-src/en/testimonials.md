@@ -26,15 +26,16 @@ Before they call a firm they don't know, many clients want to hear from someone 
 
 ## The rules to follow
 
-- <b>Only use real reviews.</b> Since April 2025, the Digital Markets, Competition and Consumers Act makes fake reviews illegal in the UK, including writing them, buying them or hiding negative ones in a misleading way.
+- <b>Only use real reviews.</b> Since 6 April 2025, the Digital Markets, Competition and Consumers Act bans fake reviews in the UK. That includes writing or buying them, hiding that a review was rewarded, and showing reviews in a misleading way, such as hiding negative ones or picking only the best. The CMA started its first investigations in March 2026.
 - <b>Get permission</b> before you put a client's words or name on your site, and keep a record of it.
 - <b>Don't edit the meaning.</b> Shortening is fine, changing what they said is not.
 - <b>Protect confidentiality.</b> Never mention case details, and don't confirm someone is a client unless they have agreed to it.
-- <b>Don't reward reviews</b> unless you say so clearly. Google doesn't allow incentives for reviews at all.
+- <b>Don't reward reviews.</b> UK law requires you to say clearly if a review was rewarded, and Google doesn't allow any reward for reviews, not even a discount.
+- <b>Have a short review policy.</b> If you show reviews on your own site, the CMA expects you to take reasonable steps against fake ones. A short note on how you collect and choose reviews is a good start.
 
 ## Where to put them
 
-- One or two near the top of each service page, close to the contact button
+- One or two near the top of each service page, close to the contact button, with your overall rating and a link to all reviews so the selection isn't misleading
 - A short line on the homepage, such as "4.9 on Google from 60 reviews"
 - Not on a separate "Testimonials" page that nobody visits
 
