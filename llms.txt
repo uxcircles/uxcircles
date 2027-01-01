@@ -24,7 +24,7 @@
 
 ## Money in the UK (Traditional Chinese)
 
-- [英國理財筆記 / UK money notes](https://ux-circles.com/money/): plain-language money guides and calculators for Taiwanese and Hong Kong people in the UK. General information, not financial advice.
+- [英國理財設計圖 / UK money guides](https://ux-circles.com/money/): plain-language money guides and calculators for Taiwanese and Hong Kong people in the UK. General information, not financial advice.
 - [倫敦租房還是買房 / London rent or buy calculator](https://ux-circles.com/money/rent-or-buy): free, runs in the browser. Compares buying with renting and investing the deposit, by salary and years of stay, including income tax, stamp duty, legal fees, lodger income and selling costs.
 
 ## Retirement calculator and guides (Traditional Chinese)
