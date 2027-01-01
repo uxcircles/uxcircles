@@ -76,3 +76,5 @@
 .steps li>div{display:flex;justify-content:space-between;gap:14px;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums;}.steps i{display:block;height:6px;border-radius:3px;background:var(--c1);margin:8px 0;}.steps p{margin:0;font-size:15px;color:var(--fg2);}
 .notes{list-style:none;padding:0;margin:0;}.notes li{border-top:1px solid var(--border);padding:14px 0;margin:0;}.notes p{margin:2px 0 0;font-size:15px;color:var(--fg2);max-width:70ch;}
 .quiz h2+.opts{margin-top:16px;}
+.quiz .pick{margin-bottom:8px;}.quiz details{margin:0 0 18px;border-bottom:0;border-top:1px solid var(--border);}.quiz details p{font-size:15px;}
+.quiz .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}.tool .quiz .pick button{padding:0 4px;}
