@@ -82,7 +82,7 @@ const A = [
   ['rate', '房貸利率', 5.4, 0, 10, 5.3, '目前約 5.2–5.4%', '2026 年 12 月，五年固定利率在 75% 貸款約 5.19%，90% 貸款約 5.38%。頭期款越多，利率通常越低。']
 ];
 const S = { base: ['保守預設', 2, 6, 3], hist: ['照過去長期平均', 6.3, 7.8, 3.8], flat: ['房價停滯', 0, 6, 3], low: ['投資表現差', 2, 3, 3] };
-const all = Object.values(F).flat(), site = Object.fromEntries([['mode', 2], ['stay', 7], ...all.map(f => [f[0], f[3]]), ...A.map(a => [a[0], a[2]])]);
+const all = Object.values(F).flat(), site = Object.fromEntries([['mode', 2], ['stay', 7], ['unsure', false], ['done', false], ['demo', false], ...all.map(f => [f[0], f[3]]), ...A.map(a => [a[0], a[2]])]);
 const box = (id, u, a, b) => `<div class="num">${u === '£' ? '<span>£</span>' : ''}<input type="number" inputmode="decimal" id="${id}" step="any" min="${a}" max="${b}">${u === '£' ? '' : `<span>${u}</span>`}</div>`;
 for (const g in F) document.querySelector(`[data-g=${g}]`).innerHTML = F[g].map(([id, l, u, , n, a, b]) => `<div class="f">${u === 'ck' ? `<label class="ck"><input type="checkbox" id="${id}">${l}</label>` : `<label for="${id}">${l}</label>${u === 'sel' ? `<div class="num"><select id="${id}">${n.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>` : box(id, u, a ?? 0, b ?? 2e7)}`}${typeof n === 'string' ? `<small>${n}</small>` : ''}</div>`).join('');
 $('assume').innerHTML = A.map(([id, l, , a, b, m, ml, note]) => `<div class="panel"><div class="hd"><label for="${id}">${l}</label>${box(id, '%', -20, 25)}</div><input type="range" data-for="${id}" min="${a}" max="${b}" step="0.1" aria-label="${l}"><div class="mark2"><span style="left:${(m - a) / (b - a) * 100}%">${ml}</span></div><small>${note}</small></div>`).join('');
@@ -104,7 +104,8 @@ const gbp = x => (x < -.5 ? '−' : '') + '£' + Math.abs(Math.round(x)).toLocal
 let res;
 function draw() {
   if (!res) return;
-  const svg = $('chart'), W = svg.clientWidth, H = svg.clientHeight, n = Math.min(30, Math.max(15, st.stay + 5)), d = res.out.slice(0, n).map(o => o.buy - o.rent);
+  const svg = $('chart'), W = svg.clientWidth; if (!W) return;
+  const H = svg.clientHeight, n = Math.min(30, Math.max(15, st.stay + 5)), d = res.out.slice(0, n).map(o => o.buy - o.rent);
   const hi = Math.max(0, ...d), lo = Math.min(0, ...d), span = hi - lo || 1, T = 30, Bm = 44, L = 54, y = x => T + (hi - x) / span * (H - T - Bm), bw = (W - L) / n;
   const raw = span / 4, p = 10 ** Math.floor(Math.log10(raw)), stp = [1, 2, 5, 10].map(x => x * p).find(x => x >= raw); let s = '';
   for (let t = Math.ceil(lo / stp) * stp; t <= hi + 1; t += stp) s += `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--border)"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="13" fill="var(--fg2)">${Math.abs(t) < 1 ? '0' : k(t)}</text>`;
@@ -128,9 +129,16 @@ function render() {
   const lod = lodgerYear(v, 0, f.ps), free = Math.min(lod.gross, U.RATES.rentARoom);
   $('lodger').closest('.f').querySelector('small').textContent = !lod.gross ? `自住時分租房間，每年 ${gbp(U.RATES.rentARoom)} 以內免稅。沒有就填 0` : lod.tax ? `一年 ${gbp(lod.gross)}：${gbp(free)} 免稅，其餘 ${gbp(lod.gross - free)} 要繳稅約 ${gbp(lod.tax)}` : `一年 ${gbp(lod.gross)}，在 ${gbp(U.RATES.rentARoom)} 免稅額內，不用繳稅`;
   $('stayo').textContent = n + ' 年';
-  $('verdict').textContent = Math.abs(D) < 3000 ? `住 ${n} 年，租房和買房差不多` : D > 0 ? `住 ${n} 年，買房會多出 ${near(D)}` : `住 ${n} 年，租房並投資會多出 ${near(-D)}`;
   let be = null; for (let i = 29; i >= 0 && res.out[i].buy >= res.out[i].rent; i--) be = i + 1;
-  $('lead').textContent = be === 1 ? '在這組假設下，住多久都是買房較好。' : be ? `在這組假設下，大約住滿 ${be} 年，買房才會開始划算。` : '在這組假設下，30 年內買房都沒有穩定超過租房。';
+  $('mine').textContent = `${v.demo ? '這是範例，不是你的數字。' : ''}${v.unsure ? '還不確定住多久' : `住 ${n} 年`}・${v.mode === 2 ? '兩人合計' : ''}年薪 ${gbp(inc)}・存款 ${gbp(v.sav)}・房價 ${gbp(v.price)}・同等月租 ${gbp(v.rent)}`;
+  $('edit').textContent = v.demo ? '換成我的數字' : '修改答案';
+  if (v.unsure) {
+    $('verdict').textContent = be === 1 ? '不管住多久，買房都比較划算' : be ? `住滿 ${be} 年以上，買房才划算` : '30 年內，租房都比較划算';
+    $('lead').textContent = be && be > 1 ? `不到 ${be} 年就離開，租房並把錢拿去投資會剩比較多。下面的數字先用 ${n} 年計算。` : `下面的數字先用 ${n} 年計算。`;
+  } else {
+    $('verdict').textContent = Math.abs(D) < 3000 ? `住 ${n} 年，租房和買房差不多` : D > 0 ? `住 ${n} 年，買房比較划算` : `住 ${n} 年，租房比較划算`;
+    $('lead').textContent = (Math.abs(D) < 3000 ? '兩邊最後剩的錢差不到 £3,000。' : `最後會比${D > 0 ? '租房並投資' : '買房'}多剩約 ${near(Math.abs(D))}。`) + (be === 1 ? '在這組假設下，住多久都是買房較好。' : be ? `大約住滿 ${be} 年，買房才會開始划算。` : '在這組假設下，30 年內買房都沒有穩定超過租房。');
+  }
   const w = [];
   if (v.sav < need) w.push(`存款不夠：頭期款加費用要 ${gbp(need)}，還差 ${gbp(need - v.sav)}。`);
   if (res.loan > 4.5 * inc) w.push(`貸款 ${gbp(res.loan)} 超過年薪的 4.5 倍（${gbp(4.5 * inc)}），銀行可能不借。`);
@@ -140,7 +148,13 @@ function render() {
   $('warn').textContent = w.join(' ');
 
   const g = solve(x => diff({ ...v, hg: x }, n), -15, 25), r = solve(x => diff({ ...v, rent: x }, n), 0, v.rent * 4 + 1000), fv = lump(v, need, n);
-  $('figs').innerHTML = [[g == null ? '無解' : g.toFixed(1) + '%', `房價每年要漲這麼多，住 ${n} 年買房才打平。你目前假設 ${v.hg}%`], [r == null ? '無解' : gbp(Math.round(r / 10) * 10), `打平的月租。能租到更便宜的同等房子，就租。你目前填 ${gbp(v.rent)}`], [gbp(need), `買房當天要拿出的現金，其中 ${gbp(u.fees)} 是稅和費用`], [gbp(fv - need), `機會成本：這筆現金改拿去投資 ${n} 年的稅後損益`]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  if (v.sav < need || res.loan > 4.5 * inc) {
+    $('verdict').textContent = '這間房，目前可能還買不起';
+    $('lead').textContent = `先看下面差在哪裡。假如買得起，住 ${n} 年的話${Math.abs(D) < 3000 ? '兩邊差不多' : `${D > 0 ? '買房' : '租房'}會多剩約 ${near(Math.abs(D))}`}。`;
+  }
+  const buyMo = f.i + f.pr + f.sv + f.mn + f.lt - f.lg;
+  $('figs').innerHTML = [[`${gbp(buyMo)}`, `買房第一年每月支出${f.lg ? '（已扣分租收入）' : ''}，租房是 ${gbp(f.rn)}。買房的支出裡有 ${gbp(f.pr)} 是還本金，會變成你的資產`], [gbp(need), `買房當天要拿出的現金，其中 ${gbp(u.fees)} 是印花稅、律師費等費用`], [gbp(fv - need), `機會成本：這筆現金改拿去投資 ${n} 年的稅後損益`]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('future').textContent = `目前假設房價每年漲 ${v.hg}%、投資每年賺 ${v.ret}%。` + (g == null ? '' : `住 ${n} 年的話，房價每年要漲 ${g.toFixed(1)}%，買房才會跟租房打平。`) + (r == null ? '' : `或者，同等房子的月租低於 ${gbp(Math.round(r / 10) * 10)}，租房就比較划算。`) + '按下面的情境，看結論會不會反過來：';
 
   // Salary x years
   const Y = [...new Set([1, 3, 5, 10, 15, 20, n])].sort((a, b) => a - b), I = [...new Set([40000, 60000, 80000, 100000, 130000, 160000, 200000, inc])].filter(x => x > 0).sort((a, b) => a - b);
@@ -171,9 +185,12 @@ function render() {
 }
 
 // ---------- Events ----------
+const ASK = ['mode', 'stay', 'unsure', 'done', 'demo', 's1', 's2', 'sav', 'living', 'buyer', 'nonres', 'price', 'dep', 'rent', 'lodger'];
+const answers = () => Object.fromEntries(ASK.map(k => [k, st[k]]));
 const note = (s) => $('saved').textContent = s, ev = (n, p) => window.track?.(n, p);
 document.addEventListener('input', e => {
   const t = e.target, i = t.dataset.for || t.id; if (!(i in site)) return;
+  if (i === 'stay') st.unsure = false;
   if (t.type === 'checkbox') st[i] = t.checked; else if (t.tagName === 'SELECT') st[i] = t.value;
   else { st[i] = Math.min(+t.max, Math.max(+t.min, parseFloat(t.value) || 0)); if (['term', 'fix', 'every', 'stay'].includes(i)) st[i] = Math.round(st[i]); }
   if (t.dataset.for) $(i).value = st[i]; else { const s = document.querySelector(`[data-for="${i}"]`); if (s) s.value = st[i]; }
@@ -187,10 +204,10 @@ document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
 });
 $('scen').onclick = e => { const s = S[e.target.dataset.s]; if (s) { [, st.hg, st.ret, st.rg] = s; update(); ev('rentbuy_scenario', { scenario: e.target.dataset.s }); } };
 $('savedef').onclick = () => note(write(DEF, st) ? '已存在這台裝置，下次按「回到我的預設」就會還原。' : '瀏覽器不允許儲存，沒有存成功。');
-$('reset').onclick = () => { const d = read(DEF); st = merge(d); update(); note(d ? '已回到你的預設。' : '你還沒存過預設，所以用的是網站原始值。'); };
-$('factory').onclick = () => { st = { ...site }; update(); note('已恢復網站原始值，你存的預設還在。'); };
+$('reset').onclick = () => { const d = read(DEF); st = { ...merge(d), ...answers() }; update(); note(d ? '已回到你的預設。' : '你還沒存過預設，所以用的是原始假設。'); };
+$('factory').onclick = () => { st = { ...site, ...answers() }; update(); note('已恢復原始假設，你的答案和存過的預設都還在。'); };
 const ch = $('chart'), tip = $('tip'), pick = e => e.target.closest?.('g[data-i]'), hide = () => tip.style.display = 'none';
-const choose = (g, foc) => { const i = +g.dataset.i; st.stay = i + 1; update(); if (foc) ch.querySelector(`[data-i="${i}"]`)?.focus(); };
+const choose = (g, foc) => { const i = +g.dataset.i; st.stay = i + 1; st.unsure = false; update(); if (foc) ch.querySelector(`[data-i="${i}"]`)?.focus(); };
 const show = g => {
   const i = +g.dataset.i, o = res.out[i], W = ch.clientWidth, r = g.getBoundingClientRect(), x = r.left - ch.getBoundingClientRect().left;
   tip.innerHTML = `<b>住 ${i + 1} 年</b><br>買房 <b>${near(o.buy)}</b><br>租房 <b>${near(o.rent)}</b>`; tip.style.display = 'block';
@@ -200,6 +217,74 @@ ch.addEventListener('pointermove', e => { const g = pick(e); g ? show(g) : hide(
 ch.addEventListener('focusin', e => { const g = pick(e); if (g) show(g); }); ch.addEventListener('focusout', hide);
 ch.addEventListener('click', e => { const g = pick(e); if (g) choose(g); });
 ch.addEventListener('keydown', e => { const g = pick(e); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g, true); } });
-fill(); render();
+
+// ---------- Questions ----------
+const quiz = $('quiz');
+let q = 0, a = {}; // a = draft answers, copied into st when the last question is done
+/* Highest price the answers allow: 4.5x income, at least 10% deposit, three months of spending kept back. */
+function budget(d) {
+  const inc = d.s1 + (d.mode === 2 ? d.s2 : 0), cash = d.sav - 3 * d.living;
+  for (let p = 2000000; p >= 100000; p -= 5000) {
+    const loan = Math.min(4.5 * inc, .9 * p), fees = upfront({ ...st, ...d, price: p, dep: 10 }).fees;
+    const dep = Math.ceil((p - loan) / p * 100); if (p * dep / 100 + fees <= cash) return { price: p, dep };
+  }
+  return null;
+}
+const rentFor = p => Math.round(p * 2350 / 536000 / 10) * 10; // London average rent over average price, late 2026
+const inp = (id, l, u, n = '', ph = '') => `<div class="f"><label for="q-${id}">${l}</label><div class="num">${u === '£' ? '<span>£</span>' : ''}<input type="number" inputmode="decimal" step="any" min="0" id="q-${id}" data-q="${id}" value="${a[id] ?? ''}" placeholder="${ph}">${u === '£' ? '' : `<span>${u}</span>`}</div>${n ? `<small>${n}</small>` : ''}</div>`;
+const opts = (k, list) => `<div class="opts">${list.map(([v, l, d]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(a[k]) === String(v)}">${l}${d ? `<span>${d}</span>` : ''}</button>`).join('')}</div>`;
+const need = (k, msg, min = 1) => a[k] >= min ? '' : msg;
+const Q = [
+  { h: '你打算在倫敦住多久？', p: '這是影響最大的一題。買賣房子的固定費用很高，住越久越攤得平。', html: () => opts('span', [[2, '1 到 2 年'], [4, '3 到 5 年'], [7, '6 到 9 年'], [15, '10 年以上'], ['unsure', '還不確定', '我們會告訴你住滿幾年，買房才划算']]) + inp('stay', '或直接填年數', '年'), ok: () => a.span === 'unsure' || a.stay >= 1 && a.stay <= 30 ? '' : '請選一個，或填 1 到 30 年。' },
+  { h: '你們家的收入是？', p: '填稅前年薪，所得稅和國民保險會自動扣掉。', html: () => opts('mode', [[1, '一個人的收入'], [2, '兩個人的收入']]) + `<div class="fields">${inp('s1', '你的稅前年薪', '£', '', '例如 55000')}${a.mode === 2 ? inp('s2', '伴侶稅前年薪', '£', '沒有收入填 0', '例如 45000') : ''}</div>`, ok: () => !a.mode ? '請選一個人或兩個人。' : need('s1', '請填你的稅前年薪。') || (a.mode === 2 ? need('s2', '請填伴侶的年薪，沒有收入填 0。', 0) : '') },
+  { h: '手上有多少存款？', p: '可以用來付頭期款或投資的錢，不含退休金。', html: () => `<div class="fields">${inp('sav', '現有存款', '£', '', '例如 95000')}${inp('living', '每月生活費', '£', '不含房租。先幫你填了估計值，可以改')}</div>`, ok: () => need('sav', '請填存款，沒有就填 0。', 0) || need('living', '請填每月生活費。', 0) },
+  { h: '你在任何國家買過房子嗎？', p: '這會影響印花稅。兩個人一起買，只要有一人買過就算有。', html: () => opts('buyer', [['ftb', '從來沒有', '可以用首購優惠'], ['std', '以前有，現在沒有了', '用一般稅率'], ['extra', '有，而且現在還留著', '包括台灣、香港的房子，通常要多付 5%']]) + `<div class="f"><label class="ck"><input type="checkbox" id="q-nonres" data-q="nonres" ${a.nonres ? 'checked' : ''}>過去 12 個月，我在英國住不到 183 天（多付 2%）</label></div>`, ok: () => a.buyer ? '' : '請選一個。' },
+  { h: '想買什麼價位的房子？', p: '', html: () => { const b = budget(a); return `<p>${b ? `依你的收入和存款，估計最多買得起約 <strong>${gbp(b.price)}</strong>，已經先幫你填好，可以改。` : '依你的收入和存款，目前可能買不起倫敦的房子。你還是可以填想比較的價格。'}</p><div class="fields">${inp('price', '房價', '£')}${inp('dep', '頭期款', '%', '<span id="q-loan"></span>')}${inp('rent', '租同樣的房子，每月多少？', '£', '依倫敦平均租金估計，建議查同一區的實際租金')}${inp('lodger', '會分租房間嗎？每月收入', '£', '沒有就填 0，每年 £7,500 以內免稅')}</div>`; }, ok: () => need('price', '請填房價。', 50000) && '請填房價，至少 £50,000。' || (a.dep >= 5 && a.dep <= 100 ? '' : '頭期款請填 5 到 100%。') || need('rent', '請填同等房子的月租。') }
+];
+const loanHint = () => { const e = $('q-loan'); if (e) e.textContent = a.price > 0 && a.dep > 0 ? `頭期款 ${gbp(a.price * a.dep / 100)}，貸款 ${gbp(a.price * (1 - a.dep / 100))}` : ''; };
+function ask(focus = true) {
+  if (q === 2 && a.living == null) a.living = a.mode === 2 ? 2500 : 1700;
+  if (q === 4) { const b = budget(a); if (!a.touched) { a.price = b?.price ?? 400000; a.dep = b?.dep ?? 10; a.rent = rentFor(a.price); } a.lodger ??= 0; }
+  const s = Q[q];
+  quiz.innerHTML = `<p class="step">第 ${q + 1} 題，共 ${Q.length} 題</p><div class="bar"><i style="width:${(q + 1) / Q.length * 100}%"></i></div><h2 tabindex="-1">${s.h}</h2>${s.p ? `<p>${s.p}</p>` : ''}${s.html()}<p class="err" role="alert"></p><div class="nav">${q ? '<button type="button" class="back">上一題</button>' : ''}<button type="submit" class="go">${q === Q.length - 1 ? '看結果' : '下一題'}</button>${q ? '' : '<button type="button" class="demo">先看範例</button>'}</div>`;
+  loanHint();
+  if (focus) { quiz.querySelector('h2').focus({ preventScroll: true }); if (quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView(); }
+}
+function view(done, focus) {
+  quiz.hidden = done; $('result').hidden = !done;
+  if (done) { fill(); render(); if (focus) { $('verdict').focus({ preventScroll: true }); $('result').scrollIntoView(); } } else ask(focus);
+}
+function finish() {
+  const { span, touched, rentSet, ...d } = a; d.unsure = span === 'unsure';
+  Object.assign(st, d, { s2: d.mode === 2 ? d.s2 : 0, demo: false, done: true }); if (d.unsure) st.stay = 7;
+  if (d.unsure) { const o = sim(st).out; let b = null; for (let i = 29; i >= 0 && o[i].buy >= o[i].rent; i--) b = i + 1; st.stay = b && b > 1 ? b : 10; }
+  write(KEY, st); view(true, true); ev('rentbuy_finish', { mode: st.mode === 1 ? 'single' : 'couple' });
+}
+const next = () => { const m = Q[q].ok(); if (m) { quiz.querySelector('.err').textContent = m; return; } if (q < Q.length - 1) { q++; ask(); } else finish(); };
+quiz.addEventListener('submit', e => { e.preventDefault(); next(); });
+quiz.addEventListener('input', e => {
+  const k = e.target.dataset.q; if (!k) return;
+  a[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value === '' ? null : Math.max(0, +e.target.value || 0);
+  if (k === 'stay') { a.stay = a.stay == null ? null : Math.round(a.stay); a.span = null; quiz.querySelectorAll('[data-k=span]').forEach(b => b.setAttribute('aria-pressed', false)); }
+  if (['price', 'dep', 'rent'].includes(k)) { if (k === 'price' && !a.rentSet) { a.rent = rentFor(a.price || 0); $('q-rent').value = a.rent; } if (k === 'rent') a.rentSet = true; a.touched = true; }
+  loanHint(); quiz.querySelector('.err').textContent = '';
+});
+quiz.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('back')) { q--; ask(); }
+  else if (b.classList.contains('demo')) { st = { ...merge(read(DEF)), ...Object.fromEntries(ASK.map(k => [k, site[k]])), done: true, demo: true }; write(KEY, st); view(true, true); ev('rentbuy_demo'); }
+  else if (b.dataset.k) {
+    const k = b.dataset.k, v = b.dataset.v;
+    if (k === 'span') { a.span = v === 'unsure' ? v : +v; a.stay = v === 'unsure' ? null : +v; next(); }
+    else if (k === 'mode') { if (a.mode !== +v) { a.mode = +v; if ([1700, 2500].includes(a.living)) a.living = null; } ask(false); $('q-s1').focus(); }
+    else { a[k] = v; ask(false); quiz.querySelector(`[data-v="${v}"]`).focus(); }
+  }
+});
+$('edit').onclick = () => {
+  q = 0; a = {};
+  if (!st.demo) { for (const k of ['mode', 's1', 's2', 'sav', 'living', 'buyer', 'nonres', 'price', 'dep', 'rent', 'lodger']) a[k] = st[k]; a.span = st.unsure ? 'unsure' : null; a.stay = st.unsure ? null : st.stay; a.touched = a.rentSet = true; }
+  view(false, true); quiz.scrollIntoView({ block: 'center' });
+};
+view(st.done, false);
 new ResizeObserver(draw).observe(ch);
 }
