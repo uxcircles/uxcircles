@@ -102,19 +102,23 @@ const update = () => { fill(); write(KEY, st); render(); };
 // ---------- Render ----------
 const gbp = x => (x < -.5 ? '−' : '') + '£' + Math.abs(Math.round(x)).toLocaleString('en-GB'), near = x => gbp(Math.round(x / 100) * 100), k = x => '£' + Math.round(Math.abs(x) / 1000) + 'k';
 let res;
+let drag = 0, bars = 15; // bars stays fixed while dragging so the scale does not move under the finger
 function draw() {
   if (!res) return;
   const svg = $('chart'), W = svg.clientWidth; if (!W) return;
-  const H = svg.clientHeight, n = Math.min(30, Math.max(15, st.stay + 5)), d = res.out.slice(0, n).map(o => o.buy - o.rent);
-  const hi = Math.max(0, ...d), lo = Math.min(0, ...d), span = hi - lo || 1, T = 30, Bm = 44, L = 54, y = x => T + (hi - x) / span * (H - T - Bm), bw = (W - L) / n;
+  if (!drag) bars = st.stay > 15 ? 30 : 15;
+  const H = svg.clientHeight, n = bars, d = res.out.slice(0, n).map(o => o.buy - o.rent);
+  const hi = Math.max(0, ...d), lo = Math.min(0, ...d), span = hi - lo || 1, T = 10, Bm = 44, L = 54, y = x => T + (hi - x) / span * (H - T - Bm), bw = (W - L) / n;
   const raw = span / 4, p = 10 ** Math.floor(Math.log10(raw)), stp = [1, 2, 5, 10].map(x => x * p).find(x => x >= raw); let s = '';
   for (let t = Math.ceil(lo / stp) * stp; t <= hi + 1; t += stp) s += `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--border)"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="13" fill="var(--fg2)">${Math.abs(t) < 1 ? '0' : k(t)}</text>`;
   d.forEach((x, i) => {
     const me = i + 1 === st.stay, X = L + i * bw + 1, w = Math.max(2, bw - 2), h = Math.max(1, Math.abs(y(x) - y(0))), q = Math.min(4, h, w / 2), z = y(0), e = x >= 0 ? z - h : z + h, c = x >= 0 ? q : -q;
     s += `<g data-i="${i}" tabindex="0" role="button" aria-label="住 ${i + 1} 年，${x >= 0 ? '買房' : '租房'}多 ${near(Math.abs(x))}"><rect x="${X - 1}" y="0" width="${bw}" height="${H}" fill="transparent"/><path d="M${X} ${z}V${e + c}Q${X} ${e} ${X + q} ${e}H${X + w - q}Q${X + w} ${e} ${X + w} ${e + c}V${z}Z" fill="var(${x >= 0 ? '--c1' : '--c2'})" opacity="${me ? 1 : .5}"/>${me || (i + 1) % 5 === 0 && Math.abs(i + 1 - st.stay) * bw > 46 ? `<text x="${Math.min(W - 18, X + w / 2)}" y="${H - 10}" text-anchor="middle" font-size="${me ? 15 : 13}" font-weight="${me ? 700 : 400}" fill="var(${me ? '--fg' : '--fg2'})">${i + 1} 年</text>` : ''}</g>`;
   });
-  s += `<line x1="${L}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--fg)"/><text x="${L}" y="16" font-size="14" font-weight="600" fill="var(--fg)">${hi > 0 ? '▲ 買房較多' : ''}${hi > 0 && lo < 0 ? '　' : ''}${lo < 0 ? '▼ 租房較多' : ''}</text>`;
+  s += `<line x1="${L}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--fg)"/>`;
   svg.innerHTML = s;
+  const o = res.out[st.stay - 1], D = o.buy - o.rent;
+  $('read').innerHTML = `<b>住 ${st.stay} 年：${Math.abs(D) < 3000 ? '兩邊差不多' : `${D > 0 ? '買房' : '租房'}多剩 ${near(Math.abs(D))}`}</b><span>買房，賣掉後共有 ${near(o.buy)}</span><span>租房並投資，共有 ${near(o.rent)}</span>`;
 }
 const plain = (a, b, t) => `<div class="row${t ? ' t' : ''}"><span>${a}</span><span>${gbp(b)}</span></div>`;
 const list = (h, rows, tot, col) => { const mx = Math.max(...rows.map(r => r[1]), 1); return `<h3>${h}</h3>${rows.filter(r => r[1] > .5).map(r => `<div class="row"><span>${r[0]}</span><span>${gbp(r[1])}</span><i style="width:${r[1] / mx * 100}%;background:var(${col})"></i></div>`).join('')}${plain(tot[0], tot[1], 1)}`; };
@@ -206,17 +210,17 @@ $('scen').onclick = e => { const s = S[e.target.dataset.s]; if (s) { [, st.hg, s
 $('savedef').onclick = () => note(write(DEF, st) ? '已存在這台裝置，下次按「回到我的預設」就會還原。' : '瀏覽器不允許儲存，沒有存成功。');
 $('reset').onclick = () => { const d = read(DEF); st = { ...merge(d), ...answers() }; update(); note(d ? '已回到你的預設。' : '你還沒存過預設，所以用的是原始假設。'); };
 $('factory').onclick = () => { st = { ...site, ...answers() }; update(); note('已恢復原始假設，你的答案和存過的預設都還在。'); };
-const ch = $('chart'), tip = $('tip'), pick = e => e.target.closest?.('g[data-i]'), hide = () => tip.style.display = 'none';
-const choose = (g, foc) => { const i = +g.dataset.i; st.stay = i + 1; st.unsure = false; update(); if (foc) ch.querySelector(`[data-i="${i}"]`)?.focus(); };
-const show = g => {
-  const i = +g.dataset.i, o = res.out[i], W = ch.clientWidth, r = g.getBoundingClientRect(), x = r.left - ch.getBoundingClientRect().left;
-  tip.innerHTML = `<b>住 ${i + 1} 年</b><br>買房 <b>${near(o.buy)}</b><br>租房 <b>${near(o.rent)}</b>`; tip.style.display = 'block';
-  tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x + (x > W / 2 ? -tip.offsetWidth - 8 : r.width + 8))) + 'px';
-};
-ch.addEventListener('pointermove', e => { const g = pick(e); g ? show(g) : hide(); }); ch.addEventListener('pointerleave', hide);
-ch.addEventListener('focusin', e => { const g = pick(e); if (g) show(g); }); ch.addEventListener('focusout', hide);
-ch.addEventListener('click', e => { const g = pick(e); if (g) choose(g); });
-ch.addEventListener('keydown', e => { const g = pick(e); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g, true); } });
+let x0 = 0;
+const ch = $('chart'), pick = e => e.target.closest?.('g[data-i]');
+const choose = (i, foc) => { if (st.stay !== i + 1) { st.stay = i + 1; st.unsure = false; update(); } if (foc) ch.querySelector(`[data-i="${i}"]`)?.focus(); };
+const at = e => { const b = ch.getBoundingClientRect(); return Math.max(0, Math.min(bars - 1, Math.floor((e.clientX - b.left - 54) / (b.width - 54) * bars))); };
+// Tap or drag anywhere on the chart to pick a year. Bars ignore the pointer, so redrawing them mid-drag is safe.
+ch.addEventListener('pointerdown', e => { if (e.button) return; drag = 1; x0 = e.clientX; ch.setPointerCapture(e.pointerId); });
+ch.addEventListener('pointermove', e => { if (drag && (drag > 1 || Math.abs(e.clientX - x0) > 8)) { drag = 2; choose(at(e)); } }); // small moves may be a page scroll
+ch.addEventListener('pointerup', e => { if (!drag) return; choose(at(e)); drag = 0; draw(); });
+ch.addEventListener('pointercancel', () => { drag = 0; draw(); });
+ch.addEventListener('click', e => { const g = pick(e); if (g) choose(+g.dataset.i); }); // screen readers
+ch.addEventListener('keydown', e => { const g = pick(e); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(+g.dataset.i, true); } });
 
 // ---------- Questions ----------
 const quiz = $('quiz');

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/retirement/guide.css?v=2">
-<link rel="stylesheet" href="/money/tool.css?v=2">
+<link rel="stylesheet" href="/money/tool.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "倫敦租房還是買房計算機 · London Rent or Buy Calculator", "url": "https://ux-circles.com/money/rent-or-buy", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant", "description": "倫敦租房還是買房划算？輸入薪水、存款、房價、房租和打算住幾年，計算所得稅、印花稅、律師費、房貸利息、分租收入，並比較把頭期款拿去投資的機會成本。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com/"}}</script>
 <script src="/retirement/analytics.js"></script>
 <script src="/consent.js?v=9" defer></script>
@@ -47,10 +47,12 @@
 <div class="alert" id="warn"></div>
 <div class="figs" id="figs"></div>
 
-<div class="panel"><h3>住滿幾年才離開，哪一邊的身家比較多</h3>
-  <div class="chart"><svg id="chart" role="group" aria-label="每個離開年份，買房減去租房的淨資產差"></svg><div class="tipbox" id="tip"></div></div>
+<div class="panel"><h3>住滿幾年才離開，哪一邊剩比較多錢</h3>
+  <p class="read" id="read"></p>
+  <div class="key"><span><i style="background:var(--c1)"></i>買房剩比較多</span><span><i style="background:var(--c2)"></i>租房剩比較多</span></div>
+  <div class="chart"><svg id="chart" role="group" aria-label="每個離開年份，買房減去租房的淨資產差"></svg></div>
   <div class="stay"><label for="stay">換個年數看看<output id="stayo" for="stay"></output></label><input type="range" id="stay" min="1" max="30"></div>
-  <small>每根長條是「買房後賣掉」和「租房並投資」的稅後淨資產差。</small></div>
+  <small>長條越長，兩邊差越多，金額已扣稅。點長條或左右滑，也可以換年數。</small></div>
 
 <h2>如果未來跟你想的不一樣</h2>
 <p id="future"></p>
@@ -115,6 +117,6 @@
   <p><a href="/money/">英國理財設計圖</a> ・ <a href="/retirement/">英國退休指南</a> ・ 設計：<a href="/professionals">UX CIRCLES</a> ・ <a href="#" data-cookie-settings>Cookie 設定</a></p>
 </footer>
 <script src="/money/uk-tax.js?v=1"></script>
-<script src="/money/rent-or-buy.js?v=3"></script>
+<script src="/money/rent-or-buy.js?v=4"></script>
 </body>
 </html>
