@@ -53,6 +53,12 @@
 <h2>提前還房貸，就是一種投資</h2>
 <p>假設房貸利率 5%。你多還 £1,000，往後每年就少付約 £50 利息。這 £50 不看市場臉色，也不用繳稅，等於一筆報酬率 5% 的投資，而且沒有風險。</p>
 <p>所以問題不是「還房貸或投資」，而是「<strong>有沒有別的地方，扣掉稅和費用之後，能給我超過 5%？</strong>」</p>
+<p>那投資賺 5.1% 不就贏了嗎？扣掉費用後，確實是這樣。但一般看到的報酬率還沒扣費用，所以要再高一點：</p>
+<ul>
+  <li><strong>房貸每月計息：</strong>5% 利滾利，一年下來等於約 5.12%。</li>
+  <li><strong>投資有費用：</strong>平台費和基金費，這裡用每年 0.35% 計算。</li>
+</ul>
+<p>兩個加起來約 5.47%，所以說大約要賺 5.5% 才打平。這還只是打平，沒有算進投資可能賠錢的風險。</p>
 
 <form class="panel mini" id="o-form">
   <div class="fields">
@@ -62,7 +68,7 @@
     <div class="f"><label for="o-ret">投資每年報酬</label><div class="num"><input type="number" inputmode="decimal" step="any" id="o-ret" value="6"><span>%</span></div><small>扣費用前</small></div>
     <div class="f wide"><label for="o-tax">你的所得稅率（看年薪）</label><div class="num"><select id="o-tax"><option value="0.2">20%：£50,270 以下</option><option value="0.4" selected>40%：£50,271 到 £125,140</option><option value="0.45">45%：超過 £125,140</option></select></div><small>只影響退休金那一項。蘇格蘭的稅率不同</small></div>
   </div>
-  <h3 id="o-h"></h3><p id="o-cap"></p>
+  <h3 id="o-h"></h3><small id="o-why"></small><p id="o-cap"></p>
   <div id="o-out" aria-live="polite"></div>
   <small>投資已扣每年 0.35% 費用。還房貸假設利率不變，而且每月繳款金額照舊。數字不會傳出你的裝置。</small>
 </form>
