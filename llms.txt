@@ -28,7 +28,7 @@
 - [倫敦租房還是買房 / London rent or buy calculator](https://ux-circles.com/money/rent-or-buy): free, runs in the browser. Compares buying with renting and investing the deposit, by salary and years of stay, including income tax, stamp duty, legal fees, lodger income and selling costs.
 - [倫敦買房划算嗎？答案幾乎全看你相信房價漲多少](https://ux-circles.com/money/is-buying-worth-it): 同一個家庭、同一間房、住同樣 7 年，假設不同，結果可以從租房多 £73,600 變成買房多 £144,800。與其猜房價，不如先算出你需要它漲多少。
 - [手上有閒錢，該提前還房貸還是投資？](https://ux-circles.com/money/overpay-or-invest): 提前還房貸，等於拿到跟房貸利率一樣、免稅而且確定的報酬。投資要贏它，每年得賺多少？附試算，以及英國提前還款前要先確認的事。
-- [手上有一筆錢，下一步該放哪裡？ / Where should spare money go next? (UK tool)](https://ux-circles.com/money/next-step): 回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。
+- [手上有一筆錢，下一步該放哪裡？ / Where should spare money go next? (UK tool)](https://ux-circles.com/money/next-step): 最多 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。
 
 ## Retirement calculator and guides (Traditional Chinese)
 

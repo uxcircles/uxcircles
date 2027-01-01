@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>手上有一筆錢，下一步該放哪裡？｜英國理財設計圖 · UX CIRCLES</title>
-<meta name="description" content="回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。">
+<meta name="description" content="最多 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。">
 <link rel="canonical" href="https://ux-circles.com/money/next-step">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UX CIRCLES">
 <meta property="og:title" content="手上有一筆錢，下一步該放哪裡？">
-<meta property="og:description" content="回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。">
+<meta property="og:description" content="最多 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。">
 <meta property="og:url" content="https://ux-circles.com/money/next-step">
 <meta property="og:image" content="https://ux-circles.com/money/og/next-step.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/retirement/guide.css?v=2">
 <link rel="stylesheet" href="/money/tool.css?v=6">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "手上有一筆錢，下一步該放哪裡？", "url": "https://ux-circles.com/money/next-step", "description": "回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。", "inLanguage": "zh-Hant-TW", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "手上有一筆錢，下一步該放哪裡？", "url": "https://ux-circles.com/money/next-step", "description": "最多 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。", "inLanguage": "zh-Hant-TW", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com"}}</script>
 <script src="/retirement/analytics.js"></script>
 <script src="/consent.js?v=9" defer></script>
 </head>
@@ -36,7 +36,7 @@
 <main>
 <p class="crumb"><a href="/money/">英國理財設計圖</a> ／ 計算工具</p>
 <h1>手上有一筆錢，下一步該放哪裡？</h1>
-<p class="lede">回答 5 個問題，把這筆錢按順序排好。大約 1 分鐘，數字只存在你自己的裝置上。</p>
+<p class="lede">最多 5 個問題，把這筆錢按順序排好。大約 1 分鐘，數字只存在你自己的裝置上。</p>
 <noscript><p class="note">這個計算工具需要開啟 JavaScript。</p></noscript>
 
 <form class="panel quiz" id="quiz" novalidate hidden></form>
@@ -48,7 +48,7 @@
 <div class="panel f liv" id="livh" hidden><label for="r-living">每月必要支出（含房租或房貸）</label><div class="num"><span>£</span><input type="number" inputmode="decimal" step="any" min="1" id="r-living"></div><small>也包含 council tax、水電、吃飯和交通。<span id="livn"></span>用來算預備金還差多少，上面的金額會跟著變。</small></div>
 
 <section id="cmp" hidden>
-<h2>長期的錢，幾種放法並排看</h2>
+<h2>幾種放法並排看</h2>
 <p>這裡只比較數字，不代表哪一種適合你。金額最高的，通常也是最不確定或鎖最久的。</p>
 <form class="panel" id="cmpf">
   <h3 id="cmph"></h3>
@@ -68,6 +68,7 @@
 <ul>
   <li><strong>順序：</strong>先留最多 £1,000 應急（有高利率的債時才需要），再還利率 8% 以上的債，接著補滿預備金，最後才比較長期放法。MoneyHelper 也建議先還昂貴的債，再存 3 到 6 個月的必要支出。£1,000 和 8% 是這個工具自己訂的界線。</li>
   <li><strong>預備金：</strong>一般用 3 個月。收入不穩定或簽證綁著工作時，用 6 個月。選「3 到 5 個月」的人，以 3 個月計算。每月必要支出先用稅後薪水的 60% 估計（£1,200 到 £4,000 之間），可以在結果頁修改。</li>
+  <li><strong>什麼時候用：</strong>1 年內或 5 年內要用的錢，不比較投資和退休金，也不會問用不到的題目。還不確定的話，會列出全部放法，並標出拿不拿得回來。</li>
   <li><strong>提前還房貸：</strong>假設利率不變、每月照舊繳款，沒有計入違約金。</li>
   <li><strong>投資：</strong>每年扣 0.35% 費用，放在 ISA 裡不用繳稅。</li>
   <li><strong>退休金：</strong>依英格蘭 2026/27 所得稅級距計算退稅，包括年薪超過 £100,000 後免稅額減少的部分。每年最多用到你的年薪或 £60,000，沒有扣掉你今年已經繳的退休金。領出時假設四分之一免稅、其餘繳 20% 稅。超過 20% 的退稅通常要自己申報。</li>
@@ -96,6 +97,6 @@
   <p><a href="/money/">英國理財設計圖</a> ・ <a href="/retirement/">英國退休指南</a> ・ 設計：<a href="/professionals">UX CIRCLES</a> ・ <a href="#" data-cookie-settings>Cookie 設定</a></p>
 </footer>
 <script src="/money/uk-tax.js?v=1"></script>
-<script src="/money/next-step.js?v=2"></script>
+<script src="/money/next-step.js?v=3"></script>
 </body>
 </html>
