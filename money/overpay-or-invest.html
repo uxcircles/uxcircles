@@ -60,7 +60,7 @@
     <div class="f"><label for="o-rate">房貸利率</label><div class="num"><input type="number" inputmode="decimal" step="any" id="o-rate" value="5"><span>%</span></div></div>
     <div class="f"><label for="o-yrs">放幾年</label><div class="num"><input type="number" inputmode="decimal" step="any" id="o-yrs" value="10"><span>年</span></div></div>
     <div class="f"><label for="o-ret">投資每年報酬</label><div class="num"><input type="number" inputmode="decimal" step="any" id="o-ret" value="6"><span>%</span></div><small>扣費用前</small></div>
-    <div class="f"><label for="o-tax">你的所得稅率</label><div class="num"><select id="o-tax"><option value="0.2">20%</option><option value="0.4" selected>40%</option></select></div></div>
+    <div class="f wide"><label for="o-tax">你的所得稅率（看年薪）</label><div class="num"><select id="o-tax"><option value="0.2">20%：£50,270 以下</option><option value="0.4" selected>40%：£50,271 到 £125,140</option><option value="0.45">45%：超過 £125,140</option></select></div><small>只影響退休金那一項。蘇格蘭的稅率不同</small></div>
   </div>
   <h3 id="o-h"></h3><p id="o-cap"></p>
   <div id="o-out" aria-live="polite"></div>
@@ -91,10 +91,11 @@
 </ul>
 <p>還有一個折衷做法：固定利率期間先把錢存在現金 ISA，等換約時再一次還進去。那時通常沒有違約金，也不受 10% 限制。</p>
 
-<h2>繳 40% 稅的人，先看退休金</h2>
+<h2>繳 40% 或 45% 稅的人，先看退休金</h2>
 <p>如果你有收入落在 40% 稅率，放進退休金的起點就不一樣。自己實際付出 £20,000，加上退稅，帳戶裡會有約 £33,300。</p>
 <p>同樣每年賺 6%、放 10 年，假設領的時候四分之一免稅、其餘繳 20% 稅，稅後約 £49,100，比提前還房貸多 £16,200。就算每年只賺 4%，也還有約 £40,500。</p>
-<p>代價是錢會鎖住。從 2028 年 4 月起，多數人要滿 57 歲才能領。另外，收入要有足夠的部分落在 40% 級距，才能全額拿到退稅，金額大的話可以分幾年放。退休金、ISA 怎麼選，可以看<a href="/retirement/sipp-isa">這篇比較</a>。</p>
+<p>稅率越高，差距越大。繳 45% 稅的人，同樣付出 £20,000，帳戶裡會有約 £36,400，10 年後稅後約 £53,600。年薪在 £100,000 到 £125,140 之間的人也要特別留意：這一段因為免稅額會被收回，實際稅率大約是 60%，放退休金省下的稅更多。</p>
+<p>代價是錢會鎖住。從 2028 年 4 月起，多數人要滿 57 歲才能領。另外，收入要有足夠的部分落在 40% 或 45% 級距，才能全額拿到退稅，金額大的話可以分幾年放。退休金、ISA 怎麼選，可以看<a href="/retirement/sipp-isa">這篇比較</a>。</p>
 
 <h2>我會照這個順序想</h2>
 <ol>
@@ -117,7 +118,7 @@
 <p>房子值 £500,000、還欠 £380,000，貸款成數是 76%。換約前多還 £5,000，就降到 75%，可能換到更低的利率級距。這時候提前還款的好處，會比單看利率更大。</p>
 
 <h2>所以，還房貸還是投資？</h2>
-<p>如果你的房貸利率在 5% 上下，又不喜歡看到帳戶數字上上下下，提前還款一點都不保守，它是很難打敗的確定報酬。如果你的房貸利率還停在 2%、3%，或是有 40% 稅率的收入可以放進退休金，急著還房貸反而可能少賺。</p>
+<p>如果你的房貸利率在 5% 上下，又不喜歡看到帳戶數字上上下下，提前還款一點都不保守，它是很難打敗的確定報酬。如果你的房貸利率還停在 2%、3%，或是有 40% 以上稅率的收入可以放進退休金，急著還房貸反而可能少賺。</p>
 <p>先查出你的房貸利率，再去看現在的存款利率。光是這兩個數字，就能回答大半的問題。</p>
 
 <div class="calc">
