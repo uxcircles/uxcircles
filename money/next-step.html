@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手上有一筆錢，下一步該放哪裡？｜英國理財設計圖 · UX CIRCLES</title>
+<meta name="description" content="回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。">
+<link rel="canonical" href="https://ux-circles.com/money/next-step">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UX CIRCLES">
+<meta property="og:title" content="手上有一筆錢，下一步該放哪裡？">
+<meta property="og:description" content="回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。">
+<meta property="og:url" content="https://ux-circles.com/money/next-step">
+<meta property="og:image" content="https://ux-circles.com/money/og/next-step.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ux-circles.com/money/og/next-step.png">
+<link rel="icon" type="image/webp" href="/logo-dark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/retirement/guide.css?v=2">
+<link rel="stylesheet" href="/money/tool.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "手上有一筆錢，下一步該放哪裡？", "url": "https://ux-circles.com/money/next-step", "description": "回答 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費，不用註冊，數字只存在你的裝置上。", "inLanguage": "zh-Hant-TW", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com"}}</script>
+<script src="/retirement/analytics.js"></script>
+<script src="/consent.js?v=9" defer></script>
+</head>
+<body class="tool">
+<header class="top">
+  <a class="brand" href="/money/"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="18" width="14" height="14" rx="3" fill="#3f4a7a"/><rect x="18" y="18" width="14" height="14" rx="3" fill="#5b63d6"/><rect x="18" y="2" width="14" height="14" rx="3" fill="#8b93f0"/></svg>英國理財設計圖</a>
+  <a class="cta" href="/retirement-calculator">退休試算 →</a>
+</header>
+
+<main>
+<p class="crumb"><a href="/money/">英國理財設計圖</a> ／ 計算工具</p>
+<h1>手上有一筆錢，下一步該放哪裡？</h1>
+<p class="lede">回答 5 個問題，把這筆錢按順序排好。大約 1 分鐘，數字只存在你自己的裝置上。</p>
+<noscript><p class="note">這個計算工具需要開啟 JavaScript。</p></noscript>
+
+<form class="panel quiz" id="quiz" novalidate hidden></form>
+
+<div id="result" hidden>
+<div class="answers"><p id="mine"></p><button type="button" id="edit">修改答案</button></div>
+<h2 class="verdict" id="verdict" tabindex="-1"></h2><p id="lead"></p>
+<ol class="steps" id="steps"></ol>
+
+<section id="cmp" hidden>
+<h2>長期的錢，幾種放法並排看</h2>
+<p>這裡只比較數字，不代表哪一種適合你。金額最高的，通常也是最不確定或鎖最久的。</p>
+<form class="panel" id="cmpf">
+  <h3 id="cmph"></h3>
+  <div id="cmpo" aria-live="polite"></div>
+  <small id="cmpn"></small>
+  <h3>換個假設看看</h3>
+  <div class="fields"><div class="f"><label for="c-yrs">放幾年</label><div class="num"><input type="number" inputmode="decimal" step="any" id="c-yrs" value="10"><span>年</span></div><small></small></div><div class="f"><label for="c-ret">投資每年報酬</label><div class="num"><input type="number" inputmode="decimal" step="any" id="c-ret" value="6"><span>%</span></div><small>扣 0.35% 費用前</small></div><div class="f"><label for="c-cash">現金 ISA 利率</label><div class="num"><input type="number" inputmode="decimal" step="any" id="c-cash" value="4.5"><span>%</span></div><small>2026 年 12 月下旬約 4.5%</small></div></div>
+</form>
+<p style="margin-top:16px">想看懂背後的道理：<a href="/money/overpay-or-invest">該提前還房貸還是投資？</a> ・ <a href="/retirement/sipp-isa">退休金和 ISA 差在哪？</a></p>
+</section>
+
+<section id="noteh" hidden><h2>你的情況，還要留意</h2><ul class="notes" id="notes"></ul></section>
+</div>
+
+<div class="method">
+<details><summary>怎麼算的</summary><div>
+<ul>
+  <li><strong>順序：</strong>先留最多 £1,000 應急（有高利率的債時才需要），再還利率 8% 以上的債，接著補滿預備金，最後才比較長期放法。MoneyHelper 也建議先還昂貴的債，再存 3 到 6 個月的必要支出。£1,000 和 8% 是這個工具自己訂的界線。</li>
+  <li><strong>預備金：</strong>一般用 3 個月。收入不穩定或簽證綁著工作時，用 6 個月。</li>
+  <li><strong>提前還房貸：</strong>假設利率不變、每月照舊繳款，沒有計入違約金。</li>
+  <li><strong>投資：</strong>每年扣 0.35% 費用，放在 ISA 裡不用繳稅。</li>
+  <li><strong>退休金：</strong>依英格蘭 2026/27 所得稅級距計算退稅，包括年薪超過 £100,000 後免稅額減少的部分。每年最多用到你的年薪或 £60,000，沒有扣掉你今年已經繳的退休金。領出時假設四分之一免稅、其餘繳 20% 稅。超過 20% 的退稅通常要自己申報。</li>
+  <li>金額是未扣通膨的名目金額。蘇格蘭的所得稅不同，這裡沒有計算。</li>
+</ul>
+</div></details>
+<details><summary>資料來源</summary><div>
+<ul class="src">
+  <li>還債和預備金：<a href="https://www.moneyhelper.org.uk/en/blog/debt-help/pay-off-debt-save-or-invest-first">MoneyHelper：先還債、存錢還是投資</a>、<a href="https://www.moneyhelper.org.uk/en/savings/types-of-savings/emergency-savings-how-much-is-enough">預備金要存多少</a></li>
+  <li>退休金退稅：<a href="https://www.taxfly.co.uk/guides/pension-tax-relief-explained">Taxfly 2026/27</a>。提領年齡：<a href="https://adviser.royallondon.com/technical-central/pensions/general/key-pension-planning-changes/">Royal London</a></li>
+  <li>Lifetime ISA：<a href="https://www.moneysavingexpert.com/news/2026/10/budget-lifetime-isa/">MoneySavingExpert</a>、<a href="https://www.which.co.uk/news/article/autumn-budget-2026-when-is-it-and-what-will-it-contain-aQqC47O24jnl">Which?</a></li>
+  <li>現金 ISA 利率：<a href="https://www.which.co.uk/money/savings-and-isas/isas/cash-isas/how-to-find-the-best-cash-isa-aFVYt5p36yPe">Which?</a>（2026 年 12 月 21 日）。提前還款：<a href="https://www.moneysupermarket.com/mortgages/mortgage-overpayments/">MoneySuperMarket</a></li>
+</ul>
+</div></details></div>
+<aside class="author">
+  <img src="/retirement/author-192.webp" alt="林俊全 Chun-Chuan Lin" width="64" height="64" loading="lazy">
+  <div>
+    <p class="author-name"><a href="https://www.linkedin.com/in/chun-chuan-lin/" target="_blank" rel="author noopener">林俊全 Chun-Chuan Lin</a> 整理</p>
+    <p>在英國生活的台灣人，曾在英國財富管理金融科技平台擔任產品設計師，設計過退休金和投資帳戶的使用流程。</p>
+  </div>
+</aside>
+</main>
+
+<footer>
+  <p>這裡的內容僅供一般資訊參考，不構成財務、稅務或投資建議，也不保證內容完全正確。過去的漲幅和報酬不代表未來。做重要決定前，請以 GOV.UK 最新資訊為準，並諮詢合格的專業人士。</p>
+  <p><a href="/money/">英國理財設計圖</a> ・ <a href="/retirement/">英國退休指南</a> ・ 設計：<a href="/professionals">UX CIRCLES</a> ・ <a href="#" data-cookie-settings>Cookie 設定</a></p>
+</footer>
+<script src="/money/uk-tax.js?v=1"></script>
+<script src="/money/next-step.js?v=1"></script>
+</body>
+</html>

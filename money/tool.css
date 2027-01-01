@@ -70,3 +70,9 @@
 .mini{margin:24px 0;}.mini h3{margin:20px 0 4px;}.mini .f small{display:block;font-size:13px;color:var(--fg2);}
 .fields .wide{grid-column:1/-1;}
 .mini #o-why{margin-bottom:14px;}
+.quiz .ask{font-weight:600;margin:4px 0 8px;}.quiz>.f small{margin-top:4px;}
+.steps{list-style:none;counter-reset:s;padding:0;margin:20px 0;display:grid;gap:12px;}.steps li{counter-increment:s;position:relative;margin:0;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:18px 20px 16px 62px;}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:17px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;display:grid;place-items:center;}
+.steps li>div{display:flex;justify-content:space-between;gap:14px;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums;}.steps i{display:block;height:6px;border-radius:3px;background:var(--c1);margin:8px 0;}.steps p{margin:0;font-size:15px;color:var(--fg2);}
+.notes{list-style:none;padding:0;margin:0;}.notes li{border-top:1px solid var(--border);padding:14px 0;margin:0;}.notes p{margin:2px 0 0;font-size:15px;color:var(--fg2);max-width:70ch;}
+.quiz h2+.opts{margin-top:16px;}
