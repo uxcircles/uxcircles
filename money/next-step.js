@@ -6,7 +6,7 @@
 const $ = id => document.getElementById(id), U = window.UKTax, KEY = 'uxc-next-step', FEE = .35;
 const gbp = x => (x < 0 ? '−' : '') + '£' + Math.round(Math.abs(x)).toLocaleString('en-GB');
 const near = x => gbp(Math.round(x / 100) * 100), ev = (n, p) => window.track && window.track(n, p);
-const demo = { amt: 20000, when: 'long', m: '1', living: 2000, saved: 2000, shaky: false, debt: 'yes', owed: 2000, drate: 24, age: 35, sal: 60000, match: 'full', home: 'yes', mrate: 5, bal: 300000, fix: 'later' };
+const demo = { amt: 20000, when: 'long', m: '1', living: 2000, own: true, saved: 2000, shaky: false, debt: 'yes', owed: 2000, drate: 24, age: 35, sal: 60000, match: 'full', home: 'yes', mrate: 5, bal: 300000, fix: 'later' };
 
 /* ---------- Model ---------- */
 // Gross pension contribution that costs `net` after income tax relief, walking through the real tax bands.
@@ -42,16 +42,17 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 const quiz = $('quiz'); let st = read(), q = 0, a = {};
 if (st && st.m == null) st = null; // answers from the first version, before the buffer was asked in months
 const MONTHS = { 0: '幾乎沒有', 1: '大約 1 個月', 2: '大約 2 個月', 3: '3 到 5 個月', 6: '6 個月以上' };
-const short = d => d.m != null && +d.m < (d.shaky ? 6 : 3); // buffer below target, so a monthly figure is needed
+const short = d => d.m != null && +d.m < (d.shaky ? 6 : 3); // buffer below target
+// Essential spending is not asked: start from 60% of take-home pay, and let the visitor correct it on the result.
+const guess = sal => { const p = U.pay(sal || 0, .05); return Math.min(4000, Math.max(1200, Math.round(p.net * .6 / 12 / 100) * 100)); };
 const inp = (id, l, u, n = '', ph = '') => `<div class="f"><label for="q-${id}">${l}</label><div class="num">${u === '£' ? '<span>£</span>' : ''}<input type="number" inputmode="decimal" step="any" min="0" id="q-${id}" data-q="${id}" value="${a[id] ?? ''}" placeholder="${ph}">${u === '£' ? '' : `<span>${u}</span>`}</div>${n ? `<small>${n}</small>` : ''}</div>`;
 const opts = (k, list) => `<div class="opts">${list.map(([v, l, d]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${a[k] === v}">${l}${d ? `<span>${d}</span>` : ''}</button>`).join('')}</div>`;
 const need = (k, msg, lo = 0, hi = 1e8) => a[k] != null && a[k] >= lo && a[k] <= hi ? '' : msg;
 const Q = [
   { h: '手上有多少閒錢？', p: '目前還沒決定用途的錢，不含你已經留著的緊急預備金。', html: () => inp('amt', '金額', '£', '', '例如 20000') + `<p class="ask">這筆錢，什麼時候可能會用到？</p>` + opts('when', [['soon', '1 年內'], ['mid', '1 到 5 年', '例如頭期款、結婚、買車'], ['long', '5 年內都用不到'], ['unsure', '還不確定']]), ok: () => need('amt', '請填金額。', 1) || (a.when ? '' : '請選什麼時候會用到。') },
   { h: '你有幾個月的緊急預備金？', p: '如果明天開始沒有收入，不借錢、不賣投資，能撐多久？大概就好。', html: () => opts('m', Object.entries(MONTHS)) + `<div class="f"><label class="ck"><input type="checkbox" data-q="shaky" ${a.shaky ? 'checked' : ''}>收入不太穩定，或簽證綁著工作</label></div>`
-    + (short(a) ? `<div class="f"><label for="q-living">每月必要支出大概多少？</label><div class="btns pick">${[1500, 2000, 2500, 3500].map(x => `<button type="button" data-n="${x}" aria-pressed="${a.living === x}">${gbp(x)}</button>`).join('')}</div><div class="num"><span>£</span><input type="number" inputmode="decimal" step="any" min="0" id="q-living" data-q="living" value="${a.living ?? ''}" placeholder="或自己填"></div><small>用來算預備金還差多少</small></div>` : '')
     + `<details id="how"><summary>緊急預備金怎麼算？</summary><div><p><strong>每月必要支出 × 月數。</strong>一般目標是 3 個月，收入不穩定或簽證綁著工作的話，用 6 個月。</p><p>必要支出只算非付不可的。例如房租 £1,200、council tax £150、水電網路 £150、吃飯 £350、交通 £150，每月共 £2,000。3 個月就是 £6,000。</p><p><strong>算進去：</strong>隨時能領的存款、活存的現金 ISA。<br><strong>不算：</strong>股票和基金、退休金、綁約的定存、信用卡額度。</p></div></details>`,
-    ok: () => a.m == null ? '請選大概幾個月。' : short(a) ? need('living', '請選或填每月必要支出，大概就好。', 1) : '' },
+    ok: () => a.m == null ? '請選大概幾個月。' : '' },
   { h: '有信用卡或其他貸款嗎？', p: '不含房貸和學貸。還在 0% 優惠期的先不用算。', html: () => opts('debt', [['no', '沒有'], ['yes', '有']]) + (a.debt === 'yes' ? `<div class="fields">${inp('owed', '總共欠多少', '£', '', '例如 2000')}${inp('drate', '年利率（APR）', '%', '不同筆的話，填最高的那筆', '例如 24')}</div>` : ''), ok: () => !a.debt ? '請選有或沒有。' : a.debt === 'no' ? '' : need('owed', '請填欠款金額。', 1) || need('drate', '請填年利率。', 0, 2000) },
   { h: '你的工作和退休金', p: '用來估算放進退休金可以少繳多少稅。', html: () => `<div class="fields">${inp('sal', '稅前年薪', '£', '沒有收入填 0', '例如 60000')}${inp('age', '年齡', '歲', '', '例如 35')}</div><p class="ask">公司的退休金配對（employer match）拿滿了嗎？</p>` + opts('match', [['full', '拿滿了'], ['part', '還沒，或不確定'], ['none', '沒有公司退休金', '例如自雇']]), ok: () => need('sal', '請填年薪，沒有收入填 0。') || need('age', '請填 18 到 100 歲。', 18, 100) || (a.match ? '' : '請選配對的情況。') },
   { h: '你有房貸嗎？', p: '', html: () => opts('home', [['yes', '有'], ['first', '沒有，以後想買第一間房'], ['no', '沒有，也沒有買第一間房的打算']]) + (a.home === 'yes' ? `<div class="fields">${inp('mrate', '房貸利率', '%', '', '例如 5')}${inp('bal', '還剩多少沒還', '£', '', '例如 300000')}</div><p class="ask">固定利率什麼時候到期？</p>` + opts('fix', [['soon', '1 年內'], ['later', '超過 1 年'], ['none', '不是固定利率']]) : ''), ok: () => !a.home ? '請選一個。' : a.home !== 'yes' ? '' : need('mrate', '請填房貸利率。', 0, 20) || need('bal', '請填剩餘房貸。', 1) || (a.fix ? '' : '請選固定利率的情況。') }
@@ -70,16 +71,16 @@ const redraw = () => { const open = $('how')?.open; ask(false); if (open) $('how
 quiz.addEventListener('submit', e => {
   e.preventDefault(); const m = Q[q].ok(); if (m) { quiz.querySelector('.err').textContent = m; return; }
   if (q < Q.length - 1) { q++; ask(); return; }
-  st = { ...a, demo: false }; if (!short(st)) st.living = 0; st.saved = +st.m * st.living; save(); view(true, true); ev('nextstep_finish');
+  st = { ...a, demo: false }; if (!st.own) st.living = guess(st.sal); st.saved = +st.m * st.living; save(); view(true, true); ev('nextstep_finish');
 });
-quiz.addEventListener('input', e => { const t = e.target, k = t.dataset.q; if (!k) return; a[k] = t.type === 'checkbox' ? t.checked : t.value === '' ? null : Math.max(0, +t.value || 0); quiz.querySelector('.err').textContent = ''; if (k === 'shaky') { redraw(); quiz.querySelector('[data-q=shaky]').focus(); } else if (k === 'living') quiz.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === a.living)); });
+quiz.addEventListener('input', e => { const t = e.target, k = t.dataset.q; if (!k) return; a[k] = t.type === 'checkbox' ? t.checked : t.value === '' ? null : Math.max(0, +t.value || 0); quiz.querySelector('.err').textContent = ''; });
 quiz.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('back')) { q--; ask(); }
   else if (b.classList.contains('demo')) { st = { ...demo, demo: true }; save(); view(true, true); ev('nextstep_demo'); }
-  else if (b.dataset.n) { a.living = +b.dataset.n; redraw(); quiz.querySelector(`[data-n="${b.dataset.n}"]`).focus(); }
   else if (b.dataset.k) { a[b.dataset.k] = b.dataset.v; redraw(); quiz.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`).focus(); }
 });
+$('r-living').addEventListener('input', e => { const x = +e.target.value; if (!(x > 0)) return; st.living = x; st.own = true; st.saved = +st.m * x; save(); render(); });
 $('edit').onclick = () => { a = st.demo ? {} : { ...st }; q = 0; view(false, true); quiz.scrollIntoView({ block: 'center' }); };
 
 /* ---------- Result ---------- */
@@ -97,6 +98,8 @@ function render() {
   }
   $('verdict').textContent = steps.length > 1 ? `先${steps[0][1]}，再往下走` : steps[0][1];
   $('lead').textContent = steps.length > 1 ? `${gbp(v.amt)} 可以照常見的順序，分成 ${steps.length} 步：` : long && x > 0 ? '你沒有高利率的債，預備金也夠了，整筆都可以做長期打算。' : `${gbp(v.amt)} 整筆都用在這一步。`;
+  $('livh').hidden = !short(v); if (document.activeElement !== $('r-living')) $('r-living').value = v.living;
+  $('livn').textContent = v.demo ? '這是範例的數字。' : v.own ? '這是你填的數字。' : '先依你的年薪估計，改成你的數字會更準。';
   $('steps').innerHTML = steps.map(([m, h, t]) => `<li><div><b>${h}</b><b>${gbp(m)}</b></div><i style="width:${Math.max(1, m / v.amt * 100)}%"></i><p>${t}</p></li>`).join('');
 
   if (p.debtLeft > 0 && +v.m >= 1) notes.push(['預備金也可以拿一部分還債', `你有預備金，同時也在付 ${v.drate}% 的利息。通常留一小筆應急，其餘先還債，比較省錢。`]);
