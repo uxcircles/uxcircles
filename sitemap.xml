@@ -264,4 +264,16 @@
     <priority>0.6</priority>
   </url>
   <!-- insights:end -->
+  <url>
+    <loc>https://ux-circles.com/money/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ux-circles.com/money/rent-or-buy</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

@@ -22,6 +22,11 @@
 - [Selected work](https://ux-circles.com/work): multi-role platform redesign for UHNW wealth management; financial data app for iOS and Android; second-hand film camera marketplace; sports event management MVP; brand and packaging for consumer food brands.
 - [Call Me Taiwan case study](https://ux-circles.com/callmetaiwan): editorial website for a Taiwan identity advocacy NGO, with data visualisation.
 
+## Money in the UK (Traditional Chinese)
+
+- [英國理財筆記 / UK money notes](https://ux-circles.com/money/): plain-language money guides and calculators for Taiwanese and Hong Kong people in the UK. General information, not financial advice.
+- [倫敦租房還是買房 / London rent or buy calculator](https://ux-circles.com/money/rent-or-buy): free, runs in the browser. Compares buying with renting and investing the deposit, by salary and years of stay, including income tax, stamp duty, legal fees, lodger income and selling costs.
+
 ## Retirement calculator and guides (Traditional Chinese)
 
 A free retirement cash-flow simulator and plain-language guides for Taiwanese and Hong Kong people in the UK, whether they retire in the UK or move back to Asia. Built and maintained by UX CIRCLES. General information, not financial advice.

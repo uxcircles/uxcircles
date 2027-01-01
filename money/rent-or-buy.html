@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>倫敦租房還是買房？計算機｜英國理財筆記 · UX CIRCLES</title>
+<meta name="description" content="倫敦租房還是買房划算？輸入薪水、存款、房價、房租和打算住幾年，計算所得稅、印花稅、律師費、房貸利息、分租收入，並比較把頭期款拿去投資的機會成本。">
+<link rel="canonical" href="https://ux-circles.com/money/rent-or-buy">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UX CIRCLES">
+<meta property="og:title" content="倫敦租房還是買房？計算機">
+<meta property="og:description" content="倫敦租房還是買房划算？輸入薪水、存款、房價、房租和打算住幾年，計算所得稅、印花稅、律師費、房貸利息、分租收入，並比較把頭期款拿去投資的機會成本。">
+<meta property="og:url" content="https://ux-circles.com/money/rent-or-buy">
+<meta property="og:image" content="https://ux-circles.com/money/og/rent-or-buy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ux-circles.com/money/og/rent-or-buy.png">
+<link rel="icon" type="image/webp" href="/logo-dark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/retirement/guide.css?v=2">
+<link rel="stylesheet" href="/money/tool.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "倫敦租房還是買房計算機 · London Rent or Buy Calculator", "url": "https://ux-circles.com/money/rent-or-buy", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant", "description": "倫敦租房還是買房划算？輸入薪水、存款、房價、房租和打算住幾年，計算所得稅、印花稅、律師費、房貸利息、分租收入，並比較把頭期款拿去投資的機會成本。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com/"}}</script>
+<script src="/retirement/analytics.js"></script>
+<script src="/consent.js?v=9" defer></script>
+</head>
+<body class="tool">
+<header class="top">
+  <a class="brand" href="/money/"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="18" width="14" height="14" rx="3" fill="#3f4a7a"/><rect x="18" y="18" width="14" height="14" rx="3" fill="#5b63d6"/><rect x="18" y="2" width="14" height="14" rx="3" fill="#8b93f0"/></svg>英國理財筆記</a>
+  <a class="cta" href="/retirement-calculator">退休試算 →</a>
+</header>
+
+<main>
+<p class="crumb"><a href="/money/">英國理財筆記</a> ／ 計算工具</p>
+<h1>倫敦租房還是買房？</h1>
+<p class="lede">看你打算待多久、賺多少，以及頭期款如果拿去投資會變成多少。數字只存在你自己的裝置上。</p>
+
+<h2 class="verdict" id="verdict" aria-live="polite">計算中</h2><p id="lead"></p>
+<div class="alert" id="warn"></div>
+<div class="hero">
+  <div class="panel">
+    <div class="seg2" role="group" aria-label="收入人數"><button type="button" data-mode="1">單人收入</button><button type="button" data-mode="2">雙人收入</button></div>
+    <div class="stay"><label for="stay">打算住多久<output id="stayo" for="stay"></output></label><input type="range" id="stay" min="1" max="30"></div>
+    <div class="fields" data-g="main"></div>
+  </div>
+  <div class="panel"><h3>住滿幾年才離開，哪一邊的身家比較多</h3>
+    <div class="chart"><svg id="chart" role="group" aria-label="每個離開年份，買房減去租房的淨資產差"></svg><div class="tipbox" id="tip"></div></div>
+    <small>每根長條是「買房後賣掉」和「租房並投資」的稅後淨資產差。點長條可以切換年數。</small></div>
+</div>
+
+<h2>未來會漲多少，由你決定</h2>
+<p>這四個數字最能左右結果，也沒有人能準確預測。先看過去的紀錄，再調成你自己相信的數字。對照一下，過去 30 年英國通膨平均每年約 2.4%。</p>
+<div class="btns" id="scen"></div>
+<div class="assume" id="assume"></div>
+<div class="btns" style="margin-top:16px"><button type="button" id="savedef">把目前數字存成我的預設</button><button type="button" id="reset">回到我的預設</button><button type="button" id="factory">恢復網站原始值</button></div>
+<small id="saved" role="status"></small>
+
+<div class="figs" id="figs"></div>
+
+<h2>薪水決定買不買得起，年數決定划不划算</h2>
+<p>同一間房、同樣存款，只改變年薪。格內是領先的一方和金額。「買不起」代表貸款超過年薪 4.5 倍、存款不夠，或中途現金會用完。</p>
+<div class="tbl"><table id="heat"></table></div>
+
+<h2>薪水扣完稅，每月剩多少</h2>
+<p>第一年，每月平均。付完住房剩下的錢，兩邊都會拿去投資。</p>
+<div class="two" id="pay"></div>
+
+<h2 id="costh">拿不回來的錢</h2>
+<p>房貸本金不算，因為它會變成你的資產。這裡只列花掉就沒有的部分。</p>
+<div class="two" id="cost"></div>
+
+<h2 id="leth">離開之後，賣掉還是出租</h2>
+<p>上面的比較假設離開時把房子賣掉。如果想留著收租，看看離開後第一年的狀況。</p>
+<div class="fields four" data-g="letout" style="margin-bottom:16px"></div>
+<div class="two" id="letout"></div>
+
+<h2>其他費用與假設</h2>
+<p>費用都是含 VAT 的估計值，拿到報價後請換成實際數字。</p>
+<details><summary>買入：律師費、驗屋與雜費</summary><div class="fields four" data-g="in"></div></details>
+<details><summary>房貸與持有成本</summary><div class="fields four" data-g="own"></div></details>
+<details><summary>賣出：房仲、律師費與其他</summary><div class="fields four" data-g="out"></div></details>
+<details><summary>收入、生活費與投資細節</summary><div class="fields four" data-g="you"></div></details>
+<details><summary>租房搬家</summary><div class="fields four" data-g="let"></div></details>
+<details><summary>逐年數字</summary><div><div class="tbl"><table id="years"></table></div></div></details>
+
+<h2>怎麼算的</h2>
+<ul class="wide">
+<li>兩邊用同一份薪水、存款和生活費起步。買房的人付頭期款、稅和雜費，剩下的投資；租房的人扣掉押金後全部投資。最後都換成稅後現金來比，是<a href="/retirement/todays-money">名目金額</a>，沒有扣除通膨。</li>
+<li>所得稅和國民保險用 2026/27 英格蘭稅率，起徵點凍結到 2031 年 4 月，之後假設每年調高 2%。退休金供款不列入比較。</li>
+<li>投資先放滿每人每年 £20,000 的 ISA，超出的部分計算股息稅和資本利得稅。<a href="/retirement/sipp-isa">ISA 和退休金差在哪 →</a></li>
+<li>分租房間適用 Rent a Room：每年租金 £7,500 以內免稅，超過的部分用 24% / 44% / 49% 計算。這是預算案宣布、2027 年 4 月起的房產收入稅率，查詢時還沒確認完成立法。</li>
+<li>賣房假設全程自住、免資本利得稅。離開後改成出租，之後賣掉可能要繳一部分，這裡沒有算。</li>
+<li>「首購」是指在世界任何地方都不曾擁有住宅，兩人一起買時兩人都要符合。在海外還有房，通常要多付 5% 印花稅。</li>
+<li>提前還款罰金以「每提早一年 1%」估算，只算第一個固定利率期。借款上限以年薪 4.5 倍估算，實際依銀行、簽證和負債而定。</li>
+<li>沒有計入：學生貸款、Lifetime ISA 補助、預計 2029 年 4 月推出的 First Time Buyer ISA、共有產權、賣房空窗期和未來稅制變動。</li>
+</ul>
+
+<h2>資料來源</h2>
+<p class="meta">查詢日期：2027 年 1 月 1 日</p>
+<ul class="src wide">
+<li>倫敦房價：<a href="https://landregistry.data.gov.uk/app/ukhpi/?lang=en">HM Land Registry UK HPI</a>（1996 年 12 月約 £87,200）、<a href="https://www.gov.uk/government/news/uk-house-price-index-for-october-2026">GOV.UK 2026 年 10 月</a>（£536,000，一年跌 3.8%）、<a href="https://postcodezone.co.uk/house-price-history/london">Postcodezone</a>（2022 年 8 月高點 £581,320）</li>
+<li>股市報酬：<a href="https://www.msci.com/documents/10199/255599/msci-world-index-gbp-net.pdf">MSCI World 英鎊淨報酬</a></li>
+<li>倫敦房租：<a href="https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/december2026">ONS 2026 年 12 月</a>、<a href="https://www.harveywjames.com/london-rent-review">Harvey W James</a>。通膨：<a href="https://www.officialdata.org/uk/inflation/1995">Official Data</a></li>
+<li>房貸利率：<a href="https://www.propertywire.com/uk-mortgage-rates/">Propertywire</a></li>
+<li>稅率：<a href="https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances">GOV.UK 資本利得稅</a>、<a href="https://frazerjames.co.uk/uk-tax-brackets-allowances/">2026/27 所得稅與股息稅</a>、<a href="https://taxmove.uk/stamp-duty-rates/">印花稅</a>、<a href="https://pkf-francisclark.co.uk/insights/property-income-autumn-budget-2026/">房產收入稅</a>、<a href="https://www.greenandco.com/rent-a-room-scheme/">Rent a Room</a></li>
+<li>費用：<a href="https://www.comparemymove.com/guides/conveyancing/solicitor-fees-for-leasehold">律師費</a>、<a href="https://hoa.org.uk/advice/guides-for-homeowners/i-am-selling/cost-selling-home">賣房費用</a>、<a href="https://www.landlordtoday.co.uk/breaking-news/2026/03/soaring-service-charges-on-leasehold-flats-hit-capital-values/">倫敦管理費</a>。驗屋、搬家等未列來源的費用是估計值。</li>
+</ul>
+<aside class="author">
+  <img src="/retirement/author-192.webp" alt="林俊全 Chun-Chuan Lin" width="64" height="64" loading="lazy">
+  <div>
+    <p class="author-name"><a href="https://www.linkedin.com/in/chun-chuan-lin/" target="_blank" rel="author noopener">林俊全 Chun-Chuan Lin</a> 整理</p>
+    <p>在英國生活的台灣人，曾在英國財富管理金融科技平台擔任產品設計師，設計過退休金和投資帳戶的使用流程。</p>
+  </div>
+</aside>
+</main>
+
+<footer>
+  <p>這裡的內容僅供一般資訊參考，不構成財務、稅務或投資建議，也不保證內容完全正確。過去的漲幅和報酬不代表未來。做重要決定前，請以 GOV.UK 最新資訊為準，並諮詢合格的專業人士。</p>
+  <p><a href="/money/">英國理財筆記</a> ・ <a href="/retirement/">英國退休指南</a> ・ 設計：<a href="/professionals">UX CIRCLES</a> ・ <a href="#" data-cookie-settings>Cookie 設定</a></p>
+</footer>
+<script src="/money/uk-tax.js?v=1"></script>
+<script src="/money/rent-or-buy.js?v=1"></script>
+</body>
+</html>
