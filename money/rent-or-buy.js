@@ -66,7 +66,7 @@ window.rentOrBuy = { sim, letOut, lump, diff, upfront };
 
 // ---------- Inputs: [id, label, unit, default, note | options, min, max] ----------
 const F = {
-  main: [['s1', '你的稅前年薪', '£', 55000], ['s2', '伴侶稅前年薪', '£', 45000], ['sav', '現有存款', '£', 95000], ['dep', '頭期款', '%', 15, , 5, 100], ['price', '房價', '£', 450000], ['rent', '同等房子的月租', '£', 1900], ['lodger', '買房後分租房間月收入', '£', 0, '沒有就填 0。每年 £7,500 以內免稅']],
+  main: [['s1', '你的稅前年薪', '£', 55000], ['s2', '伴侶稅前年薪', '£', 45000], ['sav', '現有存款', '£', 95000], ['dep', '頭期款', '%', 15, , 5, 100], ['price', '房價', '£', 450000], ['rent', '同等房子的月租', '£', 1900], ['lodger', '買房後分租房間月收入（lodger）', '£', 0, '沒有就填 0']],
   you: [['living', '每月生活費', '£', 2500, '不含房租房貸，含水電與 council tax'], ['sg', '薪水每年漲幅', '%', 3, , -5, 15], ['pen', '退休金供款', '%', 5, , 0, 60], ['share', '餘錢真的拿去投資', '%', 100, '其餘視為花掉', 0, 100], ['yld', '投資報酬中的股息', '%', 1.8, , 0, 6], ['fee', '投資平台與基金費', '%', .35, , 0, 3]],
   own: [['buyer', '買家身分', 'sel', 'ftb', [['ftb', '首購'], ['std', '曾有房，現在沒有'], ['extra', '現在別處還有房 (+5%)']]], ['nonres', '非英國稅務居民 (+2%)', 'ck', false, '買房前 12 個月在英國不到 183 天'], ['term', '房貸年期', '年', 30, , 5, 40], ['fix', '固定利率期', '年', 5, , 1, 10], ['erc', '計入提前還款罰金', 'ck', true, '房貸可以轉到下一間房就取消'], ['svc', '管理費與地租（年）', '£', 3000, '獨棟房可填 0'], ['svcg', '管理費每年漲幅', '%', 5, , 0, 15], ['maint', '維修（房價的每年）', '%', .5, , 0, 5]],
   in: [['legal', '律師費', '£', 1900, '租賃產權公寓通常比獨棟貴'], ['search', '產權調查與代墊費', '£', 500], ['survey', '驗屋', '£', 600], ['broker', '估價與房貸仲介', '£', 400], ['arr', '房貸手續費', '£', 999, '每次續約再付一次'], ['movein', '搬家與家具', '£', 2000]],
@@ -125,6 +125,8 @@ function render() {
   $('s2').closest('.f').hidden = v.mode === 1;
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.mode === v.mode));
   document.querySelectorAll('[data-s]').forEach(b => { const s = S[b.dataset.s]; b.setAttribute('aria-pressed', v.hg === s[1] && v.ret === s[2] && v.rg === s[3]); });
+  const lod = lodgerYear(v, 0, f.ps), free = Math.min(lod.gross, U.RATES.rentARoom);
+  $('lodger').closest('.f').querySelector('small').textContent = !lod.gross ? `自住時分租房間，每年 ${gbp(U.RATES.rentARoom)} 以內免稅。沒有就填 0` : lod.tax ? `一年 ${gbp(lod.gross)}：${gbp(free)} 免稅，其餘 ${gbp(lod.gross - free)} 要繳稅約 ${gbp(lod.tax)}` : `一年 ${gbp(lod.gross)}，在 ${gbp(U.RATES.rentARoom)} 免稅額內，不用繳稅`;
   $('stayo').textContent = n + ' 年';
   $('verdict').textContent = Math.abs(D) < 3000 ? `住 ${n} 年，租房和買房差不多` : D > 0 ? `住 ${n} 年，買房會多出 ${near(D)}` : `住 ${n} 年，租房並投資會多出 ${near(-D)}`;
   let be = null; for (let i = 29; i >= 0 && res.out[i].buy >= res.out[i].rent; i--) be = i + 1;
