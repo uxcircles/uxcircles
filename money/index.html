@@ -29,11 +29,15 @@
 .feature .btn{margin-top:18px;}
 .feature svg{width:100%;height:auto;}
 .feature .area{fill:var(--accent-soft);}
-.feature .line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;}
+.feature .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;}
+.feature .grid{stroke:var(--border);}
 .feature .base{stroke:var(--border-strong);}
 .feature .mark{stroke:var(--fg2);stroke-dasharray:3 4;}
 .feature circle{fill:var(--accent);stroke:var(--bg2);stroke-width:2;}
+.feature circle.end{fill:var(--warn);}
 .feature text{fill:var(--fg2);font-size:12px;}
+.feature text.sm{font-size:10.5px;}
+.feature text.key{fill:var(--fg);font-size:14px;font-weight:700;}
 .small{grid-template-columns:1fr 1fr;margin-top:0;}
 .small .card{padding:16px 18px;}
 .small .card h3{font-size:16px;margin-top:0;}
@@ -64,13 +68,19 @@
     <p>輸入退休金、存款、房產和生活費，一路算到 99 歲。可以選擇留在英國，或搬回台灣、香港。</p>
     <span class="btn">開始試算 →</span>
   </div>
-  <svg viewBox="0 0 280 150" role="img" aria-label="示意圖：資產在工作時增加，停止工作後慢慢減少">
-    <path class="area" d="M8 104C50 92 92 34 138 34C184 34 226 66 272 112V124H8Z"/>
-    <path class="line" d="M8 104C50 92 92 34 138 34C184 34 226 66 272 112"/>
-    <path class="base" d="M8 124H272"/>
-    <path class="mark" d="M138 34V124"/><circle cx="138" cy="34" r="5"/>
-    <text x="138" y="18" text-anchor="middle">停止工作</text>
-    <text x="8" y="142">現在</text><text x="138" y="142" text-anchor="middle">（示意圖）</text><text x="272" y="142" text-anchor="end">99 歲</text>
+  <!-- 曲線是退休試算範例數字的流動資產（今日幣值）；工具的範例數字改了，這裡也要更新 -->
+  <svg viewBox="0 0 320 196" role="img" aria-label="退休試算的範例結果：40 歲開始，資產增加到約 50 萬英鎊，60 歲停止工作後減少，90 歲用完">
+    <path class="grid" d="M8 44.7H312M8 98.4H312"/>
+    <text class="sm" x="312" y="39.7" text-anchor="end">£500k</text><text class="sm" x="312" y="93.4" text-anchor="end">£250k</text>
+    <path class="area" d="M8.0 106.9L13.2 101.4L18.3 95.7L23.5 89.9L28.6 84.0L33.8 78.0L38.9 71.8L44.1 65.5L49.2 59.0L54.4 52.4L59.5 50.8L64.7 49.1L69.8 47.3L75.0 47.3L80.1 47.1L85.3 47.1L90.4 45.6L95.6 44.2L100.7 42.7L105.9 41.2L111.1 44.8L116.2 48.5L121.4 52.2L126.5 53.9L131.7 55.5L136.8 57.1L142.0 58.7L147.1 60.3L152.3 59.8L157.4 59.3L162.6 57.5L167.7 55.7L172.9 53.9L178.0 52.1L183.2 50.3L188.3 54.8L193.5 59.5L198.6 64.3L203.8 69.2L208.9 74.3L214.1 79.5L219.3 84.8L224.4 90.7L229.6 97.7L234.7 105.0L239.9 112.4L245.0 120.1L250.2 128.0L255.3 136.1L260.5 144.8L265.6 152.0L8 152Z"/>
+    <path class="line" d="M8.0 106.9L13.2 101.4L18.3 95.7L23.5 89.9L28.6 84.0L33.8 78.0L38.9 71.8L44.1 65.5L49.2 59.0L54.4 52.4L59.5 50.8L64.7 49.1L69.8 47.3L75.0 47.3L80.1 47.1L85.3 47.1L90.4 45.6L95.6 44.2L100.7 42.7L105.9 41.2L111.1 44.8L116.2 48.5L121.4 52.2L126.5 53.9L131.7 55.5L136.8 57.1L142.0 58.7L147.1 60.3L152.3 59.8L157.4 59.3L162.6 57.5L167.7 55.7L172.9 53.9L178.0 52.1L183.2 50.3L188.3 54.8L193.5 59.5L198.6 64.3L203.8 69.2L208.9 74.3L214.1 79.5L219.3 84.8L224.4 90.7L229.6 97.7L234.7 105.0L239.9 112.4L245.0 120.1L250.2 128.0L255.3 136.1L260.5 144.8L265.6 152.0"/>
+    <path class="base" d="M8 152H312"/>
+    <path class="mark" d="M111.1 44.8V152"/>
+    <circle cx="111.1" cy="44.8" r="5"/><circle class="end" cx="265.6" cy="152" r="5"/>
+    <text x="111.1" y="30.799999999999997" text-anchor="middle">60 歲停止工作</text>
+    <text class="key" x="248" y="143" text-anchor="end">90 歲用完</text>
+    <text x="8" y="170">40 歲</text><text x="312" y="170" text-anchor="end">99 歲</text>
+    <text class="sm" x="160" y="191" text-anchor="middle">範例數字，50 歲搬回台灣</text>
   </svg>
 </a>
 <div class="cards small">
