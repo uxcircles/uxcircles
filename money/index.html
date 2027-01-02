@@ -22,14 +22,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/retirement/guide.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "英國理財設計圖", "url": "https://ux-circles.com/money/", "inLanguage": "zh-Hant", "description": "租房還是買房、錢放 ISA 還是退休金、幾歲能退休。給在英國生活的台灣人、香港人的白話理財文章，搭配免費的計算工具。", "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ux-circles.com/money/rent-or-buy", "name": "倫敦租房還是買房"}, {"@type": "ListItem", "position": 2, "url": "https://ux-circles.com/retirement-calculator", "name": "退休現金流試算"}, {"@type": "ListItem", "position": 3, "url": "https://ux-circles.com/retirement/", "name": "英國退休指南"}]}}</script>
+<style>
+.feature{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding:28px;margin:24px 0 12px;border-color:var(--accent);}
+.feature h3{font-size:clamp(24px,4vw,30px);line-height:1.3;margin:6px 0 10px;}
+.feature p{font-size:16px;}
+.feature .btn{margin-top:18px;}
+.feature svg{width:100%;height:auto;}
+.feature .area{fill:var(--accent-soft);}
+.feature .line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;}
+.feature .base{stroke:var(--border-strong);}
+.feature .mark{stroke:var(--fg2);stroke-dasharray:3 4;}
+.feature circle{fill:var(--accent);stroke:var(--bg2);stroke-width:2;}
+.feature text{fill:var(--fg2);font-size:12px;}
+.small{grid-template-columns:1fr 1fr;margin-top:0;}
+.small .card{padding:16px 18px;}
+.small .card h3{font-size:16px;margin-top:0;}
+.small .card p{font-size:14px;}
+@media(max-width:640px){.feature{grid-template-columns:1fr;gap:20px;padding:22px 20px;}.small{grid-template-columns:1fr;}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "英國理財設計圖", "url": "https://ux-circles.com/money/", "inLanguage": "zh-Hant", "description": "租房還是買房、錢放 ISA 還是退休金、幾歲能退休。給在英國生活的台灣人、香港人的白話理財文章，搭配免費的計算工具。", "publisher": {"@type": "Organization", "name": "UX CIRCLES", "url": "https://ux-circles.com/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ux-circles.com/retirement-calculator", "name": "退休現金流試算"}, {"@type": "ListItem", "position": 2, "url": "https://ux-circles.com/money/rent-or-buy", "name": "倫敦租房還是買房"}, {"@type": "ListItem", "position": 3, "url": "https://ux-circles.com/retirement/", "name": "英國退休指南"}]}}</script>
 <script src="/retirement/analytics.js"></script>
 <script src="/consent.js?v=9" defer></script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/money/"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="18" width="14" height="14" rx="3" fill="#3f4a7a"/><rect x="18" y="18" width="14" height="14" rx="3" fill="#5b63d6"/><rect x="18" y="2" width="14" height="14" rx="3" fill="#8b93f0"/></svg>英國理財設計圖</a>
-  <a class="cta" href="/retirement/">退休指南 →</a>
+  <a class="cta" href="/retirement-calculator">退休試算 →</a>
 </header>
 
 <main>
@@ -37,20 +55,32 @@
 <p class="lede">旅英設計師寫的理財專欄：買房、稅、投資、退休，附計算工具。</p>
 <p>住在英國，錢的問題從第一份租約開始，到退休要不要回亞洲為止。這裡用白話整理規定和數字，也提供可以放進自己數字的計算工具。</p>
 
-<!-- 新增工具：複製一張 .card，並更新 sitemap.xml 和 llms.txt -->
+<!-- 退休試算是主打。新增小工具：複製 .small 裡的一張 .card，並更新 sitemap.xml 和 llms.txt -->
 <h2>計算工具</h2>
-<div class="cards">
+<a class="card feature" href="/retirement-calculator">
+  <div>
+    <div class="k">退休現金流試算</div>
+    <h3>你的錢，能撐到幾歲？</h3>
+    <p>輸入退休金、存款、房產和生活費，一路算到 99 歲。可以選擇留在英國，或搬回台灣、香港。</p>
+    <span class="btn">開始試算 →</span>
+  </div>
+  <svg viewBox="0 0 280 150" role="img" aria-label="示意圖：資產在工作時增加，停止工作後慢慢減少">
+    <path class="area" d="M8 104C50 92 92 34 138 34C184 34 226 66 272 112V124H8Z"/>
+    <path class="line" d="M8 104C50 92 92 34 138 34C184 34 226 66 272 112"/>
+    <path class="base" d="M8 124H272"/>
+    <path class="mark" d="M138 34V124"/><circle cx="138" cy="34" r="5"/>
+    <text x="138" y="18" text-anchor="middle">停止工作</text>
+    <text x="8" y="142">現在</text><text x="138" y="142" text-anchor="middle">（示意圖）</text><text x="272" y="142" text-anchor="end">99 歲</text>
+  </svg>
+</a>
+<div class="cards small">
   <a class="card" href="/money/rent-or-buy">
     <h3>倫敦租房還是買房？</h3>
-    <p>回答 5 個問題，比較買房和「租房加投資」哪邊剩得多。印花稅、律師費和機會成本都算進去。</p>
+    <p>回答 5 個問題，比較買房和「租房加投資」哪邊剩得多。</p>
   </a>
   <a class="card" href="/money/next-step">
-    <h3>手上有一筆錢，下一步該放哪裡？</h3>
-    <p>最多 5 個問題，按順序分配：預備金、還債，再比較還房貸、存款、投資和退休金。</p>
-  </a>
-  <a class="card" href="/retirement-calculator">
-    <h3>退休現金流試算</h3>
-    <p>輸入退休金、存款、房產和生活費，看錢能撐到幾歲。可以選擇留在英國，或搬回台灣、香港。</p>
+    <h3>手上有一筆錢，先放哪裡？</h3>
+    <p>最多 5 個問題，幫你排出順序。</p>
   </a>
 </div>
 
