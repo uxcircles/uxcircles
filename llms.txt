@@ -30,6 +30,7 @@
 - [手上有閒錢，該提前還房貸還是投資？](https://ux-circles.com/money/overpay-or-invest): 提前還房貸，等於拿到跟房貸利率一樣、免稅而且確定的報酬。投資要贏它，每年得賺多少？附試算，以及英國提前還款前要先確認的事。
 - [工簽被裁員，你的錢能撐幾個月？](https://ux-circles.com/money/work-visa-redundancy): 拿工簽在英國被裁員，要同時面對兩個倒數：存款和簽證。從離職到領到新公司第一份薪水，可能要約 5 個月。附試算，以及資遣費、60 天怎麼算。
 - [年薪 £60,000 在倫敦，一個月真的剩多少？](https://ux-circles.com/money/salary-60000-london): 年薪 £60,000 在倫敦，每月實拿約 £3,630。扣掉房租、帳單和生活費，合租大約剩 £1,860，自己住只剩約 £750。附試算，以及加薪後實際多拿多少。
+- [搬到英國後，台灣的房子、股票和存款要報稅嗎？](https://ux-circles.com/money/taiwan-assets-uk-tax): 住在英國，台灣或香港的租金、股利、利息和賣房獲利，通常也要向英國報稅。哪些要報、台灣繳過稅還要補多少、剛搬來 4 年內的優惠，以及 1 月 31 日截止前要做的事。
 - [手上有一筆錢，下一步該放哪裡？ / Where should spare money go next? (UK tool)](https://ux-circles.com/money/next-step): 最多 5 個問題，把手上的閒錢按常見順序分配：緊急預備金、高利率的債，再比較提前還房貸、現金 ISA、投資和退休金。免費。
 
 ## Retirement calculator and guides (Traditional Chinese)
